@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '612024205136097');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=612024205136097&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Proposta Comercial — Viskoo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --ink:#0a0a0a;--ink-2:#444;--ink-3:#888;--ink-4:#bbb;
+  --surface:#f5f5f3;--white:#fff;--line:#e5e5e0;
+  --accent:#f48322;--accent-dim:rgba(244,131,34,.10);
+  --green:#1cb87e;--red:#e03434;--blue:#3b82f6;
+  --font:'DM Sans',sans-serif;--mono:'DM Mono',monospace;
+  --page-w:780px;--r:10px;
+}
+/* ── DARK MODE ── */
+body.dark{
+  --ink:#f0f0f0;--ink-2:#aaa;--ink-3:#666;--ink-4:#444;
+  --surface:#0f0f0f;--white:#1a1a1a;--line:#2a2a2a;
+  --accent:#f48322;--accent-dim:rgba(244,131,34,.13);
+}
+body.dark .page{box-shadow:0 1px 3px rgba(0,0,0,.4),0 4px 20px rgba(0,0,0,.5)}
+body.dark .info-block{background:#222;border-color:#333}
+body.dark .ptable th{background:#222}
+body.dark .summary-box{background:#111;border:1px solid #333}
+body.dark .contact-box{background:#111}
+body.dark .notice{background:rgba(244,131,34,.08);border-color:rgba(244,131,34,.15)}
+body.dark .plan-card{background:#222;border-color:#333}
+body.dark .plan-card.featured{border-color:rgba(244,131,34,.5)}
+body.dark .modal-box{background:#1a1a1a;color:#f0f0f0}
+body.dark .modal-input{background:#222;border-color:#333;color:#f0f0f0}
+body.dark .modal-textarea{background:#222;border-color:#333;color:#f0f0f0}
+body.dark .mbtn-ghost{background:#222;color:#aaa;border-color:#333}
+body.dark .import-status{color:#aaa}
+body.dark [contenteditable]:hover{background:rgba(244,131,34,.08)}
+body.dark [contenteditable]:focus{background:rgba(244,131,34,.07)}
+body.dark .add-plan-btn{border-color:rgba(244,131,34,.5)}
+body.dark .add-step-btn{border-color:#333;color:#666}
+body.dark .add-step-btn:hover{border-color:var(--accent);color:var(--accent)}
+body.dark .plans-controls span{color:#555}
+body.dark #import-textarea{background:#222;border-color:#333;color:#aaa}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased}
+body{font-family:var(--font);background:var(--surface);color:var(--ink);font-size:14px;line-height:1.6}
+::selection{background:var(--accent);color:#fff}
+
+/* ── TOOLBAR ── */
+/* Toolbar usa variáveis próprias que invertem com o tema */
+:root{--tb-bg:#0a0a0a;--tb-text:#fff;--tb-btn-bg:rgba(255,255,255,.08);--tb-btn-text:rgba(255,255,255,.75);--tb-btn-border:rgba(255,255,255,.14);--tb-btn-hover:rgba(255,255,255,.15);--tb-sep:rgba(255,255,255,.12)}
+body.dark{--tb-bg:#1a1a1a;--tb-text:#f0f0f0;--tb-btn-bg:rgba(255,255,255,.06);--tb-btn-text:rgba(255,255,255,.6);--tb-btn-border:rgba(255,255,255,.1);--tb-btn-hover:rgba(255,255,255,.12);--tb-sep:rgba(255,255,255,.08)}
+body:not(.dark){--tb-bg:#0a0a0a;--tb-text:#fff;--tb-btn-bg:rgba(255,255,255,.08);--tb-btn-text:rgba(255,255,255,.75);--tb-btn-border:rgba(255,255,255,.14);--tb-btn-hover:rgba(255,255,255,.15);--tb-sep:rgba(255,255,255,.12)}
+#toolbar{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  background:var(--tb-bg);height:50px;
+  display:flex;align-items:center;padding:0 20px;gap:12px;
+  box-shadow:0 2px 12px rgba(0,0,0,.3);
+  transition:background 200ms;
+}
+.tb-logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--tb-text);flex-shrink:0}
+.tb-logo-mark{width:26px;height:26px;background:var(--accent);border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;color:#000}
+.tb-spacer{flex:1}
+.tb-btn{height:32px;padding:0 14px;border-radius:6px;font-family:var(--font);font-size:12px;font-weight:600;cursor:pointer;border:none;display:flex;align-items:center;gap:5px;transition:all 120ms}
+.tb-ghost{background:var(--tb-btn-bg);color:var(--tb-btn-text);border:1px solid var(--tb-btn-border)}
+.tb-ghost:hover{background:var(--tb-btn-hover);color:var(--tb-text)}
+.tb-primary{background:var(--accent);color:#000}
+.tb-primary:hover{background:#ff9a3c}
+.tb-vsep{width:1px;height:22px;background:var(--tb-sep);flex-shrink:0}
+
+/* ── DOCUMENTO ── */
+#doc{max-width:var(--page-w);margin:0 auto;padding:66px 0 60px}
+
+/* ── PÁGINA ── */
+.page{background:var(--white);margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.06),0 4px 20px rgba(0,0,0,.05);border-radius:3px;overflow:hidden;position:relative}
+.page::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent)}
+.page-inner{padding:48px 56px 44px 60px}
+
+/* ── CONTENTEDITABLE ── */
+[contenteditable]{outline:none;border-radius:3px;transition:background 120ms,box-shadow 120ms;cursor:text}
+[contenteditable]:hover{background:rgba(244,131,34,.07)}
+[contenteditable]:focus{background:rgba(244,131,34,.06);box-shadow:0 0 0 2px rgba(244,131,34,.35)}
+[contenteditable]:empty::before{content:attr(data-ph);color:var(--ink-4);pointer-events:none}
+/* campos editáveis no print ficam limpos */
+
+/* ── ELEMENTOS DE PÁGINA ── */
+.page-hdr{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:40px}
+.logo-wrap{display:flex;align-items:center;gap:9px}
+.logo-mark{width:32px;height:32px;background:var(--ink);border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:#fff}
+.logo-name{font-weight:700;font-size:14px;letter-spacing:-.02em}
+.logo-sub{font-size:11px;color:var(--ink-3);margin-top:1px}
+.meta-right{display:flex;align-items:center;gap:12px;justify-content:flex-end}
+.meta-empresa{font-weight:700;font-size:14px}
+.meta-date{font-size:11px;color:var(--ink-3);margin-top:2px}
+
+.lp-slider{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:2px;background:var(--tb-sep);outline:none;cursor:pointer}
+.lp-slider::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--accent);cursor:pointer}
+.lp-slider::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--accent);cursor:pointer;border:none}
+.lp-slider:disabled{opacity:.35;cursor:not-allowed}
+/* ── LOGO POPOVER ── */
+#logo-popover{
+  display:none;position:fixed;z-index:400;
+  background:#1a1a1a;border:1px solid rgba(255,255,255,.1);
+  border-radius:12px;padding:14px 16px;width:260px;
+  box-shadow:0 8px 32px rgba(0,0,0,.45);
+}
+#logo-popover.open{display:block}
+.lp-section-title{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:8px}
+.lp-preview{height:52px;border:1px dashed rgba(255,255,255,.12);border-radius:7px;display:flex;align-items:center;justify-content:center;margin-bottom:10px;overflow:hidden;background:rgba(255,255,255,.04)}
+.lp-preview img{max-height:44px;max-width:220px;object-fit:contain}
+#lp-preview-empty,#lp-company-empty{font-size:11px;color:rgba(255,255,255,.25)}
+.lp-row{margin-bottom:10px}
+.lp-lbl{display:flex;justify-content:space-between;font-size:11px;color:rgba(255,255,255,.45);margin-bottom:5px}
+.lp-actions{display:flex;gap:6px}
+.lp-btn{height:28px;padding:0 12px;border-radius:5px;font-family:var(--font);font-size:11px;font-weight:600;cursor:pointer;border:none;transition:all 120ms}
+.lp-btn-accent{background:var(--accent);color:#000}
+.lp-btn-accent:hover{background:#ff9a3c}
+.lp-btn-ghost{background:rgba(255,255,255,.08);color:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.1)}
+.lp-btn-ghost:hover{background:rgba(255,255,255,.14);color:#fff}
+.lp-btn-danger{background:rgba(224,52,52,.15);color:#e03434;border:1px solid rgba(224,52,52,.2);display:flex;align-items:center;justify-content:center}
+.lp-btn-danger:hover{background:#e03434;color:#fff}
+.lp-divider{height:1px;background:rgba(255,255,255,.08);margin:12px 0}
+/* capa */
+.cover-tag{display:inline-flex;align-items:center;gap:7px;background:var(--accent-dim);border:1px solid rgba(244,131,34,.2);border-radius:99px;padding:4px 12px;margin-bottom:20px}
+.cover-tag-dot{width:5px;height:5px;border-radius:50%;background:var(--accent);flex-shrink:0}
+.cover-tag-text{font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.cover-title{font-size:46px;font-weight:700;letter-spacing:-.04em;line-height:1.0;margin-bottom:12px;max-width:520px}
+.cover-title em{color:var(--accent);font-style:normal}
+.cover-bar{width:34px;height:3px;background:var(--accent);border-radius:2px;margin-bottom:16px}
+.cover-desc{font-size:15px;color:var(--ink-2);line-height:1.7;max-width:460px;margin-bottom:36px}
+.cover-stats{display:flex;gap:36px}
+.stat-val{font-size:24px;font-weight:700;letter-spacing:-.04em;color:var(--accent);font-feature-settings:'tnum'}
+.stat-lbl{font-size:11px;color:var(--ink-3);margin-top:1px}
+
+/* footer de página */
+.pfooter{border-top:1px solid var(--line);padding-top:14px;margin-top:28px;display:flex;align-items:center;justify-content:space-between}
+.pfooter-items{display:flex;gap:12px;align-items:center;font-size:11px;color:var(--ink-3)}
+.pfooter-dot{width:3px;height:3px;border-radius:50%;background:var(--line)}
+.pfooter-num{font-family:var(--mono);font-size:11px;color:var(--ink-4)}
+
+/* seção */
+.eyebrow{font-size:10px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.sec-title{font-size:21px;font-weight:700;letter-spacing:-.03em;margin-bottom:18px}
+
+/* info grid */
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:24px}
+.info-block{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:11px 14px}
+.info-lbl{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-bottom:3px}
+.info-val{font-size:13px;font-weight:600}
+
+/* tabela */
+.ptable{width:100%;border-collapse:collapse;margin-top:10px}
+.ptable th{background:var(--surface);padding:8px 12px;text-align:left;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);border-bottom:1px solid var(--line)}
+.ptable td{padding:10px 12px;border-bottom:1px solid var(--line);font-size:13px;color:var(--ink-2);vertical-align:top}
+.ptable tr:last-child td{border-bottom:none}
+.tname{font-weight:600;color:var(--ink)}
+.tdesc{font-size:11px;color:var(--ink-3);margin-top:2px}
+.tprice{font-weight:700;font-size:14px;color:var(--accent);font-feature-settings:'tnum';font-family:var(--mono);white-space:nowrap}
+.tbadge{display:inline-block;font-size:10px;font-weight:500;padding:2px 8px;border-radius:99px;background:rgba(28,184,126,.1);color:var(--green);border:1px solid rgba(28,184,126,.2)}
+
+/* summary */
+.summary-box{background:var(--ink);border-radius:var(--r);padding:18px 22px;margin-top:18px;display:flex;align-items:flex-end;justify-content:space-between;color:#fff}
+.sum-lbl{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:4px}
+.sum-val{font-size:32px;font-weight:700;letter-spacing:-.04em;font-feature-settings:'tnum';line-height:1}
+.sum-per{font-size:13px;font-weight:400;color:rgba(255,255,255,.3);margin-left:3px}
+.sum-break{font-size:11px;color:rgba(255,255,255,.25);margin-top:4px}
+.sum-right{text-align:right}
+.sum-validity{font-size:11px;color:rgba(255,255,255,.3);margin-bottom:3px}
+.sum-for{font-size:13px;color:rgba(255,255,255,.55)}
+
+/* notice */
+.notice{margin-top:14px;background:var(--accent-dim);border:1px solid rgba(244,131,34,.18);border-radius:var(--r);padding:12px 14px;display:flex;gap:10px;font-size:13px;color:var(--ink-2);line-height:1.6}
+
+/* ── PLANOS ── */
+.plans-section{margin-top:0}
+/* controles acima do grid — só visíveis na tela */
+.plans-controls{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.plans-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.plan-card{border:1.5px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;position:relative}
+.plan-card.featured{border-color:rgba(244,131,34,.4)}
+.plan-card-stripe{height:3px;background:var(--line)}
+.plan-card.featured .plan-card-stripe{background:var(--accent)}
+.plan-card-body{padding:16px;flex:1;display:flex;flex-direction:column}
+.plan-toolbar{display:none;position:absolute;top:6px;right:6px;gap:4px} /* mostrado em hover */
+.plan-card:hover .plan-toolbar{display:flex}
+.plan-tool-btn{width:24px;height:24px;border-radius:5px;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:11px;transition:all 120ms}
+.ptb-edit{background:rgba(59,130,246,.15);color:var(--blue)}
+.ptb-edit:hover{background:var(--blue);color:#fff}
+.ptb-star{background:rgba(244,131,34,.15);color:var(--accent)}
+.ptb-star:hover{background:var(--accent);color:#fff}
+.ptb-del{background:rgba(224,52,52,.12);color:var(--red)}
+.ptb-del:hover{background:var(--red);color:#fff}
+.plan-badge{display:inline-block;font-size:9px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:var(--accent-dim);color:var(--accent);border:1px solid rgba(244,131,34,.25);border-radius:99px;padding:2px 8px;margin-bottom:6px;width:fit-content}
+.plan-name{font-weight:700;font-size:13px;margin-bottom:6px;line-height:1.3}
+.plan-desc-txt{font-size:11px;color:var(--ink-3);line-height:1.55;margin-bottom:10px}
+.plan-price-wrap{margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.plan-price{font-size:22px;font-weight:700;letter-spacing:-.04em;font-feature-settings:'tnum';line-height:1}
+.plan-price.hi{color:var(--accent)}
+.plan-price sub{font-size:11px;font-weight:400;color:var(--ink-3);vertical-align:baseline}
+.plan-price sup{font-size:10px;font-weight:400;color:var(--ink-3);vertical-align:baseline}
+.plan-features{list-style:none;display:flex;flex-direction:column;gap:5px;flex:1}
+.plan-feature{display:flex;align-items:flex-start;gap:6px;font-size:11px;color:var(--ink-2);line-height:1.4}
+.pchk{width:13px;height:13px;border-radius:50%;background:rgba(28,184,126,.12);border:1px solid rgba(28,184,126,.25);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.pchk svg{width:7px;height:7px}
+.plans-empty{grid-column:1/-1;text-align:center;padding:40px 20px;color:var(--ink-4);border:1.5px dashed var(--line);border-radius:var(--r);font-size:13px}
+/* botão add plano */
+.add-plan-btn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 14px;background:transparent;border:1.5px dashed var(--accent);border-radius:6px;color:var(--accent);font-family:var(--font);font-size:12px;font-weight:600;cursor:pointer;transition:all 120ms}
+.add-plan-btn:hover{background:var(--accent-dim)}
+
+/* ── TIMELINE ── */
+.timeline{display:flex;flex-direction:column;position:relative;margin-left:12px;margin-bottom:28px}
+.timeline::before{content:'';position:absolute;left:0;top:12px;bottom:12px;width:2px;background:var(--line)}
+.timeline-item{display:flex;gap:16px;padding:9px 0;position:relative}
+.timeline-dot{width:10px;height:10px;border-radius:50%;background:var(--accent);flex-shrink:0;margin-top:5px;margin-left:-4px;z-index:1;position:relative;border:2px solid var(--white);box-shadow:0 0 0 2px var(--accent)}
+.tl-content{flex:1}
+.tl-step{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+.tl-title{font-size:13px;font-weight:600;margin-bottom:2px}
+.tl-desc{font-size:12px;color:var(--ink-2)}
+/* controles de passo */
+.tl-item-ctrl{display:none;gap:3px;align-items:center;flex-shrink:0;margin-top:4px}
+.timeline-item:hover .tl-item-ctrl{display:flex}
+.tl-ctrl-btn{width:22px;height:22px;border:none;border-radius:4px;cursor:pointer;font-size:11px;display:flex;align-items:center;justify-content:center;background:var(--surface);color:var(--ink-3);transition:all 100ms}
+.tl-ctrl-btn:hover{background:var(--line);color:var(--ink)}
+.tl-ctrl-del{color:var(--red) !important}
+.tl-ctrl-del:hover{background:rgba(224,52,52,.12) !important}
+/* add passo */
+.add-step-btn{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;background:transparent;border:1.5px dashed var(--line);border-radius:6px;color:var(--ink-3);font-family:var(--font);font-size:12px;font-weight:500;cursor:pointer;transition:all 120ms;margin-top:8px;margin-left:12px}
+.add-step-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* contact box */
+.contact-box{background:var(--ink);border-radius:var(--r);padding:18px 22px;display:flex;align-items:center;justify-content:space-between;color:#fff;border-left:3px solid var(--accent)}
+.contact-sublabel{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:3px}
+.contact-name{font-size:17px;font-weight:700;letter-spacing:-.02em}
+.contact-sub{font-size:12px;color:rgba(255,255,255,.3);margin-top:2px}
+.contact-right{text-align:right}
+.contact-for-lbl{font-size:11px;color:rgba(255,255,255,.3)}
+.contact-for-emp{font-size:14px;font-weight:600;color:var(--accent)}
+
+/* ── TOAST ── */
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(8px);background:var(--ink);color:#fff;font-size:13px;font-weight:500;padding:9px 20px;border-radius:99px;box-shadow:0 4px 20px rgba(0,0,0,.22);opacity:0;pointer-events:none;transition:opacity 220ms,transform 220ms;z-index:999;border-bottom:2px solid var(--accent);white-space:nowrap}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ── MODAIS ── */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(4px);z-index:300;align-items:center;justify-content:center}
+.modal-bg.open{display:flex}
+.modal-box{background:#fff;border-radius:14px;width:520px;max-width:96vw;padding:26px;box-shadow:0 12px 48px rgba(0,0,0,.18)}
+.modal-title{font-size:16px;font-weight:700;margin-bottom:6px}
+.modal-desc{font-size:13px;color:var(--ink-2);margin-bottom:14px;line-height:1.6}
+.modal-grid{display:grid;gap:10px}
+.modal-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.modal-field{display:flex;flex-direction:column;gap:5px}
+.modal-lbl{font-size:11px;font-weight:600;color:var(--ink-3);letter-spacing:.04em}
+.modal-input{height:36px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:0 10px;font-family:var(--font);font-size:13px;color:var(--ink);outline:none}
+.modal-input:focus{border-color:var(--accent)}
+.modal-textarea{min-height:60px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-family:var(--font);font-size:13px;color:var(--ink);outline:none;resize:vertical;line-height:1.5}
+.modal-textarea:focus{border-color:var(--accent)}
+select.modal-input{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 8px center}
+/* items list no modal */
+.items-list{display:flex;flex-direction:column;gap:5px;margin-bottom:6px}
+.item-row{display:flex;gap:6px;align-items:center}
+.item-row .modal-input{flex:1;height:32px;font-size:12px}
+.item-del-btn{width:28px;height:28px;border:none;border-radius:5px;background:rgba(224,52,52,.1);color:var(--red);cursor:pointer;font-size:14px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.item-del-btn:hover{background:var(--red);color:#fff}
+.add-item-row{display:flex;gap:6px}
+.add-item-row .modal-input{flex:1;height:32px;font-size:12px}
+.modal-check-row{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2);cursor:pointer}
+.modal-check-row input{accent-color:var(--accent);width:15px;height:15px}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+.mbtn{height:36px;padding:0 18px;border-radius:7px;font-family:var(--font);font-size:13px;font-weight:600;cursor:pointer;border:none}
+.mbtn-ghost{background:var(--surface);color:var(--ink-2);border:1px solid var(--line)}
+.mbtn-ghost:hover{background:var(--line)}
+.mbtn-primary{background:var(--accent);color:#000}
+.mbtn-primary:hover{background:#ff9a3c}
+.mbtn-danger{background:rgba(224,52,52,.1);color:var(--red);border:1px solid rgba(224,52,52,.2)}
+.mbtn-danger:hover{background:var(--red);color:#fff}
+/* import textarea */
+#import-textarea{width:100%;height:180px;background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:10px;font-family:var(--mono);font-size:11px;color:var(--ink-2);outline:none;resize:vertical;line-height:1.7}
+#import-textarea:focus{border-color:var(--accent)}
+.import-status{font-size:12px;margin-top:6px;min-height:16px}
+
+/* ── PRINT ── */
+@media print{
+  @page{size:A4 portrait;margin:12mm 14mm}
+  body{background:#fff}
+  #toolbar,#toast,.modal-bg,.plans-controls,.add-plan-btn,.plan-toolbar,.tl-item-ctrl,.add-step-btn,#btn-sum-per,#sum-ctrl,#logo-popover{display:none!important}
+  #doc{padding:0;max-width:100%}
+  .page{box-shadow:none;margin-bottom:0;page-break-after:always;border-radius:0}
+  .page:last-child{page-break-after:avoid}
+  .page::before{display:none}
+  .page-inner{padding:28px 32px 24px}
+  [contenteditable]:hover,[contenteditable]:focus{background:transparent!important;box-shadow:none!important}
+  body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<!-- TOOLBAR -->
+<div id="toolbar">
+  <div class="tb-logo">
+    <div class="tb-logo-mark">V</div>
+    Viskoo
+  </div>
+  <div class="tb-spacer"></div>
+
+  <!-- Upload de logo -->
+  <button class="tb-btn tb-ghost" id="btn-logo-toggle" onclick="toggleLogoPopover(event)" title="Gerenciar logo da empresa">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+    Logo
+  </button>
+  <input type="file" id="logo-file-input" accept="image/*" style="display:none" onchange="uploadLogo(event)"/>
+
+  <!-- Dark / Light toggle -->
+  <button class="tb-btn tb-ghost" id="btn-theme" onclick="toggleTheme()" title="Alternar dark/light">
+    <svg id="icon-moon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    <svg id="icon-sun" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+    <span id="theme-label">Dark</span>
+  </button>
+
+  <div class="tb-vsep"></div>
+
+  <button class="tb-btn tb-ghost" onclick="openImport()">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+    Importar
+  </button>
+  <button class="tb-btn tb-ghost" onclick="exportJson()">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+    Salvar
+  </button>
+  <button class="tb-btn tb-primary" onclick="window.print()">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+    PDF
+  </button>
+</div>
+
+<!-- DOCUMENTO -->
+<div id="doc">
+
+  <!-- PG 1 — CAPA -->
+  <div class="page">
+  <div class="page-inner">
+    <div class="page-hdr">
+      <div class="logo-wrap">
+        <div class="logo-mark" id="logo-mark-1">
+          <img id="logo-img-1" src="" style="display:none;width:100%;height:100%;object-fit:contain;border-radius:8px"/>
+          <span id="logo-letter-1">V</span>
+        </div>
+        <div>
+          <div class="logo-name" contenteditable data-ph="Viskoo" id="f-logo-name">Viskoo</div>
+          <div class="logo-sub" contenteditable data-ph="Subtítulo" id="f-logo-sub">Marketing Digital</div>
+        </div>
+      </div>
+      <div class="meta-right">
+        <div class="client-logo-wrap" id="client-logo-wrap-1">
+          <img class="client-logo-img" id="client-logo-img-1" src="" alt="Logo"/>
+        </div>
+        <div class="meta-text">
+          <div class="meta-empresa" contenteditable data-ph="Nome da empresa" id="f-empresa">EMPRESA</div>
+          <div class="meta-date" contenteditable data-ph="Data" id="f-data"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cover-tag"><div class="cover-tag-dot"></div><span class="cover-tag-text" contenteditable data-ph="Label" id="f-cover-tag">Proposta Comercial</span></div>
+
+    <h1 class="cover-title">
+      <span contenteditable data-ph="Linha 1" id="f-t1">Marketing que</span><br>
+      <em><span contenteditable data-ph="Linha 2 (laranja)" id="f-t2">gera resultado</span></em><br>
+      <span contenteditable data-ph="Linha 3" id="f-t3">de verdade.</span>
+    </h1>
+    <div class="cover-bar"></div>
+    <p class="cover-desc" contenteditable data-ph="Descrição da capa" id="f-desc">Preparamos esta proposta especialmente para você. Nosso objetivo é transformar sua presença digital em uma máquina de geração de clientes — com estratégia, execução e acompanhamento próximo.</p>
+
+    <div class="cover-stats">
+      <div><div class="stat-val" contenteditable data-ph="Valor" id="f-s1v">+30</div><div class="stat-lbl" contenteditable data-ph="Label" id="f-s1l">clientes ativos</div></div>
+      <div><div class="stat-val" contenteditable data-ph="Valor" id="f-s2v">24/7</div><div class="stat-lbl" contenteditable data-ph="Label" id="f-s2l">monitoramento</div></div>
+      <div><div class="stat-val" contenteditable data-ph="Valor" id="f-s3v">Meta+Google</div><div class="stat-lbl" contenteditable data-ph="Label" id="f-s3l">plataformas</div></div>
+    </div>
+
+    <div class="pfooter">
+      <div class="pfooter-items">
+        <span contenteditable data-ph="email" id="f-cemail">josias@viskoo.com.br</span>
+        <div class="pfooter-dot"></div>
+        <span contenteditable data-ph="telefone" id="f-ctel">16 99343-8187</span>
+        <div class="pfooter-dot"></div>
+        <span contenteditable data-ph="site" id="f-csite">viskoo.com.br</span>
+      </div>
+      <div class="pfooter-num" contenteditable data-ph="01" id="f-pg1">01</div>
+    </div>
+  </div>
+  </div>
+
+  <!-- PG 2 — RESUMO -->
+  <div class="page">
+  <div class="page-inner">
+    <div class="page-hdr">
+      <div class="logo-wrap">
+        <div class="logo-mark" id="logo-mark-2"><img id="logo-img-2" src="" style="display:none;width:100%;height:100%;object-fit:contain;border-radius:8px"/><span id="logo-letter-2">V</span></div>
+        <div><div class="logo-name" id="m-logo-name"></div><div class="logo-sub" id="m-logo-sub"></div></div>
+      </div>
+      <div class="meta-right"><div class="client-logo-wrap"><img class="client-logo-img" id="client-logo-img-2" src="" alt="Logo"/></div><div class="meta-text"><div class="meta-empresa" id="m-empresa-2"></div><div class="meta-date" id="m-data-2"></div></div></div>
+    </div>
+
+    <div class="eyebrow" contenteditable data-ph="Eyebrow" id="f-p2-eyebrow1">Dados da proposta</div>
+    <div class="sec-title" contenteditable data-ph="Título" id="f-p2-title1">Resumo do investimento</div>
+
+    <div class="info-grid">
+      <div class="info-block"><div class="info-lbl" contenteditable data-ph="Label" id="f-lbl-empresa">Empresa</div><div class="info-val" id="m-empresa-ib"></div></div>
+      <div class="info-block"><div class="info-lbl" contenteditable data-ph="Label" id="f-lbl-resp">Responsável</div><div class="info-val" contenteditable data-ph="Nome do responsável" id="f-responsavel"></div></div>
+      <div class="info-block"><div class="info-lbl" contenteditable data-ph="Label" id="f-lbl-data">Data</div><div class="info-val" id="m-data-ib"></div></div>
+      <div class="info-block"><div class="info-lbl" contenteditable data-ph="Label" id="f-lbl-val">Validade</div><div class="info-val" contenteditable data-ph="Ex: 15 dias" id="f-validade">15 dias</div></div>
+    </div>
+
+    <div class="eyebrow" contenteditable data-ph="Eyebrow" id="f-p2-eyebrow2">Serviços contratados</div>
+    <div class="sec-title" contenteditable data-ph="Título" id="f-p2-title2">O que está incluído</div>
+
+    <table class="ptable">
+      <thead><tr><th contenteditable id="f-th1">Serviço</th><th contenteditable id="f-th2">Tipo</th><th contenteditable id="f-th3">Valor</th></tr></thead>
+      <tbody id="ptable-body"><tr><td colspan="3" style="text-align:center;color:var(--ink-4);padding:20px">Adicione planos na página de planos abaixo ↓</td></tr></tbody>
+    </table>
+
+    <div id="sum-ctrl" style="display:none;justify-content:flex-end;margin-top:10px;margin-bottom:-2px">
+      <button onclick="toggleSummaryCard()" id="btn-sum-card"
+        style="background:transparent;border:1px solid var(--line);border-radius:5px;font-size:11px;color:var(--ink-3);cursor:pointer;font-family:var(--font);padding:2px 10px;line-height:1.7;transition:all 120ms"
+        onmouseover="this.style.borderColor='var(--accent)';this.style.color='var(--accent)'"
+        onmouseout="this.style.borderColor='var(--line)';this.style.color='var(--ink-3)'"
+        title="Mostrar/ocultar card de investimento total">Ocultar card de total</button>
+    </div>
+
+    <div id="summary-wrap" style="display:none">
+      <div class="summary-box">
+        <div>
+          <div class="sum-lbl" contenteditable id="f-sum-lbl">Investimento total</div>
+          <div style="display:flex;align-items:baseline;gap:0">
+            <span class="sum-val" id="s-value">R$0</span>
+            <span class="sum-per" id="s-per">/mês</span>
+            <button onclick="toggleSumPer()" title="Mostrar/ocultar periodicidade"
+              style="margin-left:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:4px;color:rgba(255,255,255,.45);font-size:10px;padding:1px 6px;cursor:pointer;font-family:var(--font);line-height:1.6"
+              id="btn-sum-per">ocultar</button>
+          </div>
+          <div class="sum-break" id="s-break"></div>
+        </div>
+        <div class="sum-right">
+          <div class="sum-validity">Válido por <span id="m-validade"></span></div>
+          <div class="sum-for" id="m-resp"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="notice">
+      <span style="font-size:15px;flex-shrink:0">💡</span>
+      <div contenteditable data-ph="Observação para o cliente" id="f-obs">Todos os serviços iniciam com uma reunião de Onboarding e Briefing para alinhamento estratégico. Agendamos assim que a proposta for aprovada.</div>
+    </div>
+
+    <div class="pfooter">
+      <div class="pfooter-items"><span id="m-email-f2"></span><div class="pfooter-dot"></div><span id="m-tel-f2"></span></div>
+      <div class="pfooter-num" contenteditable id="f-pg2">02</div>
+    </div>
+  </div>
+  </div>
+
+  <!-- PG 3 — PLANOS -->
+  <div class="page">
+  <div class="page-inner">
+    <div class="page-hdr">
+      <div class="logo-wrap">
+        <div class="logo-mark" id="logo-mark-3"><img id="logo-img-3" src="" style="display:none;width:100%;height:100%;object-fit:contain;border-radius:8px"/><span id="logo-letter-3">V</span></div>
+        <div><div class="logo-name" id="m-logo-name-3"></div><div class="logo-sub" id="m-logo-sub-3"></div></div>
+      </div>
+      <div class="meta-right"><div class="client-logo-wrap"><img class="client-logo-img" id="client-logo-img-3" src="" alt="Logo"/></div><div class="meta-text"><div class="meta-empresa" id="m-empresa-3"></div><div class="meta-date" id="m-data-3"></div></div></div>
+    </div>
+
+    <div class="eyebrow" contenteditable data-ph="Eyebrow" id="f-p3-eyebrow">Planos</div>
+    <div class="sec-title" contenteditable data-ph="Título" id="f-p3-title">Detalhamento dos serviços</div>
+
+    <div class="plans-section">
+      <div class="plans-controls">
+        <span style="font-size:12px;color:var(--ink-3)">Clique em <strong>+ Adicionar plano</strong> para incluir um card</span>
+        <button class="add-plan-btn" onclick="openAddPlan()">+ Adicionar plano</button>
+      </div>
+      <div class="plans-grid" id="plans-grid">
+        <div class="plans-empty">Clique em "+ Adicionar plano" acima para criar o primeiro card.</div>
+      </div>
+    </div>
+
+    <div class="pfooter" style="margin-top:20px">
+      <div class="pfooter-items"><span id="m-email-f3"></span><div class="pfooter-dot"></div><span id="m-tel-f3"></span></div>
+      <div class="pfooter-num" contenteditable id="f-pg3">03</div>
+    </div>
+  </div>
+  </div>
+
+  <!-- PG 4 — PRÓXIMOS PASSOS -->
+  <div class="page">
+  <div class="page-inner" style="display:flex;flex-direction:column;min-height:460px">
+    <div class="page-hdr">
+      <div class="logo-wrap">
+        <div class="logo-mark" id="logo-mark-4"><img id="logo-img-4" src="" style="display:none;width:100%;height:100%;object-fit:contain;border-radius:8px"/><span id="logo-letter-4">V</span></div>
+        <div><div class="logo-name" id="m-logo-name-4"></div><div class="logo-sub" id="m-logo-sub-4"></div></div>
+      </div>
+      <div class="meta-right"><div class="client-logo-wrap"><img class="client-logo-img" id="client-logo-img-4" src="" alt="Logo"/></div><div class="meta-text"><div class="meta-empresa" id="m-empresa-4"></div><div class="meta-date" id="m-data-4"></div></div></div>
+    </div>
+
+    <div class="eyebrow" contenteditable data-ph="Eyebrow" id="f-p4-eyebrow">Próximos passos</div>
+    <div class="sec-title" contenteditable data-ph="Título" id="f-p4-title">Como funciona o início</div>
+    <p style="font-size:14px;color:var(--ink-2);line-height:1.7;max-width:480px;margin-bottom:22px"
+       contenteditable data-ph="Introdução" id="f-p4-intro">Após a aprovação, iniciamos o onboarding. Rápido, estruturado e focado em resultado desde o primeiro dia.</p>
+
+    <div class="timeline" id="timeline-list"></div>
+    <button class="add-step-btn" onclick="addStep()">+ Adicionar passo</button>
+
+    <div class="contact-box" style="margin-top:auto">
+      <div>
+        <div class="contact-sublabel" contenteditable data-ph="Label" id="f-contact-lbl">Dúvidas? Fale conosco</div>
+        <div class="contact-name">
+          <span contenteditable data-ph="Seu nome" id="f-cnome">Josias</span>
+          · <span contenteditable data-ph="Telefone" id="f-ctel2">16 99343-8187</span>
+        </div>
+        <div class="contact-sub">
+          <span contenteditable data-ph="Email" id="f-cemail2">josias@viskoo.com.br</span>
+          · <span contenteditable data-ph="Site" id="f-csite2">viskoo.com.br</span>
+        </div>
+      </div>
+      <div class="contact-right">
+        <div class="contact-for-lbl" contenteditable data-ph="Label" id="f-contact-for-lbl">Proposta para</div>
+        <div class="contact-for-emp" id="m-empresa-cb"></div>
+        <div id="m-resp-cb" style="font-size:12px;color:rgba(255,255,255,.4)"></div>
+      </div>
+    </div>
+
+    <div class="pfooter">
+      <div class="pfooter-items"><span id="m-email-f4"></span><div class="pfooter-dot"></div><span id="m-tel-f4"></span></div>
+      <div class="pfooter-num" contenteditable id="f-pg4">04</div>
+    </div>
+  </div>
+  </div>
+
+</div><!-- /doc -->
+
+<!-- MODAL: importar -->
+<div class="modal-bg" id="modal-import" onclick="if(event.target===this)closeImport()">
+  <div class="modal-box">
+    <div class="modal-title">Importar proposta</div>
+    <div class="modal-desc">Cole o JSON de uma proposta salva. O documento será reconstruído automaticamente.</div>
+    <textarea id="import-textarea" spellcheck="false" placeholder="Cole o JSON aqui..." oninput="previewImport()"></textarea>
+    <div class="import-status" id="import-status"></div>
+    <div class="modal-actions">
+      <button class="mbtn mbtn-ghost" onclick="closeImport()">Cancelar</button>
+      <button class="mbtn mbtn-primary" id="import-apply-btn" onclick="applyImport()" disabled>Aplicar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: adicionar/editar plano -->
+<div class="modal-bg" id="modal-plan" onclick="if(event.target===this)closePlanModal()">
+  <div class="modal-box" style="width:580px">
+    <div class="modal-title" id="plan-modal-title">Adicionar plano</div>
+    <div class="modal-grid">
+      <div class="modal-field">
+        <div class="modal-lbl">Nome do plano</div>
+        <input class="modal-input" id="pm-nome" placeholder="Ex: Plano Único™ Essencial"/>
+      </div>
+      <div class="modal-row">
+        <div class="modal-field">
+          <div class="modal-lbl">Preço (R$)</div>
+          <input class="modal-input" id="pm-preco" type="number" placeholder="2200"/>
+        </div>
+        <div class="modal-field">
+          <div class="modal-lbl">Periodicidade</div>
+          <select class="modal-input" id="pm-per">
+            <option value="mês">Mensal</option>
+            <option value="único">Único</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-field">
+        <div class="modal-lbl">Descrição curta</div>
+        <textarea class="modal-textarea" id="pm-desc" placeholder="Breve descrição do plano..."></textarea>
+      </div>
+      <div class="modal-field">
+        <div class="modal-lbl">Itens inclusos</div>
+        <div class="items-list" id="pm-items-list"></div>
+        <div class="add-item-row">
+          <input class="modal-input" id="pm-new-item" placeholder="+ Novo item" onkeydown="if(event.key==='Enter'){event.preventDefault();addPlanItem()}"/>
+          <button class="mbtn mbtn-ghost" style="height:32px;padding:0 12px;font-size:12px" onclick="addPlanItem()">Add</button>
+        </div>
+      </div>
+      <label class="modal-check-row">
+        <input type="checkbox" id="pm-destaque"/> Marcar como recomendado
+      </label>
+    </div>
+    <div class="modal-actions">
+      <button class="mbtn mbtn-ghost" onclick="closePlanModal()">Cancelar</button>
+      <button class="mbtn mbtn-danger" id="pm-delete-btn" onclick="deletePlanFromModal()" style="display:none">Excluir</button>
+      <button class="mbtn mbtn-primary" onclick="savePlan()">Salvar plano</button>
+    </div>
+  </div>
+</div>
+
+<!-- POPOVER LOGO -->
+<div id="logo-popover">
+  <div class="lp-section-title">Logo da sua empresa</div>
+  <div class="lp-preview">
+    <img id="lp-company-img" src="" alt="" style="display:none"/>
+    <span id="lp-company-empty">Nenhuma imagem</span>
+  </div>
+  <div class="lp-actions">
+    <button class="lp-btn lp-btn-accent" onclick="document.getElementById('company-logo-file').click()">Subir</button>
+    <button class="lp-btn lp-btn-ghost" id="lp-company-vis" onclick="toggleCompanyLogoVisibility()">Ocultar</button>
+    <button class="lp-btn lp-btn-danger" id="lp-company-remove" onclick="removeCompanyLogo()" style="display:none">✕</button>
+  </div>
+  <input type="file" id="company-logo-file" accept="image/*" style="display:none" onchange="uploadCompanyLogo(event)"/>
+  <div class="lp-divider"></div>
+  <div class="lp-section-title">Logo do cliente</div>
+  <div class="lp-preview">
+    <img id="lp-preview-img" src="" alt="" style="display:none"/>
+    <span id="lp-preview-empty">Nenhum logo subido</span>
+  </div>
+  <div class="lp-row">
+    <div class="lp-lbl">
+      <span>Tamanho</span>
+      <span id="lp-size-val">36px</span>
+    </div>
+    <input type="range" class="lp-slider" id="lp-slider" min="20" max="80" value="36" oninput="resizeLogo(this.value)"/>
+  </div>
+  <div class="lp-actions">
+    <button class="lp-btn lp-btn-accent" onclick="document.getElementById('logo-file-input').click()">Subir</button>
+    <button class="lp-btn lp-btn-ghost" id="lp-toggle-vis" onclick="toggleLogoVisibility()">Ocultar</button>
+    <button class="lp-btn lp-btn-danger" id="lp-remove" onclick="removeLogo()" style="display:none">✕</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+/* ═══════════════════════════
+   ESTADO
+   ═══════════════════════════ */
+let plans = []; // cards de planos na proposta
+let steps = [
+  {titulo:'Aprovação da proposta',    desc:'Você confirma os serviços e assinamos o contrato.'},
+  {titulo:'Reunião de Onboarding',    desc:'Call de 60 min: negócio, público e objetivos. A estratégia começa aqui.'},
+  {titulo:'Reunião de Briefing',      desc:'Identidade visual, tom de voz, referências e materiais.'},
+  {titulo:'Configuração e estrutura', desc:'Contas de anúncio, pixel, BM e integrações. Prazo: 3–5 dias úteis.'},
+  {titulo:'🚀 Campanha no ar',        desc:'Criativos aprovados, meet semanal e dashboard com dados atualizados.'},
+];
+let editingPlanIdx = -1; // -1 = novo
+
+/* ═══════════════════════════
+   UTILS
+   ═══════════════════════════ */
+function gt(id){ const e=document.getElementById(id); return e?e.textContent.trim():'' }
+function st(id,v){ const e=document.getElementById(id); if(e) e.textContent=v||'' }
+function fmtP(n){ return 'R$'+Number(n).toLocaleString('pt-BR') }
+function uid(){ return 'p'+Date.now()+Math.random().toString(36).slice(2,5) }
+function today(){
+  const d=new Date(), M=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+  return d.getDate()+' de '+M[d.getMonth()]+' de '+d.getFullYear()
+}
+let toastT;
+function toast(m){ const e=document.getElementById('toast'); if(!e)return; e.textContent=m; e.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>e.classList.remove('show'),2400) }
+
+/* ═══════════════════════════
+   MIRRORS
+   ═══════════════════════════ */
+function syncMirrors(){
+  const empresa=gt('f-empresa'), data=gt('f-data');
+  const email=gt('f-cemail'), tel=gt('f-ctel');
+  const resp=gt('f-responsavel'), val=gt('f-validade');
+  const lname=gt('f-logo-name'), lsub=gt('f-logo-sub');
+
+  st('m-logo-name',lname); st('m-logo-sub',lsub);
+  st('m-logo-name-3',lname); st('m-logo-sub-3',lsub);
+  st('m-logo-name-4',lname); st('m-logo-sub-4',lsub);
+  ['m-empresa-2','m-empresa-3','m-empresa-4','m-empresa-ib','m-empresa-cb'].forEach(id=>st(id,empresa));
+  ['m-data-2','m-data-3','m-data-4','m-data-ib'].forEach(id=>st(id,data));
+  ['m-email-f2','m-email-f3','m-email-f4'].forEach(id=>st(id,email));
+  ['m-tel-f2','m-tel-f3','m-tel-f4'].forEach(id=>st(id,tel));
+  st('m-validade',val);
+  st('m-resp',resp?'Para: '+resp:'');
+  st('m-resp-cb',resp?resp:'');
+}
+
+/* ═══════════════════════════
+   TABELA (pg 2)
+   ═══════════════════════════ */
+function renderTable(){
+  const tbody=document.getElementById('ptable-body');
+  const sw=document.getElementById('summary-wrap');
+  const ctrl=document.getElementById('sum-ctrl');
+  const btn=document.getElementById('btn-sum-card');
+  if(!tbody) return;
+  if(!plans.length){
+    tbody.innerHTML='<tr><td colspan="3" style="text-align:center;color:var(--ink-4);padding:20px">Adicione planos na página de planos abaixo ↓</td></tr>';
+    if(sw) sw.style.display='none';
+    if(ctrl) ctrl.style.display='none';
+    return;
+  }
+  tbody.innerHTML=plans.map(p=>'<tr><td><div class="tname">'+p.nome+'</div><div class="tdesc">'+p.desc+'</div></td><td><span class="tbadge">'+(p.tipo==='unico'?'Único':'Mensal')+'</span></td><td class="tprice">'+fmtP(p.preco)+'</td></tr>').join('');
+  const total=plans.reduce((s,p)=>s+Number(p.preco),0);
+  const hasMensal=plans.some(p=>p.tipo==='mensal');
+  const hasUnico=plans.some(p=>p.tipo==='unico');
+  const totM=plans.filter(p=>p.tipo==='mensal').reduce((s,p)=>s+Number(p.preco),0);
+  const totU=plans.filter(p=>p.tipo==='unico').reduce((s,p)=>s+Number(p.preco),0);
+  st('s-value',fmtP(total));
+  st('s-per',hasMensal?'/mês':'/único');
+  st('s-break',(hasMensal&&hasUnico)?fmtP(totM)+'/mês + '+fmtP(totU)+' único':'');
+  if(ctrl) ctrl.style.display='flex';
+  if(btn) btn.textContent = summaryCardVisible ? 'Ocultar card de total' : 'Exibir card de total';
+  if(sw) sw.style.display = summaryCardVisible ? 'block' : 'none';
+}
+
+/* ═══════════════════════════
+   CARDS (pg 3)
+   ═══════════════════════════ */
+function chk(){ return '<div class="pchk"><svg viewBox="0 0 10 10" fill="none" stroke="#1cb87e" stroke-width="1.8"><polyline points="2,5 4,7 8,3"/></svg></div>' }
+
+function renderCards(){
+  const grid=document.getElementById('plans-grid');
+  if(!grid) return;
+  if(!plans.length){
+    grid.innerHTML='<div class="plans-empty">Clique em "+ Adicionar plano" acima para criar o primeiro card.</div>'; return;
+  }
+  var html='';
+  for(var i=0;i<plans.length;i++){
+    var p=plans[i];
+    html+='<div class="plan-card'+(p.destaque?' featured':'')+'">';
+    html+='<div class="plan-card-stripe"></div>';
+    // toolbar de hover (não aparece no print)
+    html+='<div class="plan-toolbar">';
+    html+='<button class="plan-tool-btn ptb-edit" data-action="edit-plan" data-idx="'+i+'" title="Editar">✎</button>';
+    html+='<button class="plan-tool-btn ptb-star" data-action="toggle-dest" data-idx="'+i+'" title="'+(p.destaque?'Remover destaque':'Marcar recomendado')+'">'+(p.destaque?'★':'☆')+'</button>';
+    html+='<button class="plan-tool-btn ptb-del" data-action="del-plan" data-idx="'+i+'" title="Excluir">✕</button>';
+    html+='</div>';
+    html+='<div class="plan-card-body">';
+    if(p.destaque) html+='<div class="plan-badge">Recomendado</div>';
+    html+='<div class="plan-name">'+p.nome+'</div>';
+    html+='<div class="plan-desc-txt">'+p.desc+'</div>';
+    html+='<div class="plan-price-wrap"><div class="plan-price'+(p.destaque?' hi':'')+'"><sub>R$</sub>'+Number(p.preco).toLocaleString('pt-BR')+'<sup>/'+p.per+'</sup></div></div>';
+    html+='<ul class="plan-features">';
+    for(var j=0;j<p.itens.length;j++) html+='<li class="plan-feature">'+chk()+'<span>'+p.itens[j]+'</span></li>';
+    html+='</ul>';
+    html+='</div></div>';
+  }
+  grid.innerHTML=html;
+}
+
+// delegation para botões dos cards
+document.addEventListener('click',function(e){
+  var btn=e.target.closest('[data-action]');
+  if(!btn) return;
+  var action=btn.dataset.action;
+  var idx=parseInt(btn.dataset.idx);
+  if(action==='edit-plan'){ openEditPlan(idx); }
+  else if(action==='toggle-dest'){ plans[idx].destaque=!plans[idx].destaque; renderCards(); autoSave(); }
+  else if(action==='del-plan'){ plans.splice(idx,1); renderCards(); renderTable(); autoSave(); toast('Plano removido.'); }
+  else if(action==='del-step'){ steps.splice(idx,1); renderTimeline(); autoSave(); }
+  else if(action==='move-step'){
+    var dir=parseInt(btn.dataset.dir);
+    var j=idx+dir;
+    if(j>=0&&j<steps.length){ var tmp=steps[idx]; steps[idx]=steps[j]; steps[j]=tmp; renderTimeline(); autoSave(); }
+  }
+});
+
+/* ── MODAL PLANO ── */
+let planItemsTmp = [];
+
+function openAddPlan(){
+  editingPlanIdx=-1;
+  planItemsTmp=[];
+  document.getElementById('plan-modal-title').textContent='Adicionar plano';
+  document.getElementById('pm-nome').value='';
+  document.getElementById('pm-preco').value='';
+  document.getElementById('pm-per').value='mês';
+  document.getElementById('pm-desc').value='';
+  document.getElementById('pm-destaque').checked=false;
+  document.getElementById('pm-delete-btn').style.display='none';
+  renderPlanItems();
+  document.getElementById('modal-plan').classList.add('open');
+  setTimeout(()=>document.getElementById('pm-nome').focus(),100);
+}
+
+function openEditPlan(idx){
+  editingPlanIdx=idx;
+  var p=plans[idx];
+  planItemsTmp=p.itens.slice();
+  document.getElementById('plan-modal-title').textContent='Editar plano';
+  document.getElementById('pm-nome').value=p.nome;
+  document.getElementById('pm-preco').value=p.preco;
+  document.getElementById('pm-per').value=p.per;
+  document.getElementById('pm-desc').value=p.desc;
+  document.getElementById('pm-destaque').checked=!!p.destaque;
+  document.getElementById('pm-delete-btn').style.display='inline-flex';
+  renderPlanItems();
+  document.getElementById('modal-plan').classList.add('open');
+}
+
+function closePlanModal(){ document.getElementById('modal-plan').classList.remove('open'); }
+
+function renderPlanItems(){
+  var list=document.getElementById('pm-items-list');
+  if(!list) return;
+  var html='';
+  for(var i=0;i<planItemsTmp.length;i++){
+    html+='<div class="item-row">';
+    html+='<input class="modal-input" value="'+planItemsTmp[i].replace(/"/g,'&quot;')+'" oninput="planItemsTmp['+i+']=this.value" style="height:32px;font-size:12px"/>';
+    html+='<button class="item-del-btn" onclick="planItemsTmp.splice('+i+',1);renderPlanItems()">✕</button>';
+    html+='</div>';
+  }
+  list.innerHTML=html;
+}
+
+function addPlanItem(){
+  var inp=document.getElementById('pm-new-item');
+  var val=inp.value.trim();
+  if(!val) return;
+  planItemsTmp.push(val);
+  inp.value='';
+  renderPlanItems();
+  inp.focus();
+}
+
+function savePlan(){
+  var nome=document.getElementById('pm-nome').value.trim();
+  var preco=parseFloat(document.getElementById('pm-preco').value)||0;
+  if(!nome){ toast('Informe o nome do plano.'); return; }
+  var p={
+    id: editingPlanIdx>=0 ? plans[editingPlanIdx].id : uid(),
+    nome: nome,
+    preco: preco,
+    per: document.getElementById('pm-per').value,
+    tipo: document.getElementById('pm-per').value==='único'?'unico':'mensal',
+    desc: document.getElementById('pm-desc').value.trim(),
+    destaque: document.getElementById('pm-destaque').checked,
+    itens: planItemsTmp.filter(x=>x.trim())
+  };
+  if(editingPlanIdx>=0) plans[editingPlanIdx]=p;
+  else plans.push(p);
+  closePlanModal();
+  renderCards();
+  renderTable();
+  autoSave();
+  toast(editingPlanIdx>=0?'✓ Plano atualizado!':'✓ Plano adicionado!');
+}
+
+function deletePlanFromModal(){
+  if(editingPlanIdx<0) return;
+  plans.splice(editingPlanIdx,1);
+  closePlanModal();
+  renderCards();
+  renderTable();
+  autoSave();
+  toast('Plano excluído.');
+}
+
+/* ═══════════════════════════
+   TIMELINE (pg 4)
+   ═══════════════════════════ */
+function renderTimeline(){
+  var wrap=document.getElementById('timeline-list');
+  if(!wrap) return;
+  var html='';
+  for(var i=0;i<steps.length;i++){
+    var s=steps[i];
+    html+='<div class="timeline-item">';
+    html+='<div class="timeline-dot"></div>';
+    html+='<div class="tl-content">';
+    html+='<div class="tl-step">Passo '+String(i+1).padStart(2,'0')+'</div>';
+    html+='<div class="tl-title" contenteditable data-ph="Título do passo" oninput="steps['+i+'].titulo=this.textContent;autoSave()">'+s.titulo+'</div>';
+    html+='<div class="tl-desc" contenteditable data-ph="Descrição" oninput="steps['+i+'].desc=this.textContent;autoSave()">'+s.desc+'</div>';
+    html+='</div>';
+    // controles
+    html+='<div class="tl-item-ctrl">';
+    if(i>0) html+='<button class="tl-ctrl-btn" data-action="move-step" data-idx="'+i+'" data-dir="-1" title="Mover acima">↑</button>';
+    if(i<steps.length-1) html+='<button class="tl-ctrl-btn" data-action="move-step" data-idx="'+i+'" data-dir="1" title="Mover abaixo">↓</button>';
+    html+='<button class="tl-ctrl-btn tl-ctrl-del" data-action="del-step" data-idx="'+i+'" title="Remover">✕</button>';
+    html+='</div>';
+    html+='</div>';
+  }
+  wrap.innerHTML=html;
+}
+
+function addStep(){
+  steps.push({titulo:'Novo passo',desc:'Descreva o que acontece nesta etapa.'});
+  renderTimeline();
+  autoSave();
+  // focar no título do último passo
+  setTimeout(()=>{
+    var items=document.querySelectorAll('#timeline-list .tl-title');
+    var last=items[items.length-1];
+    if(last){ last.focus(); var r=document.createRange(); r.selectNodeContents(last); var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  },50);
+}
+
+/* ═══════════════════════════
+   AUTO-SAVE
+   ═══════════════════════════ */
+let saveT;
+function autoSave(){
+  clearTimeout(saveT);
+  saveT=setTimeout(()=>{
+    try{ localStorage.setItem('viskoo-proposta-v3',JSON.stringify(buildSnap())); }catch(e){}
+  },700);
+}
+
+function buildSnap(){
+  return {
+    v:3, ts:Date.now(), plans, steps,
+    fields:{
+      logoName:gt('f-logo-name'), logoSub:gt('f-logo-sub'),
+      empresa:gt('f-empresa'), data:gt('f-data'),
+      coverTag:gt('f-cover-tag'),
+      t1:gt('f-t1'), t2:gt('f-t2'), t3:gt('f-t3'),
+      desc:gt('f-desc'),
+      s1v:gt('f-s1v'),s1l:gt('f-s1l'),s2v:gt('f-s2v'),s2l:gt('f-s2l'),s3v:gt('f-s3v'),s3l:gt('f-s3l'),
+      cemail:gt('f-cemail'),ctel:gt('f-ctel'),csite:gt('f-csite'),
+      p2ey1:gt('f-p2-eyebrow1'),p2t1:gt('f-p2-title1'),
+      p2ey2:gt('f-p2-eyebrow2'),p2t2:gt('f-p2-title2'),
+      lblEmpresa:gt('f-lbl-empresa'),lblResp:gt('f-lbl-resp'),lblData:gt('f-lbl-data'),lblVal:gt('f-lbl-val'),
+      th1:gt('f-th1'),th2:gt('f-th2'),th3:gt('f-th3'),
+      responsavel:gt('f-responsavel'),validade:gt('f-validade'),
+      sumLbl:gt('f-sum-lbl'),
+      obs:gt('f-obs'),
+      p3ey:gt('f-p3-eyebrow'),p3t:gt('f-p3-title'),
+      p4ey:gt('f-p4-eyebrow'),p4t:gt('f-p4-title'),p4intro:gt('f-p4-intro'),
+      contactLbl:gt('f-contact-lbl'),contactForLbl:gt('f-contact-for-lbl'),
+      cnome:gt('f-cnome'),ctel2:gt('f-ctel2'),cemail2:gt('f-cemail2'),csite2:gt('f-csite2'),
+      pg1:gt('f-pg1'),pg2:gt('f-pg2'),pg3:gt('f-pg3'),pg4:gt('f-pg4'),
+    },
+    logoDataUrl: logoDataUrl,
+    logoSize: logoSize,
+    logoVisible: logoVisible,
+    sumPerVisible: sumPerVisible,
+    summaryCardVisible: summaryCardVisible,
+    companyLogoDataUrl: companyLogoDataUrl,
+    companyLogoVisible: companyLogoVisible
+  };
+}
+
+function applySnap(snap){
+  if(!snap||!snap.fields) return;
+  var F=snap.fields;
+  var pairs=[
+    ['f-logo-name',F.logoName],['f-logo-sub',F.logoSub],
+    ['f-empresa',F.empresa],['f-data',F.data],
+    ['f-cover-tag',F.coverTag],
+    ['f-t1',F.t1],['f-t2',F.t2],['f-t3',F.t3],['f-desc',F.desc],
+    ['f-s1v',F.s1v],['f-s1l',F.s1l],['f-s2v',F.s2v],['f-s2l',F.s2l],['f-s3v',F.s3v],['f-s3l',F.s3l],
+    ['f-cemail',F.cemail],['f-ctel',F.ctel],['f-csite',F.csite],
+    ['f-p2-eyebrow1',F.p2ey1],['f-p2-title1',F.p2t1],
+    ['f-p2-eyebrow2',F.p2ey2],['f-p2-title2',F.p2t2],
+    ['f-lbl-empresa',F.lblEmpresa],['f-lbl-resp',F.lblResp],['f-lbl-data',F.lblData],['f-lbl-val',F.lblVal],
+    ['f-th1',F.th1],['f-th2',F.th2],['f-th3',F.th3],
+    ['f-responsavel',F.responsavel],['f-validade',F.validade],
+    ['f-sum-lbl',F.sumLbl],['f-obs',F.obs],
+    ['f-p3-eyebrow',F.p3ey],['f-p3-title',F.p3t],
+    ['f-p4-eyebrow',F.p4ey],['f-p4-title',F.p4t],['f-p4-intro',F.p4intro],
+    ['f-contact-lbl',F.contactLbl],['f-contact-for-lbl',F.contactForLbl],
+    ['f-cnome',F.cnome],['f-ctel2',F.ctel2],['f-cemail2',F.cemail2],['f-csite2',F.csite2],
+    ['f-pg1',F.pg1],['f-pg2',F.pg2],['f-pg3',F.pg3],['f-pg4',F.pg4],
+  ];
+  pairs.forEach(function(pair){ if(pair[1]!==undefined) st(pair[0],pair[1]); });
+  plans = snap.plans||[];
+  steps = snap.steps||[];
+  // restaurar logo
+  if(snap.logoDataUrl){
+    logoDataUrl=snap.logoDataUrl;
+    logoSize=snap.logoSize||36;
+    logoVisible=snap.logoVisible!==false;
+    applyLogoToAll();
+    updatePopoverState();
+  }
+  // restaurar logo da empresa
+  companyLogoDataUrl = snap.companyLogoDataUrl || '';
+  companyLogoVisible = snap.companyLogoVisible !== false;
+  applyCompanyLogoToAll();
+  // restaurar visibilidade do /mês
+  if(snap.sumPerVisible === false){
+    sumPerVisible = false;
+    var per=document.getElementById('s-per'); if(per) per.style.display='none';
+    var btn=document.getElementById('btn-sum-per'); if(btn) btn.textContent='exibir';
+  }
+  // restaurar visibilidade do card de investimento total
+  if(snap.summaryCardVisible === false){
+    summaryCardVisible = false;
+  } else {
+    summaryCardVisible = true;
+  }
+  renderCards(); renderTable(); renderTimeline(); syncMirrors();
+}
+
+/* ═══════════════════════════
+   EXPORT / IMPORT
+   ═══════════════════════════ */
+function exportJson(){
+  var snap=buildSnap();
+  var blob=new Blob([JSON.stringify(snap,null,2)],{type:'application/json'});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a');
+  var nome=(gt('f-empresa')||'proposta').toLowerCase().replace(/\s+/g,'-').replace(/[^a-z0-9-]/g,'');
+  a.href=url; a.download='viskoo-proposta-'+nome+'.json';
+  a.click(); URL.revokeObjectURL(url);
+  toast('✓ Proposta salva!');
+}
+
+function openImport(){
+  document.getElementById('import-textarea').value='';
+  document.getElementById('import-status').textContent='';
+  document.getElementById('import-apply-btn').disabled=true;
+  document.getElementById('modal-import').classList.add('open');
+  setTimeout(()=>document.getElementById('import-textarea').focus(),100);
+}
+function closeImport(){ document.getElementById('modal-import').classList.remove('open'); }
+
+var pendingSnap=null;
+function previewImport(){
+  var raw=document.getElementById('import-textarea').value.trim();
+  var status=document.getElementById('import-status');
+  var btn=document.getElementById('import-apply-btn');
+  pendingSnap=null; btn.disabled=true;
+  if(!raw){ status.textContent=''; return; }
+  try{
+    var parsed=JSON.parse(raw);
+    if(!parsed.fields) throw new Error('Arquivo inválido.');
+    pendingSnap=parsed;
+    status.textContent='✓ Proposta reconhecida. Clique em Aplicar.';
+    status.style.color='var(--green)';
+    btn.disabled=false;
+  }catch(ex){
+    status.textContent='Erro: '+ex.message;
+    status.style.color='var(--red)';
+  }
+}
+function applyImport(){
+  if(!pendingSnap) return;
+  applySnap(pendingSnap);
+  closeImport();
+  toast('✓ Proposta importada!');
+}
+
+/* ═══════════════════════════
+   OUVIR INPUTS
+   ═══════════════════════════ */
+document.addEventListener('input',function(e){
+  if(!e.target.closest('#doc')) return;
+  syncMirrors(); autoSave();
+});
+
+/* ═══════════════════════════
+   DARK MODE
+   ═══════════════════════════ */
+function toggleTheme(){
+  var isDark = document.body.classList.toggle('dark');
+  document.getElementById('icon-moon').style.display = isDark ? 'none' : 'block';
+  document.getElementById('icon-sun').style.display  = isDark ? 'block' : 'none';
+  document.getElementById('theme-label').textContent  = isDark ? 'Light' : 'Dark';
+  try{ localStorage.setItem('viskoo-theme', isDark?'dark':'light'); }catch(e){}
+}
+
+function applyTheme(theme){
+  if(theme==='dark'){
+    document.body.classList.add('dark');
+    document.getElementById('icon-moon').style.display = 'none';
+    document.getElementById('icon-sun').style.display  = 'block';
+    document.getElementById('theme-label').textContent  = 'Light';
+  }
+}
+
+/* ═══════════════════════════
+   LOGO UPLOAD
+   ═══════════════════════════ */
+/* ═══════════════════════════
+   LOGO DO CLIENTE
+   ═══════════════════════════ */
+var logoDataUrl  = '';
+var logoSize     = 36;   // altura em px
+var logoVisible  = true;
+var logoPopOpen  = false;
+var companyLogoDataUrl = '';
+var companyLogoVisible = true;
+
+function toggleLogoPopover(evt){
+  evt.stopPropagation();
+  logoPopOpen = !logoPopOpen;
+  var pop = document.getElementById('logo-popover');
+  if(pop){
+    pop.classList.toggle('open', logoPopOpen);
+    if(logoPopOpen){
+      var rect = evt.currentTarget.getBoundingClientRect();
+      var left = rect.left;
+      if(left + 260 > window.innerWidth - 8) left = window.innerWidth - 268;
+      pop.style.left = left + 'px';
+      pop.style.top = (rect.bottom + 6) + 'px';
+    }
+  }
+  updatePopoverState();
+}
+
+// fechar ao clicar fora
+document.addEventListener('click', function(e){
+  if(logoPopOpen && !e.target.closest('#logo-popover') && !e.target.closest('#btn-logo-toggle')){
+    logoPopOpen = false;
+    var pop = document.getElementById('logo-popover');
+    if(pop) pop.classList.remove('open');
+  }
+});
+
+function updatePopoverState(){
+  var prev = document.getElementById('lp-preview-img');
+  var empty = document.getElementById('lp-preview-empty');
+  var toggleBtn = document.getElementById('lp-toggle-vis');
+  var removeBtn = document.getElementById('lp-remove');
+  var slider = document.getElementById('lp-slider');
+  var sizeVal = document.getElementById('lp-size-val');
+
+  var hasLogo = !!logoDataUrl;
+  if(prev){ prev.src = logoDataUrl; prev.style.display = hasLogo ? 'block' : 'none'; }
+  if(empty){ empty.style.display = hasLogo ? 'none' : 'block'; }
+  if(removeBtn) removeBtn.style.display = hasLogo ? 'flex' : 'none';
+  if(toggleBtn) toggleBtn.textContent = logoVisible ? 'Ocultar' : 'Exibir';
+  if(slider){ slider.value = logoSize; slider.disabled = !hasLogo; }
+  if(sizeVal) sizeVal.textContent = logoSize + 'px';
+
+  var cImg = document.getElementById('lp-company-img');
+  var cEmpty = document.getElementById('lp-company-empty');
+  var cVis = document.getElementById('lp-company-vis');
+  var cRemove = document.getElementById('lp-company-remove');
+  var hasCompanyLogo = !!companyLogoDataUrl;
+  if(cImg){ cImg.src = companyLogoDataUrl; cImg.style.display = hasCompanyLogo ? 'block' : 'none'; }
+  if(cEmpty) cEmpty.style.display = hasCompanyLogo ? 'none' : 'block';
+  if(cRemove) cRemove.style.display = hasCompanyLogo ? 'flex' : 'none';
+  if(cVis) cVis.textContent = companyLogoVisible ? 'Ocultar' : 'Exibir';
+}
+
+function uploadLogo(evt){
+  var file = evt.target.files[0];
+  if(!file) return;
+  var reader = new FileReader();
+  reader.onload = function(e){
+    logoDataUrl = e.target.result;
+    logoVisible = true;
+    applyLogoToAll();
+    autoSave();
+    toast('✓ Logo aplicado!');
+    updatePopoverState();
+  };
+  reader.readAsDataURL(file);
+  evt.target.value = '';
+}
+
+function removeLogo(){
+  logoDataUrl = '';
+  logoVisible = true;
+  applyLogoToAll();
+  autoSave();
+  updatePopoverState();
+  toast('Logo removido.');
+}
+
+function resizeLogo(val){
+  logoSize = parseInt(val);
+  document.getElementById('lp-size-val').textContent = logoSize + 'px';
+  applyLogoToAll();
+  autoSave();
+}
+
+function toggleLogoVisibility(){
+  logoVisible = !logoVisible;
+  applyLogoToAll();
+  autoSave();
+  updatePopoverState();
+}
+
+function applyLogoToAll(){
+  var ids = ['client-logo-img-1','client-logo-img-2','client-logo-img-3','client-logo-img-4'];
+  ids.forEach(function(id){
+    var el = document.getElementById(id);
+    if(!el) return;
+    if(logoDataUrl && logoVisible){
+      el.src = logoDataUrl;
+      el.style.height = logoSize + 'px';
+      el.style.maxWidth = (logoSize * 3) + 'px'; // proporção 3:1
+      el.style.display = 'block';
+      el.style.opacity = '1';
+    } else if(logoDataUrl && !logoVisible){
+      el.style.opacity = '0';
+      el.style.display = 'block'; // ocupa espaço mas invisível
+    } else {
+      el.style.display = 'none';
+    }
+  });
+}
+
+function applyCompanyLogoToAll(){
+  for(var n=1;n<=4;n++){
+    var mark = document.getElementById('logo-mark-'+n);
+    var img = document.getElementById('logo-img-'+n);
+    var letter = document.getElementById('logo-letter-'+n);
+    if(mark) mark.style.display = companyLogoVisible ? '' : 'none';
+    if(img && letter){
+      if(companyLogoDataUrl){
+        img.src = companyLogoDataUrl;
+        img.style.display = 'block';
+        letter.style.display = 'none';
+      } else {
+        img.style.display = 'none';
+        letter.style.display = '';
+      }
+    }
+  }
+}
+
+function uploadCompanyLogo(evt){
+  var file = evt.target.files[0];
+  if(!file) return;
+  var reader = new FileReader();
+  reader.onload = function(e){
+    companyLogoDataUrl = e.target.result;
+    companyLogoVisible = true;
+    applyCompanyLogoToAll();
+    autoSave();
+    toast('✓ Logo da empresa aplicado!');
+    updatePopoverState();
+  };
+  reader.readAsDataURL(file);
+  evt.target.value = '';
+}
+
+function removeCompanyLogo(){
+  companyLogoDataUrl = '';
+  companyLogoVisible = true;
+  applyCompanyLogoToAll();
+  autoSave();
+  updatePopoverState();
+  toast('Logo da empresa removido.');
+}
+
+function toggleCompanyLogoVisibility(){
+  companyLogoVisible = !companyLogoVisible;
+  applyCompanyLogoToAll();
+  autoSave();
+  updatePopoverState();
+}
+
+/* ═══════════════════════════
+   TOGGLE /mês NO SUMMARY
+   ═══════════════════════════ */
+var sumPerVisible = true;
+var summaryCardVisible = true;
+
+function toggleSumPer(){
+  sumPerVisible = !sumPerVisible;
+  var per = document.getElementById('s-per');
+  var btn = document.getElementById('btn-sum-per');
+  if(per) per.style.display = sumPerVisible ? '' : 'none';
+  if(btn) btn.textContent = sumPerVisible ? 'ocultar' : 'exibir';
+  autoSave();
+}
+
+function toggleSummaryCard(){
+  summaryCardVisible = !summaryCardVisible;
+  var sw = document.getElementById('summary-wrap');
+  var btn = document.getElementById('btn-sum-card');
+  if(sw) sw.style.display = summaryCardVisible ? 'block' : 'none';
+  if(btn) btn.textContent = summaryCardVisible ? 'Ocultar card de total' : 'Exibir card de total';
+  autoSave();
+}
+
+/* ═══════════════════════════
+   INIT
+   ═══════════════════════════ */
+function init(){
+  // restaurar tema
+  try{ var t=localStorage.getItem('viskoo-theme'); if(t) applyTheme(t); }catch(e){}
+
+  st('f-data',today());
+  try{
+    var saved=localStorage.getItem('viskoo-proposta-v3');
+    if(saved){ applySnap(JSON.parse(saved)); toast('Rascunho restaurado.'); return; }
+  }catch(e){}
+  renderCards(); renderTable(); renderTimeline(); syncMirrors(); applyCompanyLogoToAll();
+}
+
+document.addEventListener('DOMContentLoaded',init);
+
+/* ═══════════════════════════
+   NOME DO PDF AO IMPRIMIR
+   ═══════════════════════════ */
+window.addEventListener('beforeprint', function(){
+  var empresa = gt('f-empresa') || 'Cliente';
+  document.title = 'Viskoo - Proposta Comercial - ' + empresa;
+});
+window.addEventListener('afterprint', function(){
+  document.title = 'Proposta Comercial — Viskoo';
+});
+</script>
+</body>
+</html>

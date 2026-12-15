@@ -1,0 +1,14 @@
+# Viskoo: rastreamento liberado para buscadores e agentes de IA
+# (busca, citação e treinamento). Bots de IA herdam as regras abaixo.
+User-agent: *
+Allow: /
+Disallow: /ata/
+Disallow: /proposta/
+Disallow: /assinatura/
+Disallow: /site-briefing/
+Disallow: /site-ultra-rapido-briefing/
+Disallow: /anuncios-saas/
+Disallow: /cadastro/
+Disallow: /backups-de-scripts/
+
+Sitemap: https://viskoo.com.br/sitemap.xml
