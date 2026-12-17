@@ -1,5 +1,5 @@
 import { SITE, wa, svcCards } from '../site.mjs';
-import { hero, tiles, proofs, cases, founder, steps, versus, plans, stats } from '../ui.mjs';
+import { hero, tiles, proofs, cases, founder, steps, versus, plans, stats, logos } from '../ui.mjs';
 
 const diag = { label: 'Agendar diagnóstico', href: SITE.calendar };
 
@@ -22,6 +22,8 @@ export default {
     }),
 
     stats({ items: ['anos', 'milhoes', 'clientes'] }),
+
+    logos({}),
 
     hero({
       id: 'posicionamento',

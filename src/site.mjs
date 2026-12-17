@@ -71,6 +71,24 @@ export const CASES = [
   },
 ];
 
+/* Logos do carrossel de clientes (assets/img/clientes/).
+   Arquivos brancos com fundo transparente, 160 px de altura; `w` é a largura do arquivo.
+   Para incluir um cliente: gere a logo branca no mesmo padrão e acrescente uma linha.
+   Pendentes (sem logo no Drive): Friomac, Ortomed. */
+export const CLIENTS = [
+  { name: 'Sicoob', src: '/assets/img/clientes/sicoob.webp', w: 727 },
+  { name: 'Onovolab', src: '/assets/img/clientes/onovolab.webp', w: 1359 },
+  { name: 'SmartMach', src: '/assets/img/clientes/smartmach.webp', w: 762 },
+  { name: 'Heropack', src: '/assets/img/clientes/heropack.webp', w: 301 },
+  { name: 'Golden Sports', src: '/assets/img/clientes/golden-sport.webp', w: 484 },
+  { name: 'Setcar', src: '/assets/img/clientes/setcar.webp', w: 746 },
+  { name: 'Móveis Estrela', src: '/assets/img/clientes/moveis-estrela.webp', w: 286 },
+  { name: 'Shoemix Calçados', src: '/assets/img/clientes/shoemix.webp', w: 160 },
+  { name: 'Hominiss', src: '/assets/img/clientes/hominiss.webp', w: 364 },
+  { name: 'Radi-Imagem', src: '/assets/img/clientes/radi-imagem.webp', w: 774 },
+  { name: 'Volmed', src: '/assets/img/clientes/volmed.webp', w: 653 },
+];
+
 export const SECTORS = ['Estética', 'Saúde', 'Educação', 'Varejo', 'Serviços', 'E-commerce', 'Agronegócio'];
 
 export const PILLARS = [

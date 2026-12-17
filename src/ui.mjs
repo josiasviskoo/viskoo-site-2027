@@ -1,7 +1,7 @@
 // Biblioteca de componentes do Viskoo Design System.
 // Cada função recebe dados e devolve HTML. As páginas só montam blocos.
 
-import { SITE, wa, NUMBERS, PROOFS, CASES, PILLARS } from './site.mjs';
+import { SITE, wa, NUMBERS, PROOFS, CASES, PILLARS, CLIENTS } from './site.mjs';
 
 const arr = (x) => (Array.isArray(x) ? x : x ? [x] : []);
 const attr = (s = '') => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -153,6 +153,35 @@ export const stats = ({ id, tone, eyebrow: e, title, sub, items }) => {
         .join('')}
       </div>`;
   return title ? section({ id, tone }, head({ eyebrow: e, title, sub }) + body) : section({ id, tone, cls: 'section--tight' }, body);
+};
+
+/** Carrossel infinito de logos de clientes.
+    Cada logo recebe a mesma área visual: as largas ficam mais baixas e as quadradas mais altas,
+    para nenhuma marca parecer maior que a outra. A segunda volta da faixa é só visual (aria-hidden). */
+export const logos = ({ id = 'clientes', label = 'Empresas que confiam na Viskoo', items = CLIENTS, area = 7600, maxH = 54 }) => {
+  const size = (c) => {
+    const r = c.w / 160;
+    const h = Math.min(maxH, Math.round(Math.sqrt(area / r)));
+    return { w: Math.round(h * r), h };
+  };
+  const list = (hidden) =>
+    items
+      .map((c) => {
+        const { w, h } = size(c);
+        return `<li class="logos-item"><img src="${c.src}" alt="${hidden ? '' : attr(c.name)}" width="${w}" height="${h}" loading="lazy" decoding="async"></li>`;
+      })
+      .join('');
+  return section(
+    { id, cls: 'section--logos', label },
+    `
+      <p class="logos-label reveal">${label}</p>
+      <div class="logos reveal">
+        <div class="logos-track">
+          <ul class="logos-set" role="list">${list(false)}</ul>
+          <ul class="logos-set" aria-hidden="true">${list(true)}</ul>
+        </div>
+      </div>`
+  );
 };
 
 export const proofs = ({ id = 'resultados', tone, eyebrow: e = 'Resultados', title = 'A gente não promete.<br><span class="muted">Mostra o print.</span>', sub, items = PROOFS, withStats = ['leads', 'lancamento', 'milhoes'] }) => {
