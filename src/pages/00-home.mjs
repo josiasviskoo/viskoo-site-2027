@@ -81,7 +81,6 @@ export default {
         },
       ],
       turn: {
-        eyebrow: 'Na contramão',
         title: 'Quando todo mundo tem IA, <span class="ember">gente</span> vira diferencial.',
         body: [
           'A IA deixou todo mundo rápido. Velocidade virou o mínimo.',

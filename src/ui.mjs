@@ -180,7 +180,7 @@ export const aiHuman = ({ id = 'ia', eyebrow: e, title, sub, items, turn }) =>
       </div>
       <div class="ai-turn">
         <div class="ai-turn-copy reveal">
-          ${eyebrow(turn.eyebrow)}
+          ${turn.eyebrow ? eyebrow(turn.eyebrow) : ''}
           <h3 class="ai-turn-title">${turn.title}</h3>
           ${arr(turn.body).map((p) => `<p>${p}</p>`).join('')}
         </div>
