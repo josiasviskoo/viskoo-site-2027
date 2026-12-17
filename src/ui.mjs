@@ -45,8 +45,8 @@ const rail = (items, tag = 'ul') => `
    Hero
    --------------------------------------------------------------- */
 
-export const hero = ({ eyebrow: e, tone = 'ember', title, sub, ctas, img, alt = '', h = 'h1', id, note, frame = 'low', eager = true }) => `
-    <section class="hero${img ? (frame ? ` hero--${frame}` : '') : ' hero--text'}"${id ? ` id="${id}"` : ''}>
+export const hero = ({ eyebrow: e, tone = 'ember', title, sub, ctas, img, alt = '', h = 'h1', id, note, frame = 'low', eager = true, person }) => `
+    <section class="hero${img ? (frame ? ` hero--${frame}` : '') : ' hero--text'}${person ? ' hero--expert' : ''}"${id ? ` id="${id}"` : ''}>
       <div class="hero-copy reveal">
         ${eyebrow(e, tone)}
         <${h} class="hero-title">${title}</${h}>
@@ -54,7 +54,7 @@ export const hero = ({ eyebrow: e, tone = 'ember', title, sub, ctas, img, alt = 
         ${ctaRow(ctas)}
         ${note ? `<p class="hero-note">${note}</p>` : ''}
       </div>
-      ${img ? `<div class="hero-media" data-parallax><img src="${img}" alt="${attr(alt)}" width="1672" height="941"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}></div>` : '<div class="hero-glow" aria-hidden="true"></div>'}
+      ${person ? `<figure class="hero-person"><img src="${person.src}" alt="${attr(person.alt)}" width="${person.w}" height="${person.h}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}><figcaption><strong>${person.name}</strong><span>${person.role}</span></figcaption></figure>\n      ` : ''}${img ? `<div class="hero-media" data-parallax><img src="${img}" alt="${attr(alt)}" width="1672" height="941"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}></div>` : '<div class="hero-glow" aria-hidden="true"></div>'}
     </section>`;
 
 /** Faixa que liga um serviço ao pilar do método. */
@@ -154,6 +154,61 @@ export const stats = ({ id, tone, eyebrow: e, title, sub, items }) => {
       </div>`;
   return title ? section({ id, tone }, head({ eyebrow: e, title, sub }) + body) : section({ id, tone, cls: 'section--tight' }, body);
 };
+
+/** IA + gente: três etapas com um registro ilustrativo de rotina e o bloco "na contramão".
+    Cada registro termina numa linha humana: a IA prepara, uma pessoa decide. */
+export const aiHuman = ({ id = 'ia', eyebrow: e, title, sub, items, turn }) =>
+  section(
+    { id },
+    `${head({ eyebrow: e, title, sub })}
+      <div class="ai-grid">${items
+        .map(
+          (it) => `
+        <article class="ai-card reveal">
+          <p class="ai-k"><span>${it.n}</span>${it.k}</p>
+          <h3>${it.t}</h3>
+          <p class="ai-d">${it.d}</p>
+          <div class="ai-log">
+            <p class="ai-log-head" aria-hidden="true"><i></i><i></i><i></i><span>exemplo de rotina</span></p>
+            <ul role="list" aria-label="Exemplo de rotina: ${attr(it.k)}">${it.log
+              .map(([kind, txt]) => `<li class="ai-l ai-l--${kind}"><b aria-hidden="true">${{ ok: '✓', warn: '!', up: '↗', down: '↘', run: '›', eq: '≈', you: '●' }[kind] || '›'}</b>${txt}</li>`)
+              .join('')}</ul>
+          </div>
+        </article>`
+        )
+        .join('')}
+      </div>
+      <div class="ai-turn">
+        <div class="ai-turn-copy reveal">
+          ${eyebrow(turn.eyebrow)}
+          <h3 class="ai-turn-title">${turn.title}</h3>
+          ${arr(turn.body).map((p) => `<p>${p}</p>`).join('')}
+        </div>
+        <div class="ai-split reveal">
+          <div class="ai-col"><h4>${turn.ai.title}</h4><ul role="list">${turn.ai.items.map((x) => `<li>${x}</li>`).join('')}</ul></div>
+          <div class="ai-col ai-col--human"><h4>${turn.human.title}</h4><ul role="list">${turn.human.items.map((x) => `<li>${x}</li>`).join('')}</ul></div>
+          <p class="ai-sign">${turn.sign}</p>
+          ${ctaRow(turn.ctas, ' cta-row--left')}
+        </div>
+      </div>`
+  );
+
+/** Selos de parceria oficial, discretos, no fim da página. */
+export const partners = ({ id = 'parceiros', label = 'Parceiros oficiais', items }) =>
+  section(
+    { id, cls: 'section--partners', label },
+    `
+      <div class="partners reveal">
+        <p class="partners-label">${label}</p>
+        <ul class="partners-list" role="list">${items
+          .map(
+            (p) => `
+          <li class="partner"><img src="${p.src}" alt="${attr(p.name)}" width="${Math.round((p.w / 160) * 34)}" height="34" loading="lazy" decoding="async"><span>${p.tag}</span></li>`
+          )
+          .join('')}
+        </ul>
+      </div>`
+  );
 
 /** Carrossel infinito de logos de clientes.
     Cada logo recebe a mesma área visual: as largas ficam mais baixas e as quadradas mais altas,

@@ -1,5 +1,5 @@
-import { SITE, wa, svcCards } from '../site.mjs';
-import { hero, tiles, proofs, cases, founder, steps, versus, plans, stats, logos } from '../ui.mjs';
+import { SITE, wa, svcCards, PARTNERS } from '../site.mjs';
+import { hero, tiles, proofs, cases, founder, steps, versus, plans, stats, logos, aiHuman, partners } from '../ui.mjs';
 
 const diag = { label: 'Agendar diagnóstico', href: SITE.calendar };
 
@@ -19,6 +19,7 @@ export default {
       img: '/assets/img/hero-funil.webp',
       frame: 'funil',
       alt: 'Funil de vendas digital feito de uma malha de luz laranja, com fluxos de dados descendo até um ponto brilhante',
+      person: { src: '/assets/img/josias-viskoo-capa.webp', w: 704, h: 957, alt: 'Josias Viskoo, fundador da Viskoo', name: 'Josias Viskoo', role: 'Fundador e estrategista' },
     }),
 
     stats({ items: ['anos', 'milhoes', 'clientes'] }),
@@ -54,6 +55,44 @@ export default {
     proofs({}),
 
     cases({}),
+
+    aiHuman({
+      eyebrow: 'Inteligência Artificial + gente',
+      title: 'A IA acelera.<br><span class="muted">Gente decide.</span>',
+      sub: 'Todo mundo diz que usa IA. A gente mostra onde ela entra na sua operação, o que ela faz por você e quem responde pelo resultado.',
+      items: [
+        {
+          n: '01', k: 'Rapidez',
+          t: 'Do briefing ao ar em dias, não em semanas.',
+          d: 'A partir da sua Mensagem Base, a IA rascunha variações de anúncio, página e roteiro em minutos. Você testa mais, mais cedo, e descobre antes o que vende.',
+          log: [['run', 'Mensagem Base carregada'], ['run', 'Variações de anúncio geradas'], ['run', 'Página e roteiro rascunhados'], ['you', 'Revisão humana, depois no ar']],
+        },
+        {
+          n: '02', k: 'Conferência',
+          t: 'Nada vai ao ar sem dupla checagem.',
+          d: 'Antes de publicar, a IA confere link, rastreamento, texto, oferta e coerência com o seu posicionamento. Depois, vigia campanhas e orçamento todos os dias.',
+          log: [['ok', 'Links e páginas no ar'], ['ok', 'Rastreamento disparando'], ['ok', 'Oferta igual à da página'], ['warn', 'Orçamento fora do ritmo'], ['you', 'Equipe avisada e ajustando']],
+        },
+        {
+          n: '03', k: 'Análise',
+          t: 'Os números chegam lidos, não só mostrados.',
+          d: 'A IA cruza anúncios, site, CRM e atendimento e aponta o que mudou e por quê. A reunião começa pela decisão, não pela planilha.',
+          log: [['up', 'Custo por lead caiu na semana'], ['down', 'Resposta no WhatsApp ficou lenta'], ['eq', 'Criativo B empatado com o A'], ['you', 'Pauta pronta para a reunião']],
+        },
+      ],
+      turn: {
+        eyebrow: 'Na contramão',
+        title: 'Quando todo mundo tem IA, <span class="ember">gente</span> vira diferencial.',
+        body: [
+          'A IA deixou todo mundo rápido. Velocidade virou o mínimo.',
+          'O que separa uma empresa da outra agora é critério: alguém que conhece o seu cliente, assume a decisão e atende quando você chama.',
+        ],
+        ai: { title: 'A IA faz', items: ['Rascunha em minutos', 'Confere tudo, todo dia', 'Lê milhares de dados', 'Não cansa e não esquece'] },
+        human: { title: 'A gente faz', items: ['Entende o seu cliente', 'Decide o que vai ao ar', 'Fala a verdade sobre os números', 'Responde pelo resultado, com nome'] },
+        sign: 'Você fala com o Josias. Não com um robô.',
+        ctas: [{ label: 'Agendar diagnóstico', href: SITE.calendar }],
+      },
+    }),
 
     founder({
       body: [
@@ -132,5 +171,7 @@ export default {
         </div>
       </div>
     </section>`,
+
+    partners({ items: PARTNERS }),
   ].join('\n'),
 };

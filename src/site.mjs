@@ -89,6 +89,12 @@ export const CLIENTS = [
   { name: 'Volmed', src: '/assets/img/clientes/volmed.webp', w: 653 },
 ];
 
+/* Parcerias oficiais (fim da home). Logos brancas em assets/img/parceiros/, 160 px de altura. */
+export const PARTNERS = [
+  { name: 'RD Station', src: '/assets/img/parceiros/rdstation.webp', w: 714, tag: 'Agência parceira' },
+  { name: 'Bling', src: '/assets/img/parceiros/bling.webp', w: 416, tag: 'Parceiro oficial' },
+];
+
 export const SECTORS = ['Estética', 'Saúde', 'Educação', 'Varejo', 'Serviços', 'E-commerce', 'Agronegócio'];
 
 export const PILLARS = [
