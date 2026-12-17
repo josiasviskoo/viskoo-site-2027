@@ -54,7 +54,7 @@ export const hero = ({ eyebrow: e, tone = 'ember', title, sub, ctas, img, alt = 
         ${ctaRow(ctas)}
         ${note ? `<p class="hero-note">${note}</p>` : ''}
       </div>
-      ${person ? `<figure class="hero-person"><img src="${person.src}" alt="${attr(person.alt)}" width="${person.w}" height="${person.h}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}><figcaption><strong>${person.name}</strong><span>${person.role}</span></figcaption></figure>\n      ` : ''}${img ? `<div class="hero-media" data-parallax><img src="${img}" alt="${attr(alt)}" width="1672" height="941"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}></div>` : '<div class="hero-glow" aria-hidden="true"></div>'}
+      ${person ? `<figure class="hero-person"><img src="${person.src}" alt="${attr(person.alt)}" width="${person.w}" height="${person.h}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}></figure>\n      ` : ''}${img ? `<div class="hero-media" data-parallax><img src="${img}" alt="${attr(alt)}" width="1672" height="941"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}></div>` : '<div class="hero-glow" aria-hidden="true"></div>'}
     </section>`;
 
 /** Faixa que liga um serviço ao pilar do método. */

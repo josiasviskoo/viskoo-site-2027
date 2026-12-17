@@ -19,7 +19,7 @@ export default {
       img: '/assets/img/hero-funil.webp',
       frame: 'funil',
       alt: 'Funil de vendas digital feito de uma malha de luz laranja, com fluxos de dados descendo até um ponto brilhante',
-      person: { src: '/assets/img/josias-viskoo-capa.webp', w: 704, h: 957, alt: 'Josias Viskoo, fundador da Viskoo', name: 'Josias Viskoo', role: 'Fundador e estrategista' },
+      person: { src: '/assets/img/josias-viskoo-capa.webp', w: 704, h: 957, alt: 'Josias Viskoo, fundador da Viskoo' },
     }),
 
     stats({ items: ['anos', 'milhoes', 'clientes'] }),
