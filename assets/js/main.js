@@ -280,6 +280,47 @@
     });
   });
 
+  /* Cartões lado a lado entram em cascata (grade de IA, cases, planos, números...) */
+  document.querySelectorAll('.reveal').forEach((el) => {
+    if (el.classList.contains('tile') || el.style.transitionDelay) return;
+    const sibs = [...el.parentElement.children].filter((c) => c.classList.contains('reveal'));
+    if (sibs.length < 2) return;
+    el.style.transitionDelay = `${Math.min(sibs.indexOf(el), 5) * 90}ms`;
+    // depois de entrar, tira o atraso para não atrasar o hover
+    el.addEventListener('transitionend', function done(e) {
+      if (e.target !== el || e.propertyName !== 'opacity') return;
+      el.style.transitionDelay = '';
+      el.removeEventListener('transitionend', done);
+    });
+  });
+
+  /* Títulos sobem palavra por palavra, com máscara */
+  if (!reduceMotion) {
+    document.querySelectorAll('.section-title, .band-title').forEach((title) => {
+      if (title.closest('.hero') || title.querySelector('[data-count]')) return;
+      let i = 0;
+      const walk = (node) => {
+        [...node.childNodes].forEach((n) => {
+          if (n.nodeType === 3) {
+            const frag = document.createDocumentFragment();
+            n.textContent.split(/(\s+)/).forEach((part) => {
+              if (!part) return;
+              if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+              const w = document.createElement('span'); w.className = 'w';
+              const inner = document.createElement('span'); inner.textContent = part;
+              inner.style.transitionDelay = `${120 + i++ * 55}ms`;
+              w.appendChild(inner); frag.appendChild(w);
+            });
+            n.replaceWith(frag);
+          } else if (n.nodeType === 1 && n.tagName !== 'BR') walk(n);
+        });
+      };
+      walk(title);
+      title.classList.add('words');
+      if (!title.closest('.reveal')) { title.classList.add('reveal'); io.observe(title); }
+    });
+  }
+
   /* ------------------------------------------------------
      Zoom suave das imagens hero conforme a rolagem
      ------------------------------------------------------ */

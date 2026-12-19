@@ -583,9 +583,39 @@ body.no-scroll { overflow: hidden; }
 }
 .reveal.is-in { opacity: 1; transform: none; }
 
+/* Títulos palavra por palavra (o JS só divide quando há movimento) */
+.words .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+.words .w > span { display: inline-block; transform: translateY(105%); transition: transform 900ms var(--vk-ease-out); }
+.is-in .words .w > span, .words.is-in .w > span { transform: none; }
+
+/* Destaque laranja da faixa ganha um traço que se desenha */
+.band-title .ember { position: relative; display: inline-block; }
+.band-title .ember::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: .02em; height: .07em; border-radius: 99px;
+  background: var(--vk-grad-ember, var(--vk-accent));
+  transform: scaleX(0); transform-origin: left; transition: transform 900ms var(--vk-ease-out) 900ms;
+}
+.is-in .band-title .ember::after { transform: scaleX(1); }
+
+/* Aissa flutua devagar */
+.ai-figure.is-in img { animation: vk-float 7s ease-in-out 1s infinite alternate; }
+@keyframes vk-float { from { transform: translateY(0); } to { transform: translateY(-10px); } }
+
+/* Brilho que passa no botão principal ao passar o mouse */
+.btn--primary { position: relative; overflow: hidden; isolation: isolate; }
+.btn--primary::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .45) 50%, transparent 70%);
+  transform: translateX(-120%);
+}
+.btn--primary:hover::after { transform: translateX(120%); transition: transform 800ms var(--vk-ease-out); }
+
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; }
   .hero-media img { transform: none !important; }
+  .band-title .ember::after { transform: scaleX(1); transition: none; }
+  .ai-figure img { animation: none !important; }
+  .btn--primary::after { display: none; }
 }
 
 /* ---------------------------------------------------------
