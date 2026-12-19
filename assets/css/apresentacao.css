@@ -123,6 +123,32 @@ body.pz-open { overflow: hidden; }
 .pz-vcol--yes { box-shadow: 0 0 0 1px rgba(245, 130, 32, .5), 0 0 60px -20px rgba(245, 130, 32, .6); }
 .pz-vcol--yes h3 { color: var(--vk-accent); }
 
+/* Galeria (prints, trabalhos) */
+.pz-gallery { margin-top: 36px; display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 18px; align-items: center; }
+.pz-gallery--1 { --n: 1; } .pz-gallery--2 { --n: 2; } .pz-gallery--3 { --n: 3; }
+.pz-gallery figure { margin: 0; border-radius: var(--vk-radius-md); overflow: hidden; background: var(--vk-night); box-shadow: var(--vk-edge); }
+.pz-gallery img { display: block; width: 100%; height: min(56vh, 540px); object-fit: contain; }
+
+/* Cartões com imagem (pilares, cases) */
+.pz-cards { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 22px; }
+.pz-cards--1 { --n: 1; } .pz-cards--2 { --n: 2; }
+.pz-cards article { display: flex; flex-direction: column; border-radius: var(--vk-radius-lg); overflow: hidden; background: var(--vk-night); box-shadow: var(--vk-edge); }
+.pz-card-img { aspect-ratio: 16 / 10; overflow: hidden; background: #000; }
+.pz-card-img img { width: 100%; height: 100%; object-fit: cover; }
+.pz-card-copy { display: grid; gap: 8px; padding: clamp(18px, 2vw, 28px); }
+.pz-cards strong { font: var(--vk-fw-bold) clamp(22px, 2.4vw, 34px)/1.1 var(--vk-font); letter-spacing: -0.03em; }
+.pz-cards strong .muted { color: var(--vk-text-2); }
+.pz-cards .pz-d { font-size: clamp(15px, 1.25vw, 18px); }
+
+/* Logos de clientes */
+.pz-logos { margin-top: 28px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: clamp(28px, 4vw, 56px) clamp(36px, 5vw, 72px); }
+.pz-logos img { height: clamp(28px, 4vw, 52px); width: auto; max-width: 220px; object-fit: contain; }
+
+/* Ferramentas (serviços) */
+.pz-tools { margin: 32px auto 0; max-width: 1100px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.pz-tools li { padding: 10px 18px; border-radius: var(--vk-radius-pill); background: rgba(255, 255, 255, .05); box-shadow: var(--vk-edge); font: var(--vk-fw-medium) clamp(14px, 1.3vw, 19px)/1.2 var(--vk-font); }
+.is-active .pz-tools li, .is-active .pz-logos img, .is-active .pz-gallery figure, .is-active .pz-cards article { transition-delay: calc(200ms + var(--i, 0) * 70ms); }
+
 /* Obrigado */
 .pz-logo { display: block; margin: 0 auto 28px; }
 
@@ -162,7 +188,10 @@ body.pz-open { overflow: hidden; }
 @media (max-width: 734px) {
   .pz-slide { padding: 64px 22px 72px; align-items: flex-start; }
   .pz-slide.pz-t--statement, .pz-slide.pz-t--hero, .pz-slide.pz-t--thanks { align-items: center; }
-  .pz-media, .pz-versus { grid-template-columns: 1fr; }
+  .pz-media, .pz-versus, .pz-cards { grid-template-columns: 1fr; }
+  .pz-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pz-gallery img { height: 30vh; }
+  .pz-card-img { aspect-ratio: 16 / 7; }
   .pz-media .pz-copy { order: 0; }
   .pz-fig img { max-height: 38vh; }
   .pz-stats { gap: 32px; }

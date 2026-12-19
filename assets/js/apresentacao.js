@@ -56,6 +56,48 @@
         slides.push({ type: 'statement', bg: 'black', big: true, eyebrow: txt($('.manifesto-kicker', sec)), title: clean($('.manifesto-title', sec)), sub: txt($('.manifesto-sub', sec)) });
         return;
       }
+      // logos de clientes
+      if (sec.matches('.section--logos')) {
+        slides.push({ type: 'logos', bg: 'gray', eyebrow: txt($('.logos-label', sec)), imgs: $$('.logos-set:not([aria-hidden]) img', sec).map((i) => ({ src: imgSrc(i), alt: i.alt })) });
+        return;
+      }
+      // pilares em tiles (imagem + título)
+      if (sec.matches('.grid') && $('.tile', sec)) {
+        const items = $$('.tile', sec).map((c) => ({ k: txt($('.eyebrow', c)), t: clean($('.tile-title', c)), d: txt($('.tile-sub', c)), img: imgSrc($('.tile-media img', c)) }));
+        chunk(items, 3).forEach((group) => slides.push({ type: 'cards', bg: 'black', items: group }));
+        return;
+      }
+      // serviços como ferramentas
+      if ($('.svc', sec)) {
+        const h = head(sec);
+        slides.push({ type: 'tools', bg: 'gray', ...h, items: $$('.svc', sec).map((c) => ({ k: txt($('.svc-cat', c)), t: txt($('.svc-name', c)) })) });
+        return;
+      }
+      // prints de resultado: título + os prints + os números
+      const proofs = $$('.proof img', sec);
+      if (proofs.length) {
+        const h = head(sec);
+        slides.push({ type: 'gallery', bg: 'black', ...h, imgs: proofs.slice(0, 4).map((i) => ({ src: imgSrc(i), alt: i.alt })) });
+        const st = $$('.stat', sec);
+        if (st.length) slides.push({ type: 'stats', bg: 'gray', items: st.slice(0, 3).map((s) => { const n = $('.stat-num', s); return { n: `${n.dataset.prefix || ''}${n.dataset.count}${n.dataset.suffix || ''}`, d: txt($('span', s)) }; }) });
+        return;
+      }
+      // galeria de trabalhos
+      const shots = $$('.shot img', sec);
+      if (shots.length) {
+        const h = head(sec);
+        slides.push({ type: 'gallery', bg: 'black', ...h, imgs: shots.slice(0, 4).map((i) => ({ src: imgSrc(i), alt: i.alt })) });
+        return;
+      }
+      // cases: imagem + nome + resultado
+      const caseEls = $$('.case', sec);
+      if (caseEls.length) {
+        const h = head(sec);
+        if (h.title) slides.push({ type: 'statement', bg: 'gray', ...h });
+        chunk(caseEls.map((c) => ({ k: txt($('.case-tag', c)), t: txt($('h3', c)), d: txt($('.case-copy p:last-child', c)), img: imgSrc($('.case-media img', c)) })), 3)
+          .forEach((group) => slides.push({ type: 'cards', bg: 'black', items: group }));
+        return;
+      }
       const stats = $$('.stat', sec);
       if (stats.length) {
         const h = head(sec);
@@ -64,7 +106,7 @@
           const n = $('.stat-num', s);
           return { n: n.dataset.count ? `${n.dataset.prefix || ''}${n.dataset.count}${n.dataset.suffix || ''}` : txt(n), d: txt($('span', s)) };
         }) });
-        if (!$('.rail-track, .cases', sec)) return;
+        return;
       }
       const founder = $('.founder', sec);
       if (founder) {
@@ -101,18 +143,16 @@
       if (feats.length) { list(sec, feats.map((f) => ({ k: txt($('.feat-k', f)), t: txt($('h3', f)), d: txt($('p', f)) })), 'gray'); return; }
       const steps = $$('.step', sec);
       if (steps.length) { list(sec, steps.map((s) => ({ k: txt($('.step-num', s)), t: txt($('h3', s)), d: txt($('p', s)) })), 'gray'); return; }
-      const cases = $$('.case', sec);
-      if (cases.length) { list(sec, cases.map((c) => ({ k: txt($('.case-tag', c)), t: txt($('h3', c)), d: '' })), 'gray'); return; }
       const lcs = $$('.lc', sec);
       if (lcs.length) { list(sec, lcs.slice(0, 9).map((c) => ({ k: txt($('.lc-tool', c)), t: txt($('.lc-name', c)), d: '' })), 'gray'); }
     });
 
+    slides.push({ type: 'thanks', bg: 'black' });
     // fundos alternados: nunca dois iguais em sequência
     for (let i = 1; i < slides.length; i++) {
       const a = slides[i - 1].bg, b = slides[i].bg;
       if (a === b && b !== 'image') slides[i].bg = b === 'black' ? 'gray' : b === 'gray' ? 'black' : 'black';
     }
-    slides.push({ type: 'thanks', bg: 'black' });
     if (plans) slides.push({ type: 'plans', bg: 'black', node: plans });
     return slides;
   }
@@ -153,6 +193,18 @@
             <div class="pz-vcol pz-vcol--no pz-in"><h3>${s.no.t}</h3><ul role="list">${s.no.items.map((x) => `<li>${x}</li>`).join('')}</ul></div>
             <div class="pz-vcol pz-vcol--yes pz-in"><h3>${s.yes.t}</h3><ul role="list">${s.yes.items.map((x) => `<li>${x}</li>`).join('')}</ul></div>
           </div></div>`;
+      case 'gallery':
+        return `<div class="pz-copy pz-wide pz-center">${eb(s.eyebrow)}${s.title ? `<h2 class="pz-title pz-title--md">${words(s.title)}</h2>` : ''}
+          <div class="pz-gallery pz-gallery--${s.imgs.length}">${s.imgs.map((im) => `<figure class="pz-in"><img src="${im.src}" alt="${im.alt || ''}"></figure>`).join('')}</div></div>`;
+      case 'cards':
+        return `<div class="pz-copy pz-wide"><div class="pz-cards pz-cards--${s.items.length}">${s.items
+          .map((it) => `<article class="pz-in">${it.img ? `<div class="pz-card-img"><img src="${it.img}" alt=""></div>` : ''}<div class="pz-card-copy">${it.k ? `<span class="pz-k">${it.k}</span>` : ''}<strong>${it.t}</strong>${it.d ? `<span class="pz-d">${it.d}</span>` : ''}</div></article>`)
+          .join('')}</div></div>`;
+      case 'logos':
+        return `<div class="pz-copy pz-wide pz-center">${eb(s.eyebrow)}<div class="pz-logos">${s.imgs.map((im) => `<img class="pz-in" src="${im.src}" alt="${im.alt}">`).join('')}</div></div>`;
+      case 'tools':
+        return `<div class="pz-copy pz-wide pz-center">${eb(s.eyebrow)}${s.title ? `<h2 class="pz-title pz-title--md">${words(s.title)}</h2>` : ''}${sub(s.sub)}
+          <ul class="pz-tools" role="list">${s.items.map((it) => `<li class="pz-in">${it.k}</li>`).join('')}</ul></div>`;
       case 'thanks':
         return `<div class="pz-copy pz-center"><img class="pz-logo pz-in" src="${(document.documentElement.dataset.root || '/') + 'assets/img/viskoo-icon.svg'}" alt="" width="56" height="56">
           <h2 class="pz-title pz-title--xl pz-title--grad">${words('Obrigado.')}</h2>
@@ -187,6 +239,7 @@
     document.body.appendChild(stage);
     document.body.classList.add('pz-open');
     track = $('.pz-track', stage);
+    $$('.pz-tools li, .pz-logos img, .pz-gallery figure, .pz-cards article', stage).forEach((el) => el.style.setProperty('--i', [...el.parentNode.children].indexOf(el)));
     bar = $('.pz-bar i', stage);
     count = $('.pz-count', stage);
 
