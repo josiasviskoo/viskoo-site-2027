@@ -17,6 +17,7 @@ function relativize(html, path) {
   const up = depth ? '../'.repeat(depth) : './';
   return html
     .replace(/(\s(?:href|src|data-zoom)=")\/(?!\/)/g, `$1${up}`)
+    .replace(/(\ssrcset=")([^"]*)"/g, (_, a, list) => `${a}${list.replace(/(^|,\s*)\/(?!\/)/g, `$1${up}`)}"`)
     .replace('<html lang="pt-BR">', `<html lang="pt-BR" data-root="${up}">`);
 }
 
