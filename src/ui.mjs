@@ -345,7 +345,7 @@ export const plans = ({ id = 'planos', tone, eyebrow: e, title, sub, groups, ite
       </div>${g.note ? `<p class="plans-note${gs.length > 1 ? ' tab-panel' : ''}${i ? '' : ' is-active'}"${gs.length > 1 ? ` data-panel="${id}-${i}"` : ''}>${g.note}</p>` : ''}`
     )
     .join('');
-  const gn = anyGated && gatedNote ? `<p class="plans-note plans-note--gated">Valores apresentados no diagnóstico ou pelo link do mês. <a href="${wa('Olá! Quero saber os valores dos planos da Viskoo.')}" target="_blank" rel="noopener">Pedir valores no WhatsApp</a>.</p>` : '';
+  const gn = anyGated && gatedNote ? `<p class="plans-note plans-note--gated">Valores apresentados no diagnóstico ou pelo link do mês. <a href="${wa('Olá! Quero saber os valores dos planos da Viskoo.')}" target="_blank" rel="noopener">Pedir valores no WhatsApp</a></p>` : '';
   return section({ id, tone }, `${head({ eyebrow: e, title, sub, center: true })}${tabs}${body}${note ? `<p class="plans-note">${note}</p>` : ''}${gn}`);
 };
 

@@ -146,7 +146,7 @@ Agendar diagnóstico
 ## Josias Viskoo.
 
 Fundou a Viskoo em 2012. Há mais de 14 anos estruturando marketing para empresas de estética, saúde, educação, varejo, serviços, e-commerce e agronegócio.
-O OPlanoÚnico™ nasceu da prática: é o mesmo método aplicado toda semana com clientes reais. Eu entro na reunião, leio os números e decido junto com você o próximo passo.
+OPlanoÚnico™ nasceu da prática: é o mesmo método aplicado toda semana com clientes reais. Eu entro na reunião, leio os números e decido junto com você o próximo passo.
 Não vendo ferramenta. Vendo o resultado que ela precisa entregar.
 Conversar com o Josias
 OPlanoÚnico™
@@ -234,78 +234,33 @@ Agendar diagnóstico
 - Testes contínuos de mensagem e página
 - Relatório executivo mensal
 - Prioridade máxima de suporte
-Valores apresentados no diagnóstico ou pelo link do mês. Pedir valores no WhatsApp .
+Valores apresentados no diagnóstico ou pelo link do mês. Pedir valores no WhatsApp
 
 ## O resultado pede. A gente executa.
 
-Site, anúncio, CRM ou IA não são o produto. São ferramentas que entram quando o seu resultado precisa delas, sem você contratar cinco fornecedores.
+Site, anúncio ou CRM não são o produto. São as ferramentas que o método usa, cada uma no seu pilar, sem você contratar cinco fornecedores. O catálogo completo fica em Serviços.
 Ver todos os serviços
-Marketing
+OPlanoÚnico™
 Marketing que aparece no faturamento.
-O OPlanoÚnico™ aplicado lado a lado: mensagem, aquisição, conversão e dados.
-Anúncios
-Cliente chegando todo dia.
-Tráfego pago em Google e Meta, otimizado toda semana.
-SEO/GEO
-Citado pelo Google e pela IA.
-Presença nas buscas e nas respostas do ChatGPT, Gemini e Perplexity.
-Google Negócios
-Primeiro no seu bairro.
-Quem procura perto de você, encontra você.
-Social Media
-Lembrado entre uma compra e outra.
-Conteúdo com estratégia comercial, não por obrigação.
-Sites
-Credibilidade no primeiro clique.
-Sites com a identidade da empresa, prontos para gerar contato.
-Site Ultra Rápido
-Carrega antes do clique.
-Assinatura a partir de R$ 97/mês, em CDN global.
-Site Express
-No ar em 7 dias úteis.
-Site institucional enxuto, com briefing guiado.
-Landing Page
-Visita que vira contato.
-Uma oferta, uma página, uma ação.
-Loja Virtual
-Vendendo enquanto você dorme.
-Loja exclusiva integrada a pagamentos, frete e Bling.
-UI/UX
-Menos atrito, mais ação.
-Telas e fluxos que ajudam a decidir.
-CRM
-Nenhum lead esquecido.
-Funil Kanban com WhatsApp integrado.
-Agentes IA
-Atendimento que não dorme.
-Responde, agenda, qualifica e cobra, 24 horas.
-Automações
-Menos tarefa, mais venda.
-Marketing, vendas e operação conectados.
-Apps
-Seu cliente com você no bolso.
-Do MVP ao produto completo.
-Branding
+OPlanoÚnico™ aplicado lado a lado: mensagem, aquisição, conversão e dados.
+Pilar 01 · Branding
 Percebido como referência.
 Identidade, posicionamento e voz de marca.
-Viskoo TV
-Vendendo dentro da sua loja.
-Sua marca em cartaz nas telas do seu espaço.
-Hospedagem Web
-No ar, sempre.
-Servidor rápido com suporte direto.
-Ebook para donos de negócio
-Seu marketing organizado em 5 pilares.
-Para quem toca a empresa. R$ 27,90, 7 dias de garantia.
-White Label
-Sua marca na frente. A Viskoo na entrega.
-Criativos, sites, tráfego e análise com IA.
-Viskoo Dashboard
-Relatório que o cliente entende.
-Plugin WordPress por R$ 19,90/mês.
-Viskoo Community
-Sua comunidade, sua plataforma.
-Mastermind e mentoria com acesso controlado.
+Pilar 02 · Sites
+Credibilidade no primeiro clique.
+Sites com a identidade da empresa, prontos para gerar contato.
+Pilar 02 · SEO/GEO
+Citado pelo Google e pela IA.
+Presença nas buscas e nas respostas do ChatGPT, Gemini e Perplexity.
+Pilar 03 · Landing Page
+Visita que vira contato.
+Uma oferta, uma página, uma ação.
+Pilar 04 · Anúncios
+Cliente chegando todo dia.
+Tráfego pago em Google e Meta, otimizado toda semana.
+Pilar 05 · CRM
+Nenhum lead esquecido.
+Funil Kanban com WhatsApp integrado.
 Se você não sabe de onde vem seu cliente, você não tem marketing.
 
 ## Tem sorte.
@@ -466,7 +421,7 @@ Falar sobre esse plano
 - Reunião estratégica mensal com o dono (1 pessoa)
 - Atendimento programado
 A reunião estratégica é com o dono do negócio parceiro, uma pessoa, e não com cada empresa atendida. Acima de 10 clientes, sob consulta. Conheça também o modelo White Label .
-Valores apresentados no diagnóstico ou pelo link do mês. Pedir valores no WhatsApp .
+Valores apresentados no diagnóstico ou pelo link do mês. Pedir valores no WhatsApp
 
 ## O que muda entre os níveis.
 
@@ -671,7 +626,7 @@ Falar sobre esse plano
 - Relatório semanal de performance
 - Reunião semanal de acompanhamento
 - Atendimento prioritário com SLA
-Valores apresentados no diagnóstico ou pelo link do mês. Pedir valores no WhatsApp .
+Valores apresentados no diagnóstico ou pelo link do mês. Pedir valores no WhatsApp
 
 ## Quem lê os seus números é quem decide com você.
 
@@ -706,7 +661,7 @@ Descobrir por onde começar Montar orçamento
 
 Marketing
 Marketing que aparece no faturamento.
-O OPlanoÚnico™ aplicado lado a lado: mensagem, aquisição, conversão e dados.
+OPlanoÚnico™ aplicado lado a lado: mensagem, aquisição, conversão e dados.
 Ebook para donos de negócio
 Seu marketing organizado em 5 pilares.
 Para quem toca a empresa. R$ 27,90, 7 dias de garantia.
@@ -862,7 +817,7 @@ Falar sobre esse plano
 - Ajustes de fluxo e comportamento
 - Relatório de atendimentos e conversões
 - Suporte técnico
-Valores apresentados no diagnóstico ou pelo link do mês. Pedir valores no WhatsApp .
+Valores apresentados no diagnóstico ou pelo link do mês. Pedir valores no WhatsApp
 Dúvidas
 
 ## Antes de decidir.
@@ -954,7 +909,7 @@ Falar sobre esse plano
 - Relatório mensal de vendas e acessos
 - Até 30 novos produtos cadastrados por mês
 - Reunião mensal estratégica
-Valores apresentados no diagnóstico ou pelo link do mês. Pedir valores no WhatsApp .
+Valores apresentados no diagnóstico ou pelo link do mês. Pedir valores no WhatsApp
 Dúvidas
 
 ## Antes de decidir.
@@ -1222,7 +1177,7 @@ Falar sobre esse plano
 - 3 rodadas de revisão
 - Suporte por 90 dias
 Precisa de algo mais rápido? Veja o Site Ultra Rápido por assinatura ou o Site Express em 7 dias úteis.
-Valores apresentados no diagnóstico ou pelo link do mês. Pedir valores no WhatsApp .
+Valores apresentados no diagnóstico ou pelo link do mês. Pedir valores no WhatsApp
 Dúvidas
 
 ## Antes de decidir.
@@ -1516,7 +1471,7 @@ Falar sobre esse plano
 - Relatório de performance por 30 dias
 - Suporte técnico por 60 dias
 Pagamento único: a página é sua.
-Valores apresentados no diagnóstico ou pelo link do mês. Pedir valores no WhatsApp .
+Valores apresentados no diagnóstico ou pelo link do mês. Pedir valores no WhatsApp
 Dúvidas
 
 ## Antes de decidir.
@@ -1622,7 +1577,7 @@ Falar sobre esse plano
 - 2 reuniões mensais
 - Respostas em até 24h
 - Pautas com tendências do setor
-Valores apresentados no diagnóstico ou pelo link do mês. Pedir valores no WhatsApp .
+Valores apresentados no diagnóstico ou pelo link do mês. Pedir valores no WhatsApp
 Dúvidas
 
 ## Antes de decidir.
@@ -1702,7 +1657,7 @@ Falar sobre esse plano
 - Relatório mensal de visibilidade e cliques
 - Perguntas e respostas acompanhadas
 Sem fidelidade na gestão mensal.
-Valores apresentados no diagnóstico ou pelo link do mês. Pedir valores no WhatsApp .
+Valores apresentados no diagnóstico ou pelo link do mês. Pedir valores no WhatsApp
 Dúvidas
 
 ## Antes de decidir.
@@ -1811,7 +1766,7 @@ Falar sobre esse plano
 - Relatório semanal
 - 2 reuniões mensais
 - Auditoria de concorrência
-Valores apresentados no diagnóstico ou pelo link do mês. Pedir valores no WhatsApp .
+Valores apresentados no diagnóstico ou pelo link do mês. Pedir valores no WhatsApp
 Dúvidas
 
 ## Antes de decidir.
@@ -2118,7 +2073,7 @@ Falar sobre esse plano
 - Relatório de execuções e erros
 - Atualização quando APIs mudam
 - 1 pequena melhoria por mês
-Valores apresentados no diagnóstico ou pelo link do mês. Pedir valores no WhatsApp .
+Valores apresentados no diagnóstico ou pelo link do mês. Pedir valores no WhatsApp
 Dúvidas
 
 ## Antes de decidir.
@@ -2203,7 +2158,7 @@ Falar sobre esse plano
 - Aplicações impressas e digitais
 - Templates completos para redes
 - Revisões até a aprovação final
-Valores apresentados no diagnóstico ou pelo link do mês. Pedir valores no WhatsApp .
+Valores apresentados no diagnóstico ou pelo link do mês. Pedir valores no WhatsApp
 Dúvidas
 
 ## Antes de decidir.
@@ -2306,7 +2261,7 @@ Quero minha plataforma
 - Encontros ao vivo com lembrete e RSVP
 - Mural, comentários e ranking
 - Painel com métricas e expiração automática
-Valores apresentados no diagnóstico ou pelo link do mês. Pedir valores no WhatsApp .
+Valores apresentados no diagnóstico ou pelo link do mês. Pedir valores no WhatsApp
 Dúvidas
 
 ## Antes de decidir.
@@ -2393,7 +2348,7 @@ Falar sobre esse plano
 - Estratégia por setor e por tela
 - Suporte com SLA
 - Reunião mensal
-Valores apresentados no diagnóstico ou pelo link do mês. Pedir valores no WhatsApp .
+Valores apresentados no diagnóstico ou pelo link do mês. Pedir valores no WhatsApp
 Dúvidas
 
 ## Antes de decidir.
@@ -2467,7 +2422,7 @@ Falar sobre esse plano
 - Suporte pós-entrega
 - Cronograma definido em reunião
 O valor final do Produto Completo depende do escopo levantado em reunião.
-Valores apresentados no diagnóstico ou pelo link do mês. Pedir valores no WhatsApp .
+Valores apresentados no diagnóstico ou pelo link do mês. Pedir valores no WhatsApp
 Dúvidas
 
 ## Antes de decidir.
@@ -2557,7 +2512,7 @@ Falar sobre esse plano
 - Design system documentado
 - Protótipo de alta fidelidade
 - Handoff com acompanhamento
-Valores apresentados no diagnóstico ou pelo link do mês. Pedir valores no WhatsApp .
+Valores apresentados no diagnóstico ou pelo link do mês. Pedir valores no WhatsApp
 Dúvidas
 
 ## Antes de decidir.
@@ -2727,7 +2682,7 @@ Quero esse
 - SEO básico
 - 1 rodada de revisão
 - Suporte por 30 dias
-Valores apresentados no diagnóstico ou pelo link do mês. Pedir valores no WhatsApp .
+Valores apresentados no diagnóstico ou pelo link do mês. Pedir valores no WhatsApp
 Dúvidas
 
 ## Antes de decidir.

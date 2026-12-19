@@ -50,7 +50,7 @@ export default {
       ],
     }),
     proofs({ eyebrow: 'Resultados', title: 'O mesmo método,<br><span class="muted">aplicado com clientes reais.</span>' }),
-    founder({ body: ['Fundador da Viskoo. O OPlanoÚnico™ é o mesmo método que aplico lado a lado com clientes, todos os dias, para organizar mensagem, tráfego, página e dados em um só plano.', 'Aplicado em empresas de estética, saúde, educação, varejo, serviços e e-commerce.'] }),
+    founder({ body: ['Fundador da Viskoo. OPlanoÚnico™ é o mesmo método que aplico lado a lado com clientes, todos os dias, para organizar mensagem, tráfego, página e dados em um só plano.', 'Aplicado em empresas de estética, saúde, educação, varejo, serviços e e-commerce.'] }),
     band({
       kicker: 'Dica de marketing tem de graça em todo lugar.',
       title: 'O que falta é <span class="ember">a ordem certa</span> de fazer.',

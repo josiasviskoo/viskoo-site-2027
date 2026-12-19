@@ -352,24 +352,16 @@
     el.textContent = (el.dataset.prefix || '') + vkYears + (el.dataset.suffix || '');
   });
 
-  /* Números sobem ao aparecer */
-  const fmt = new Intl.NumberFormat('pt-BR');
+  /* Números aparecem já no valor final (sem contagem: nada de "+3 anos" no caminho) */
   const countIO = new IntersectionObserver((entries) => {
     entries.forEach((en) => {
       if (!en.isIntersecting) return;
       countIO.unobserve(en.target);
-      const el = en.target, end = +el.dataset.count, suf = el.dataset.suffix || '', pre = el.dataset.prefix || '';
-      if (reduceMotion) return;
-      const t0 = performance.now(), dur = 1400;
-      const tick = (t) => {
-        const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
-        el.textContent = pre + fmt.format(Math.round(end * e)) + suf;
-        if (k < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
+      en.target.classList.add('is-landed');
     });
   }, { threshold: 0.6 });
-  document.querySelectorAll('[data-count]').forEach((el) => countIO.observe(el));
+  if (!reduceMotion) document.documentElement.classList.add('vk-count-ready');
+  if (!reduceMotion) document.querySelectorAll('[data-count]').forEach((el) => countIO.observe(el));
 
   /* Qualquer link do menu fecha menus (âncoras na mesma página não recarregam) */
   gn.addEventListener('click', (e) => { if (e.target.closest('a')) { closeFlyout(); closeMobile(); } });

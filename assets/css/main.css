@@ -259,6 +259,9 @@ body.no-scroll { overflow: hidden; }
 .btn--ghost { color: var(--vk-link); border-color: currentColor; }
 .btn--ghost:hover { background: var(--vk-accent); border-color: var(--vk-accent); color: #000; }
 .btn--lg { padding: 13px 26px; }
+/* Botão secundário sobre imagem (hero): fundo escuro para não perder leitura no laranja */
+.hero .btn--ghost { color: #fff; border-color: rgba(255, 255, 255, .55); background: rgba(0, 0, 0, .55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.hero .btn--ghost:hover { background: var(--vk-accent); border-color: var(--vk-accent); color: #000; }
 
 /* ---------------------------------------------------------
    Hero (largura total)
@@ -390,6 +393,10 @@ body.no-scroll { overflow: hidden; }
   width: fit-content;
   padding-bottom: .06em;
 }
+/* Números: o valor final entra inteiro, com um pouso suave (sem contagem) */
+.vk-count-ready [data-count] { display: inline-block; opacity: 0; transform: translateY(.18em) scale(.96); filter: blur(6px); }
+.vk-count-ready .stat-num[data-count] { display: block; }
+.vk-count-ready [data-count].is-landed { opacity: 1; transform: none; filter: none; transition: opacity .7s var(--vk-ease), transform .9s var(--vk-ease), filter .7s var(--vk-ease); }
 .stat span { display: block; margin-top: 10px; color: var(--vk-text-2); font-size: 17px; max-width: 260px; }
 
 /* Prints de resultado */

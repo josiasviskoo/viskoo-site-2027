@@ -1,4 +1,15 @@
-import { SITE, wa, svcCards, PARTNERS, YEARS, yrs } from '../site.mjs';
+import { SITE, wa, svcCards, SERVICES, PARTNERS, YEARS, yrs } from '../site.mjs';
+
+// Só as ferramentas que entram no método, na ordem dos pilares. O catálogo completo fica em /produtos/.
+const METHOD_SVCS = [
+  ['/marketing/', 'OPlanoÚnico™'],
+  ['/branding/', 'Pilar 01 · Branding'],
+  ['/site/', 'Pilar 02 · Sites'],
+  ['/seo-geo/', 'Pilar 02 · SEO/GEO'],
+  ['/landing-page/', 'Pilar 03 · Landing Page'],
+  ['/anuncios/', 'Pilar 04 · Anúncios'],
+  ['/crm/', 'Pilar 05 · CRM'],
+].map(([href, cat]) => ({ ...SERVICES.find((x) => x.href === href), cat }));
 import { hero, tiles, proofs, cases, founder, steps, versus, plans, stats, logos, aiHuman, partners, band } from '../ui.mjs';
 
 const diag = { label: 'Agendar diagnóstico', href: SITE.calendar };
@@ -103,7 +114,7 @@ export default {
     founder({
       body: [
         `Fundou a Viskoo em 2012. Há mais de ${yrs()} anos estruturando marketing para empresas de estética, saúde, educação, varejo, serviços, e-commerce e agronegócio.`,
-        'O OPlanoÚnico™ nasceu da prática: é o mesmo método aplicado toda semana com clientes reais. Eu entro na reunião, leio os números e decido junto com você o próximo passo.',
+        'OPlanoÚnico™ nasceu da prática: é o mesmo método aplicado toda semana com clientes reais. Eu entro na reunião, leio os números e decido junto com você o próximo passo.',
         'Não vendo ferramenta. Vendo o resultado que ela precisa entregar.',
       ],
       ctas: [{ label: 'Conversar com o Josias', href: wa('Olá, Josias! Vim pelo site e quero conversar sobre o marketing da minha empresa.') }],
@@ -152,11 +163,11 @@ export default {
     <section class="section section--coal" id="execucao">
       <header class="section-head reveal">
         <h2 class="section-title">O resultado pede.<br><span class="muted">A gente executa.</span></h2>
-        <p class="section-sub">Site, anúncio, CRM ou IA não são o produto. São ferramentas que entram quando o seu resultado precisa delas, sem você contratar cinco fornecedores.</p>
+        <p class="section-sub">Site, anúncio ou CRM não são o produto. São as ferramentas que o método usa, cada uma no seu pilar, sem você contratar cinco fornecedores. O catálogo completo fica em Serviços.</p>
         <div class="cta-row cta-row--left"><a class="btn btn--ghost" href="/produtos/">Ver todos os serviços</a></div>
       </header>
       <div class="rail" data-rail>
-        <ul class="rail-track" role="list">${svcCards()}
+        <ul class="rail-track" role="list">${svcCards(METHOD_SVCS)}
         </ul>
         <div class="rail-nav">
           <button class="rail-btn" data-dir="-1" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M14.5 6 8.5 12l6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>

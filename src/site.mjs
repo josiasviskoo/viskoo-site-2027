@@ -114,7 +114,7 @@ export const PILLARS = [
 
 // Catálogo: o resultado vem primeiro, a ferramenta é a etiqueta.
 export const SERVICES = [
-  { group: 'Método', tool: 'Marketing', name: 'Marketing que aparece no faturamento.', desc: 'O OPlanoÚnico™ aplicado lado a lado: mensagem, aquisição, conversão e dados.', href: '/marketing/', orb: '#f58220' },
+  { group: 'Método', tool: 'Marketing', name: 'Marketing que aparece no faturamento.', desc: 'OPlanoÚnico™ aplicado lado a lado: mensagem, aquisição, conversão e dados.', href: '/marketing/', orb: '#f58220' },
   { group: 'Atrair', tool: 'Anúncios', name: 'Cliente chegando todo dia.', desc: 'Tráfego pago em Google e Meta, otimizado toda semana.', href: '/anuncios/', orb: '#ffb347' },
   { group: 'Atrair', tool: 'SEO/GEO', name: 'Citado pelo Google e pela IA.', desc: 'Presença nas buscas e nas respostas do ChatGPT, Gemini e Perplexity.', href: '/seo-geo/', orb: '#e0690c' },
   { group: 'Atrair', tool: 'Google Negócios', name: 'Primeiro no seu bairro.', desc: 'Quem procura perto de você, encontra você.', href: '/google-negocios/', orb: '#ff9a3c' },
@@ -145,7 +145,7 @@ export const svcCards = (list = SERVICES) =>
       (s) => `
           <li class="svc" style="--svc-orb:${s.orb}">
             <a href="${s.href}">
-              <span class="svc-cat">${s.tool}</span>
+              <span class="svc-cat">${s.cat || s.tool}</span>
               <span class="svc-name">${s.name}</span>
               <span class="svc-desc">${s.desc}</span>
               <span class="svc-plus" aria-hidden="true">+</span>
