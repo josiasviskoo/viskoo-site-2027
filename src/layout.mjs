@@ -253,7 +253,7 @@ export function page(p) {
   // Modo apresentação: páginas de produto e serviço (as que têm a faixa de destaque)
   const present = p.present ?? (!p.bare && /class="band"/.test(p.body));
   const url = SITE.url + p.path;
-  const image = SITE.url + (p.image || '/assets/img/hero-funil.webp');
+  const image = SITE.url + (p.image || '/assets/img/og-viskoo.jpg');
   const ld = jsonld(p, url, image);
   return `<!DOCTYPE html>
 <html lang="pt-BR">
@@ -272,7 +272,13 @@ export function page(p) {
   <meta property="og:description" content="${esc(p.description)}">
   <meta property="og:url" content="${url}">
   <meta property="og:image" content="${image}">
+  <meta property="og:image:secure_url" content="${image}">${p.image ? '' : `
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">`}
+  <meta property="og:image:alt" content="Josias Viskoo e o logo da Viskoo">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="${image}">
   <link rel="icon" href="/assets/img/viskoo-icon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/dm-sans-300-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/fonts.css">
