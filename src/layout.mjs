@@ -123,7 +123,7 @@ const footer = (crumb) => `
       <div class="footer-legal">
         <img class="footer-logo" src="/assets/img/viskoo-icon.svg" alt="Viskoo" width="18" height="18">
         <p>Copyright © <span id="year">2026</span> Viskoo. CNPJ ${SITE.cnpj}. Todos os direitos reservados.</p>
-        <ul role="list"><li><a href="/termos-de-uso/">Termos de Uso</a></li><li><a href="/privacidade/">Privacidade</a></li></ul>
+        <ul role="list"><li><a href="/termos-de-uso/">Termos de Uso</a></li><li><a href="/privacidade/">Privacidade</a></li><li><a href="/mapa/">Mapa do site</a></li></ul>
         <ul class="footer-social" role="list">${[
           ['Instagram', SITE.social.instagram], ['YouTube', SITE.social.youtube], ['LinkedIn', SITE.social.linkedin], ['Facebook', SITE.social.facebook],
         ].map(([l, h]) => `<li><a href="${h}" target="_blank" rel="noopener">${l}</a></li>`).join('')}</ul>
