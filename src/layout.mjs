@@ -115,7 +115,7 @@ const footer = (crumb) => `
       <nav class="footer-dir" aria-label="Diretório">${[
         fcol('Método', [['OPlanoÚnico™', '/#metodo'], ['Marketing completo', '/marketing/'], ['Posicionamento', '/#posicionamento'], ['Ebook', '/ebook/'], ['Aula secreta', '/aula-secreta/'], ['Quiz', '/quiz/']]),
         fcol('Atrair', [['Anúncios', '/anuncios/'], ['SEO/GEO', '/seo-geo/'], ['Google Negócios', '/google-negocios/'], ['Social Media', '/social-media/'], ['Branding', '/branding/']]),
-        fcol('Converter', [['Sites', '/site/'], ['Site Ultra Rápido', '/site-ultra-rapido/'], ['Site Express', '/site-institucional-express/'], ['Landing Page', '/landing-page/'], ['Loja Virtual', '/loja-virtual/'], ['UI/UX', '/ui-ux/']]),
+        fcol('Converter', [['Sites', '/site/'], ['Site Ultra Rápido', '/site-ultra-rapido/'], ['Site Express', '/site-institucional-express/'], ['Landing Page', '/landing-page/'], ['Loja Virtual', '/loja-virtual/'], ['E-commerce', '/e-commerce/'], ['UI/UX', '/ui-ux/']]),
         fcol('Escalar', [['CRM', '/crm/'], ['Agentes IA', '/agentes-ia/'], ['Automações', '/automacoes/'], ['Apps', '/apps/'], ['Viskoo TV', '/viskoo-tv/'], ['Hospedagem', '/hospedagem-web/']]),
         fcol('Viskoo', [['Todos os serviços', '/produtos/'], ['Calculadora', '/calculadora/'], ['White Label', '/white-label/'], ['Dashboard', '/dashboard/'], ['Community', '/community/'], ['WhatsApp ' + SITE.phoneDisplay, SITE.wa]]),
       ].join('')}
