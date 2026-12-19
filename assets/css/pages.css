@@ -26,12 +26,30 @@
 @media (prefers-reduced-motion: reduce) { .hero-glow { animation: none; } }
 
 .hero-note {
+  display: inline-block;
   margin-top: 18px;
-  font: var(--vk-fw-medium) 12px/1.4 var(--vk-font-mono);
+  padding: 6px 12px;
+  border-radius: var(--vk-radius-pill);
+  background: rgba(0, 0, 0, .55);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  font: var(--vk-fw-medium) 13px/1.4 var(--vk-font-mono);
   letter-spacing: var(--vk-tracking-mono);
   text-transform: uppercase;
-  color: var(--vk-text-2);
+  color: var(--vk-text);
 }
+.hero-note s { opacity: .7; }
+.hero-note strong { color: var(--vk-accent); font-weight: var(--vk-fw-bold); }
+@media (max-width: 734px) { .hero-note { font-size: 12px; } }
+
+/* aula secreta: para quem é */
+.aula-for {
+  position: relative; z-index: 2;
+  max-width: 640px; margin: 28px auto 0; padding: 0 22px;
+  text-align: center; color: var(--vk-text-2); font-size: 15px; line-height: 1.5;
+}
+.aula-for strong { color: var(--vk-text); }
+.aula-for a { color: var(--vk-accent); text-decoration: underline; text-underline-offset: 3px; }
 
 /* vídeo (aula secreta) */
 .hero--video { min-height: 0; }
@@ -555,6 +573,28 @@ h1, h2, h3, .hero-title, .section-title, .tile-title, .manifesto-title { overflo
   background: var(--vk-grad-ember);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
+/* IA + gente: título ao lado da Aissa */
+.ai-intro {
+  max-width: var(--vk-content); margin: 0 auto 48px; padding: 0 22px;
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); align-items: center; gap: 24px 48px;
+}
+.ai-intro .section-head { margin: 0; padding: 0; }
+.ai-figure { position: relative; margin: 0; justify-self: center; width: min(100%, 480px); }
+.ai-figure::before {
+  content: ''; position: absolute; inset: 12% 10% 6%; z-index: 0; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(245, 130, 32, .28), transparent);
+  filter: blur(30px);
+}
+.ai-figure img {
+  position: relative; z-index: 1; display: block; width: 100%; height: auto;
+  -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
+}
+@media (max-width: 734px) {
+  .ai-intro { grid-template-columns: 1fr; margin-bottom: 32px; }
+  .ai-figure { width: min(100%, 380px); }
+}
+
 .ai-grid {
   max-width: 1100px; margin: 0 auto; padding: 0 22px;
   display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;

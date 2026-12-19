@@ -2,9 +2,9 @@ import { SITE } from '../site.mjs';
 
 const links = [
   { href: '/', t: 'O método OPlanoÚnico™', d: 'Como aplicamos na prática' },
-  { href: '/ebook/', t: 'Ebook OPlanoÚnico™', d: 'Organize o marketing da sua empresa' },
+  { href: '/ebook/', t: 'Ebook OPlanoÚnico™', d: 'Para donos de negócio organizarem o marketing' },
   { href: '/anuncios/', t: 'Tráfego pago', d: 'Google e Meta com estrutura e vendas' },
-  { href: '/aula-secreta/', t: 'Aula secreta', d: 'Liberada por tempo limitado' },
+  { href: '/aula-secreta/', t: 'Aula secreta', d: 'Para donos de negócio · tempo limitado' },
   { href: '/white-label/', t: 'Para agências', d: 'White label com IA' },
 ];
 

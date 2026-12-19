@@ -303,6 +303,14 @@
     img.addEventListener('error', () => { img.style.visibility = 'hidden'; });
   });
 
+  /* Tempo de Viskoo (fundada em 2012): recalcula com o ano do navegador */
+  const vkYears = new Date().getFullYear() - 2012;
+  document.querySelectorAll('[data-vk-years]').forEach((el) => { el.textContent = vkYears; });
+  document.querySelectorAll('[data-years]').forEach((el) => {
+    el.dataset.count = vkYears;
+    el.textContent = (el.dataset.prefix || '') + vkYears + (el.dataset.suffix || '');
+  });
+
   /* Números sobem ao aparecer */
   const fmt = new Intl.NumberFormat('pt-BR');
   const countIO = new IntersectionObserver((entries) => {

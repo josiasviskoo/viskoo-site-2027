@@ -1,5 +1,5 @@
 import { wa } from '../site.mjs';
-import { hero, features, steps, proofs, founder, plans, faq, cta, stats } from '../ui.mjs';
+import { hero, features, steps, proofs, founder, plans, faq, cta, stats, versus } from '../ui.mjs';
 const BUY = 'https://pay.kiwify.com.br/cEaPOqS';
 
 export default {
@@ -7,17 +7,25 @@ export default {
   noindex: true,
   ribbon: false,
   crumb: 'Ebook OPlanoÚnico™',
-  title: 'Ebook OPlanoÚnico™ | Organize o marketing da sua empresa',
-  description: 'O método da Viskoo em 5 pilares: o que fazer antes de anunciar, postar ou contratar qualquer ferramenta. R$ 27,90 com 7 dias de garantia e bônus de 1h com Josias.',
+  title: 'Ebook OPlanoÚnico™ para donos de negócio | Organize o marketing da sua empresa',
+  description: 'Para donos de negócio: o método da Viskoo em 5 pilares, o que fazer antes de anunciar, postar ou contratar qualquer ferramenta. R$ 27,90 com 7 dias de garantia e bônus de 1h com Josias.',
   waText: 'Olá! Tenho uma dúvida sobre o ebook OPlanoÚnico™.',
   body: [
     hero({
-      eyebrow: 'Ebook OPlanoÚnico™',
+      eyebrow: 'Ebook OPlanoÚnico™ · para donos de negócio',
       title: 'Organize antes<br>de escalar.',
-      sub: 'O método que tira empresas do improviso, em 5 pilares: o que fazer antes de anunciar, postar ou contratar qualquer ferramenta.',
+      sub: 'Para o dono de empresa que quer parar de improvisar no marketing. Em 5 pilares, o que fazer antes de anunciar, postar ou contratar agência e ferramenta.',
       ctas: [{ label: 'Quero o ebook por R$ 27,90', href: '#planos' }, { label: 'Ver os 5 pilares', href: '#pilares-ebook' }],
       img: '/assets/img/heroes/metodo.webp', frame: 'funil', alt: 'Prisma de vidro em cinco camadas',
-      note: 'De R$ 97 por R$ 27,90 · 7 dias de garantia',
+      note: 'De <s>R$ 97</s> por <strong>R$ 27,90</strong> · 7 dias de garantia',
+    }),
+    versus({
+      eyebrow: 'Para quem é',
+      title: 'Escrito para quem toca a empresa.<br><span class="muted">Não para quem vende marketing.</span>',
+      yesTitle: 'É para você que',
+      noTitle: 'Não é para',
+      yes: ['É dono, dona ou sócio de uma empresa', 'Decide onde vai o dinheiro do marketing', 'Já contratou agência ou freela e não viu retorno', 'Quer entender o que pedir antes de investir'],
+      no: ['Agência ou freelancer buscando método para revender', 'Quem procura curso técnico de ferramenta', 'Quem quer fórmula pronta sem olhar o próprio cliente'],
     }),
     steps({
       id: 'pilares-ebook',
@@ -56,6 +64,7 @@ export default {
     faq({ tone: 'coal', items: [
       { q: 'Como vou receber o ebook?', a: 'Assim que a compra for aprovada, você recebe por e-mail o link de download em PDF.' },
       { q: 'Preciso entender de marketing?', a: 'Não. Foi escrito para dono de empresa, sem jargão técnico.' },
+      { q: 'Sou agência ou freelancer. Serve para mim?', a: 'O ebook foi escrito para o dono do negócio, não para quem presta serviço de marketing. Para agências, a Viskoo tem o <a href="/white-label/">White Label</a>.' },
       { q: 'Quais as formas de pagamento?', a: 'Pix ou cartão em até 2x, com liberação automática.' },
       { q: 'Tem garantia?', a: 'Sim, 7 dias. Se não fizer sentido, devolvemos seu dinheiro.' },
     ] }),

@@ -1,7 +1,7 @@
 // Biblioteca de componentes do Viskoo Design System.
 // Cada função recebe dados e devolve HTML. As páginas só montam blocos.
 
-import { SITE, wa, NUMBERS, PROOFS, CASES, PILLARS, CLIENTS } from './site.mjs';
+import { SITE, wa, NUMBERS, PROOFS, CASES, PILLARS, CLIENTS, YEARS } from './site.mjs';
 
 const arr = (x) => (Array.isArray(x) ? x : x ? [x] : []);
 const attr = (s = '') => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -148,7 +148,7 @@ export const stats = ({ id, tone, eyebrow: e, title, sub, items }) => {
       <div class="stats stats--${list.length} reveal">${list
         .map(
           (n) => `
-        <div class="stat"><strong class="stat-num" data-count="${n.count}" data-prefix="${attr(n.prefix || '')}" data-suffix="${attr(n.suffix || '')}">${n.prefix || ''}${n.count}${n.suffix || ''}</strong><span>${n.label}</span></div>`
+        <div class="stat"><strong class="stat-num" data-count="${n.count}"${n.years ? ' data-years' : ''} data-prefix="${attr(n.prefix || '')}" data-suffix="${attr(n.suffix || '')}">${n.prefix || ''}${n.count}${n.suffix || ''}</strong><span>${n.label}</span></div>`
         )
         .join('')}
       </div>`;
@@ -157,10 +157,16 @@ export const stats = ({ id, tone, eyebrow: e, title, sub, items }) => {
 
 /** IA + gente: três etapas com um registro ilustrativo de rotina e o bloco "na contramão".
     Cada registro termina numa linha humana: a IA prepara, uma pessoa decide. */
-export const aiHuman = ({ id = 'ia', eyebrow: e, title, sub, items, turn }) =>
+export const aiHuman = ({ id = 'ia', eyebrow: e, title, sub, items, turn, img }) =>
   section(
     { id },
-    `${head({ eyebrow: e, title, sub })}
+    `${
+      img
+        ? `<div class="ai-intro">${head({ eyebrow: e, title, sub })}
+        <figure class="ai-figure reveal"><img src="${img.src}" srcset="${img.srcset}" sizes="(max-width: 734px) 88vw, 480px" alt="${attr(img.alt)}" width="1000" height="1000" loading="lazy" decoding="async"></figure>
+      </div>`
+        : head({ eyebrow: e, title, sub })
+    }
       <div class="ai-grid">${items
         .map(
           (it) => `
@@ -249,7 +255,7 @@ export const proofs = ({ id = 'resultados', tone, eyebrow: e = 'Resultados', tit
           ? `<div class="stats stats--3 reveal">${list
               .map(
                 (n) => `
-        <div class="stat"><strong class="stat-num" data-count="${n.count}" data-prefix="${attr(n.prefix || '')}" data-suffix="${attr(n.suffix || '')}">${n.prefix || ''}${n.count}${n.suffix || ''}</strong><span>${n.label}</span></div>`
+        <div class="stat"><strong class="stat-num" data-count="${n.count}"${n.years ? ' data-years' : ''} data-prefix="${attr(n.prefix || '')}" data-suffix="${attr(n.suffix || '')}">${n.prefix || ''}${n.count}${n.suffix || ''}</strong><span>${n.label}</span></div>`
               )
               .join('')}
       </div>`
@@ -259,7 +265,7 @@ export const proofs = ({ id = 'resultados', tone, eyebrow: e = 'Resultados', tit
   );
 };
 
-export const cases = ({ id = 'cases', tone = 'coal', eyebrow: e = 'Experiência', title = 'Mais de 10 anos.<br><span class="muted">Resultado no faturamento.</span>', sub, items = CASES }) =>
+export const cases = ({ id = 'cases', tone = 'coal', eyebrow: e = 'Experiência', title = `Mais de <span data-count="${YEARS}" data-years>${YEARS}</span> anos.<br><span class="muted">Resultado no faturamento.</span>`, sub, items = CASES }) =>
   section(
     { id, tone },
     `${head({ eyebrow: e, title, sub })}
@@ -344,7 +350,7 @@ export const compare = ({ id, tone, eyebrow: e, title, sub, cols, rows }) =>
             (r) =>
               `<tr><th scope="row">${r[0]}</th>${r
                 .slice(1)
-                .map((v, i) => `<td${i === r.length - 2 ? ' class="hl"' : ''}>${v === true ? '<span class="yes">✓</span>' : v === false ? '<span class="no">—</span>' : v}</td>`)
+                .map((v, i) => `<td${i === r.length - 2 ? ' class="hl"' : ''}>${v === true ? '<span class="yes">✓</span>' : v === false ? '<span class="no" aria-label="Não incluso">×</span>' : v}</td>`)
                 .join('')}</tr>`
           )
           .join('')}</tbody>

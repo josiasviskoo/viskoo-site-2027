@@ -9,7 +9,7 @@ export const SITE = {
   wa: 'https://wa.me/5516993438187',
   calendar: 'https://calendar.app.google/U81aADH1LgpMBPdH8',
   cnpj: '15.676.116/0001-12',
-  city: 'São Carlos — SP, Brasil',
+  city: 'São Carlos, SP, Brasil',
   pixel: '612024205136097',
   social: {
     instagram: 'https://www.instagram.com/agencia.viskoo',
@@ -21,6 +21,13 @@ export const SITE = {
   },
 };
 
+/* Tempo de Viskoo: fundada em 2012. O build grava o número e o main.js
+   recalcula no navegador ([data-years] e [data-vk-years]), então ele vira sozinho a cada ano. */
+export const FOUNDED = 2012;
+export const YEARS = new Date().getFullYear() - FOUNDED;
+/** Número de anos para texto visível (atualizado no navegador). Em meta/JSON use YEARS. */
+export const yrs = () => `<span data-vk-years>${YEARS}</span>`;
+
 /** Link de WhatsApp com mensagem pré-preenchida. */
 export const wa = (text) => `${SITE.wa}?text=${encodeURIComponent(text)}`;
 /** Mensagem padrão de uma página. */
@@ -28,7 +35,7 @@ export const waPage = (page, extra = 'gostaria de mais informações') => wa(`Ol
 
 // Números de experiência, todos tirados do site atual e dos prints de clientes.
 export const NUMBERS = {
-  anos: { count: 10, prefix: '+', suffix: ' anos', label: 'estruturando marketing que aparece no faturamento' },
+  anos: { count: YEARS, years: true, prefix: '+', suffix: ' anos', label: 'estruturando marketing que aparece no faturamento' },
   milhoes: { count: 4, prefix: '+R$ ', suffix: ' mi', label: 'em vendas acompanhadas em um único projeto estruturado pela Viskoo' },
   clientes: { count: 100, suffix: '+', label: 'clientes ativos com site e hospedagem Viskoo hoje' },
   leads: { count: 88, label: 'leads em uma semana para um único cliente, 52% qualificados' },
@@ -82,7 +89,7 @@ export const CLIENTS = [
   { name: 'Heropack', src: '/assets/img/clientes/heropack.webp', w: 301 },
   { name: 'Golden Sports', src: '/assets/img/clientes/golden-sport.webp', w: 484 },
   { name: 'Setcar', src: '/assets/img/clientes/setcar.webp', w: 746 },
-  { name: 'Móveis Estrela', src: '/assets/img/clientes/moveis-estrela.webp', w: 286 },
+  { name: 'Móveis Estrela', src: '/assets/img/clientes/moveis-estrela.webp', w: 747 },
   { name: 'Shoemix Calçados', src: '/assets/img/clientes/shoemix.webp', w: 160 },
   { name: 'Hominiss', src: '/assets/img/clientes/hominiss.webp', w: 364 },
   { name: 'Radi-Imagem', src: '/assets/img/clientes/radi-imagem.webp', w: 774 },
@@ -125,10 +132,10 @@ export const SERVICES = [
   { group: 'Marca', tool: 'Branding', name: 'Percebido como referência.', desc: 'Identidade, posicionamento e voz de marca.', href: '/branding/', orb: '#ff9a3c' },
   { group: 'Marca', tool: 'Viskoo TV', name: 'Vendendo dentro da sua loja.', desc: 'Sua marca em cartaz nas telas do seu espaço.', href: '/viskoo-tv/', orb: '#f58220' },
   { group: 'Marca', tool: 'Hospedagem Web', name: 'No ar, sempre.', desc: 'Servidor rápido com suporte direto.', href: '/hospedagem-web/', orb: '#ffb347' },
+  { group: 'Método', tool: 'Ebook para donos de negócio', name: 'Seu marketing organizado em 5 pilares.', desc: 'Para quem toca a empresa. R$ 27,90, 7 dias de garantia.', href: '/ebook/', orb: '#ffb347' },
   { group: 'Agências', tool: 'White Label', name: 'Sua marca na frente. A Viskoo na entrega.', desc: 'Criativos, sites, tráfego e análise com IA.', href: '/white-label/', orb: '#e0690c' },
   { group: 'Agências', tool: 'Viskoo Dashboard', name: 'Relatório que o cliente entende.', desc: 'Plugin WordPress por R$ 19,90/mês.', href: '/dashboard/', orb: '#ff9a3c' },
   { group: 'Agências', tool: 'Viskoo Community', name: 'Sua comunidade, sua plataforma.', desc: 'Mastermind e mentoria com acesso controlado.', href: '/community/', orb: '#f58220' },
-  { group: 'Método', tool: 'Ebook', name: 'O método em 5 pilares.', desc: 'OPlanoÚnico™ por R$ 27,90 com 7 dias de garantia.', href: '/ebook/', orb: '#ffb347' },
 ];
 
 /** Trilho de cartões de serviço (resultado em destaque). */

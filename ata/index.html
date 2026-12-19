@@ -21,7 +21,7 @@ src="https://www.facebook.com/tr?id=612024205136097&ev=PageView&noscript=1"
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
-<title>Viskoo — ATA de Reunião</title>
+<title>ATA de Reunião | Viskoo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&display=swap" rel="stylesheet" />
@@ -452,7 +452,7 @@ src="https://www.facebook.com/tr?id=612024205136097&ev=PageView&noscript=1"
     </div>
     <div>
       <div class="field-label">Horário</div>
-      <input type="text" id="horario" placeholder="Ex: 14h00 — 14h30" autocomplete="off" />
+      <input type="text" id="horario" placeholder="Ex: 14h00 às 14h30" autocomplete="off" />
     </div>
   </div>
 
@@ -482,7 +482,7 @@ src="https://www.facebook.com/tr?id=612024205136097&ev=PageView&noscript=1"
   <div class="card">
     <div class="card-header">
       <div class="card-dot orange"></div>
-      <div class="card-title">Tarefas — Viskoo</div>
+      <div class="card-title">Tarefas Viskoo</div>
     </div>
     <div class="card-body">
       <div class="demand-list" id="demandas-viskoo"></div>
@@ -494,7 +494,7 @@ src="https://www.facebook.com/tr?id=612024205136097&ev=PageView&noscript=1"
   <div class="card">
     <div class="card-header">
       <div class="card-dot red"></div>
-      <div class="card-title">Tarefas — Cliente</div>
+      <div class="card-title">Tarefas Cliente</div>
     </div>
     <div class="card-body">
       <div class="demand-list" id="demandas-cliente"></div>
@@ -520,7 +520,7 @@ src="https://www.facebook.com/tr?id=612024205136097&ev=PageView&noscript=1"
     <a class="btn btn-claude" id="btn-claude" href="https://claude.ai/project/019ed7e2-60a0-7230-a369-55544713616f" target="_blank" onclick="abrirClaude(event)">✦ abrir no Claude e criar tarefas</a>
   </div>
 
-  <div class="copy-confirm" id="copy-confirm">✓ copiado — cole no Claude agora</div>
+  <div class="copy-confirm" id="copy-confirm">✓ copiado, cole no Claude agora</div>
 
   <div class="output-wrap" id="output-wrap">
     <div class="output-box" id="output"></div>
@@ -577,7 +577,7 @@ function gerarTexto() {
 
   const now = new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
 
-  let txt = `ATA DE REUNIÃO — ${cliente.toUpperCase()}\n`;
+  let txt = `ATA DE REUNIÃO: ${cliente.toUpperCase()}\n`;
   txt += `Data: ${now}`;
   if (horario) txt += ` | Horário: ${horario}`;
   if (participantes) txt += `\nParticipantes: ${participantes}`;
@@ -587,14 +587,14 @@ function gerarTexto() {
   if (decidido)  txt += `\n--- O QUE FOI DECIDIDO ---\n${decidido}\n`;
 
   if (demandasV.length) {
-    txt += `\n--- TAREFAS — VISKOO ---\n`;
+    txt += `\n--- TAREFAS VISKOO ---\n`;
     demandasV.forEach(d => {
-      txt += `• ${cliente.toUpperCase()} — ${d.desc} ${getEmoji(d.prazo)} (prazo: ${d.prazo})\n`;
+      txt += `• ${cliente.toUpperCase()}: ${d.desc} ${getEmoji(d.prazo)} (prazo: ${d.prazo})\n`;
     });
   }
 
   if (demandasC.length) {
-    txt += `\n--- TAREFAS — CLIENTE ---\n`;
+    txt += `\n--- TAREFAS CLIENTE ---\n`;
     demandasC.forEach(d => txt += `• ${d.desc} (prazo: ${d.prazo})\n`);
   }
 
@@ -613,7 +613,7 @@ function abrirClaude(e) {
   const texto = gerarTexto();
   navigator.clipboard.writeText(texto).catch(() => {});
   const el = document.getElementById('copy-confirm');
-  el.textContent = '✓ texto copiado — cole no Claude que acabou de abrir';
+  el.textContent = '✓ texto copiado, cole no Claude que acabou de abrir';
   el.style.display = 'block';
   setTimeout(() => el.style.display = 'none', 5000);
 }

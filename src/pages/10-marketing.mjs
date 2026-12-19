@@ -1,4 +1,4 @@
-import { SITE, waPage, PROOFS } from '../site.mjs';
+import { SITE, waPage, PROOFS, YEARS, yrs } from '../site.mjs';
 import { hero, stats, features, split, steps, proofs, cases, gallery, plans, faq, cta, founder } from '../ui.mjs';
 
 const P = 'Marketing';
@@ -10,7 +10,7 @@ export default {
   priority: 0.9,
   crumb: 'Marketing',
   title: 'Marketing de resultado em São Carlos | Viskoo',
-  description: 'Marketing que aparece no faturamento: estratégia, posicionamento, tráfego pago, páginas, conteúdo e dados com o método OPlanoÚnico™. Mais de 10 anos de experiência em São Carlos e região.',
+  description: `Marketing que aparece no faturamento: estratégia, posicionamento, tráfego pago, páginas, conteúdo e dados com o método OPlanoÚnico™. Mais de ${YEARS} anos de experiência em São Carlos e região.`,
   waText: 'Olá! Estou na página Marketing e gostaria de mais informações.',
   body: [
     hero({
@@ -70,7 +70,7 @@ export default {
           features: ['Operação completa de marketing digital', 'Tráfego pago Meta + Google Ads', 'Social media + produção de conteúdo', 'Estratégia de conversão e funil', 'Relatório semanal de performance', 'Reunião semanal de acompanhamento', 'Atendimento prioritário com SLA'] },
       ],
     }),
-    founder({ tone: '', title: 'Quem lê os seus números<br><span class="muted">é quem decide com você.</span>', body: ['Josias Viskoo conduz pessoalmente a estratégia. Mais de 10 anos montando estruturas de marketing que viraram faturamento, de lançamentos milionários a clientes atendidos há mais de uma década.'], ctas: [{ label: 'Agendar diagnóstico', href: SITE.calendar }] }),
+    founder({ tone: '', title: 'Quem lê os seus números<br><span class="muted">é quem decide com você.</span>', body: [`Josias Viskoo conduz pessoalmente a estratégia. Mais de ${yrs()} anos montando estruturas de marketing que viraram faturamento, de lançamentos milionários a clientes atendidos há mais de uma década.`], ctas: [{ label: 'Agendar diagnóstico', href: SITE.calendar }] }),
     cta({ kicker: 'Marketing não é opinião.', title: 'É decisão.', sub: 'Vamos olhar os seus números juntos.', ctas: [{ label: 'Agendar diagnóstico', href: SITE.calendar }, { label: 'Conversar no WhatsApp', href: w('gostaria de mais informações') }] }),
   ].join('\n'),
 };

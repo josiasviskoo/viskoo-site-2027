@@ -1,4 +1,4 @@
-import { SITE, waPage } from '../site.mjs';
+import { SITE, waPage, YEARS, yrs } from '../site.mjs';
 import { hero, stats, features, plans, faq, cta } from '../ui.mjs';
 const w = (x) => waPage('Hospedagem Web', x);
 const pl = (n) => ({ label: 'Falar sobre esse plano', href: w(`quero falar sobre o plano ${n}`) });
@@ -9,7 +9,7 @@ export default {
   priority: 0.6,
   crumb: 'Hospedagem Web',
   title: 'Hospedagem Web Rápida com Suporte Direto | Viskoo',
-  description: 'Hospedagem para sites e sistemas com SSD, SSL, e-mails ilimitados, backups automáticos e suporte de quem tem mais de 10 anos de experiência. A partir de R$ 79/mês.',
+  description: `Hospedagem para sites e sistemas com SSD, SSL, e-mails ilimitados, backups automáticos e suporte de quem tem mais de ${YEARS} anos de experiência. A partir de R$ 79/mês.`,
   waText: 'Olá! Estou na página Hospedagem Web e gostaria de mais informações.',
   body: [
     hero({
@@ -24,7 +24,7 @@ export default {
       eyebrow: 'Agência pequena, qualidade de grande',
       title: 'Infraestrutura com<br><span class="muted">quem entende de solução.</span>',
       items: [
-        { t: 'Experiência', d: 'Mais de 10 anos tratando cada chamado como solução, não como ticket.' },
+        { t: 'Experiência', d: `Mais de ${yrs()} anos tratando cada chamado como solução, não como ticket.` },
         { t: 'Painel ou suporte', d: 'Gerencie pelo painel ou peça para a gente fazer por você.' },
         { t: 'Suporte especializado', d: 'Equipe treinada em cada produto, com canal direto.' },
       ],

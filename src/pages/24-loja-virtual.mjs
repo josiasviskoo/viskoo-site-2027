@@ -1,4 +1,4 @@
-import { SITE, waPage } from '../site.mjs';
+import { SITE, waPage, yrs } from '../site.mjs';
 import { hero, pillarBand, features, split, plans, faq, cta, stats } from '../ui.mjs';
 const w = (x) => waPage('Loja Virtual', x);
 const pl = (n) => ({ label: 'Falar sobre esse plano', href: w(`quero falar sobre o plano ${n}`) });
@@ -22,7 +22,7 @@ export default {
     split({
       eyebrow: 'Desenvolvimento exclusivo',
       title: 'Nenhum template.<br><span class="muted">Nenhuma loja igual.</span>',
-      body: ['Mais de 10 anos de presença digital resultam em lojas próprias, sem depender de plataformas que limitam produtos ou cobram por venda. Usamos IA como ferramenta, mas cada decisão passa por pessoas que entendem o seu negócio.'],
+      body: [`Mais de ${yrs()} anos de presença digital resultam em lojas próprias, sem depender de plataformas que limitam produtos ou cobram por venda. Usamos IA como ferramenta, mas cada decisão passa por pessoas que entendem o seu negócio.`],
       bullets: ['Design exclusivo com a sua marca', 'Mobile first: a maioria compra pelo celular', 'SEO técnico desde o início', 'Rápida para reduzir abandono'],
       img: '/loja-virtual/assets/img/layout-loja-virtual-shoemix.png', alt: 'Layout de loja virtual desenvolvida pela Viskoo', imgFit: 'contain',
     }),

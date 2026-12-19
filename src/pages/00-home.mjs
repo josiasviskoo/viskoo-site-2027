@@ -1,4 +1,4 @@
-import { SITE, wa, svcCards, PARTNERS } from '../site.mjs';
+import { SITE, wa, svcCards, PARTNERS, YEARS, yrs } from '../site.mjs';
 import { hero, tiles, proofs, cases, founder, steps, versus, plans, stats, logos, aiHuman, partners } from '../ui.mjs';
 
 const diag = { label: 'Agendar diagnóstico', href: SITE.calendar };
@@ -6,9 +6,9 @@ const diag = { label: 'Agendar diagnóstico', href: SITE.calendar };
 export default {
   path: '/',
   priority: 1,
-  title: 'Viskoo — Marketing de resultado em São Carlos',
-  ogTitle: 'Viskoo — Cliente todo dia. Não por sorte.',
-  description: 'A Viskoo faz marketing de resultado há mais de 10 anos: entende o seu cliente, cria um posicionamento exclusivo e transforma isso em vendas previsíveis com o método OPlanoÚnico™.',
+  title: 'Viskoo | Marketing de resultado em São Carlos',
+  ogTitle: 'Viskoo | Cliente todo dia. Não por sorte.',
+  description: `A Viskoo faz marketing de resultado há mais de ${YEARS} anos: entende o seu cliente, cria um posicionamento exclusivo e transforma isso em vendas previsíveis com o método OPlanoÚnico™.`,
   waText: 'Olá! Estou na página Início e gostaria de mais informações.',
   body: [
     hero({
@@ -60,6 +60,7 @@ export default {
       eyebrow: 'Inteligência Artificial + gente',
       title: 'A IA acelera.<br><span class="muted">Gente decide.</span>',
       sub: 'Todo mundo diz que usa IA. A gente mostra onde ela entra na sua operação, o que ela faz por você e quem responde pelo resultado.',
+      img: { src: '/assets/img/aissa-agente-de-ia-1000.webp', srcset: '/assets/img/aissa-agente-de-ia-600.webp 600w, /assets/img/aissa-agente-de-ia-1000.webp 1000w', alt: 'Aissa, agente de IA da Viskoo, com os robôs das principais IAs' },
       items: [
         {
           n: '01', k: 'Rapidez',
@@ -95,7 +96,7 @@ export default {
 
     founder({
       body: [
-        'Fundador da Viskoo. Há mais de 10 anos estruturando marketing para empresas de estética, saúde, educação, varejo, serviços, e-commerce e agronegócio.',
+        `Fundou a Viskoo em 2012. Há mais de ${yrs()} anos estruturando marketing para empresas de estética, saúde, educação, varejo, serviços, e-commerce e agronegócio.`,
         'O OPlanoÚnico™ nasceu da prática: é o mesmo método aplicado toda semana com clientes reais. Eu entro na reunião, leio os números e decido junto com você o próximo passo.',
         'Não vendo ferramenta. Vendo o resultado que ela precisa entregar.',
       ],

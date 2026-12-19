@@ -9,7 +9,7 @@
       { label: 'Essencial', price: 1200 }, { label: 'Marketing Completo', price: 2400 }, { label: 'Full Service', price: 4000 }
     ] },
     { id: 'trafego', name: 'Tráfego Pago', desc: 'Gestão de campanhas de anúncios (Meta, Google) com otimização contínua.', tiers: [
-      { label: 'Nível 01', price: 797 }, { label: 'Nível 02 — Diagnóstico', price: 897 }, { label: 'Nível 03 — Criativo', price: 2200 }
+      { label: 'Nível 01', price: 797 }, { label: 'Nível 02: Diagnóstico', price: 897 }, { label: 'Nível 03: Criativo', price: 2200 }
     ] },
     { id: 'trafego-parceiro', name: 'Tráfego Pago para Parceiros', desc: 'Gestão de tráfego white-label para parceiros com carteira de clientes.', tiers: [
       { label: '1 cliente', price: 350 }, { label: 'Até 3 clientes', price: 1000 }, { label: 'Até 5 clientes', price: 1600 }, { label: 'Até 10 clientes', price: 2800 }
@@ -29,13 +29,13 @@
     { id: 'host', name: 'Hospedagem', desc: 'Infraestrutura para manter sites e sistemas no ar com segurança.', tiers: [
       { label: '15Gb SSD', price: 79 }, { label: '60Gb SSD', price: 119 }, { label: '80Gb SSD', price: 149 }
     ] },
-    { id: 'aut-manut', name: 'Automações — Manutenção', desc: 'Acompanhamento e manutenção mensal de automações já implementadas.', tiers: [
+    { id: 'aut-manut', name: 'Automações: Manutenção', desc: 'Acompanhamento e manutenção mensal de automações já implementadas.', tiers: [
       { label: 'Recorrente', price: 450 }
     ] },
-    { id: 'ai-manut', name: 'Agentes IA — Manutenção', desc: 'Acompanhamento e manutenção mensal de agentes de IA em operação.', tiers: [
+    { id: 'ai-manut', name: 'Agentes IA: Manutenção', desc: 'Acompanhamento e manutenção mensal de agentes de IA em operação.', tiers: [
       { label: 'Recorrente', price: 500 }
     ] },
-    { id: 'gn-gestao', name: 'Google Negócios — Gestão', desc: 'Gestão mensal do perfil no Google (posts, avaliações, visibilidade).', tiers: [
+    { id: 'gn-gestao', name: 'Google Negócios: Gestão', desc: 'Gestão mensal do perfil no Google (posts, avaliações, visibilidade).', tiers: [
       { label: 'Mensal', price: 220 }
     ] }
   ];
@@ -56,13 +56,13 @@
     { id: 'apps', name: 'Apps', desc: 'Desenvolvimento de aplicativo mobile, do MVP ao produto completo.', tiers: [
       { label: 'MVP', price: 5000 }, { label: 'Produto Completo', price: 'consulta' }
     ] },
-    { id: 'aut-impl', name: 'Automações — Implementação', desc: 'Criação de um fluxo único ou de um pacote completo de automações.', tiers: [
+    { id: 'aut-impl', name: 'Automações: Implementação', desc: 'Criação de um fluxo único ou de um pacote completo de automações.', tiers: [
       { label: 'Fluxo Único', price: 700 }, { label: 'Pacote de Automações', price: 2000 }
     ] },
-    { id: 'ai-impl', name: 'Agentes IA — Implementação', desc: 'Criação de um agente de IA ou de um time multi-agente.', tiers: [
+    { id: 'ai-impl', name: 'Agentes IA: Implementação', desc: 'Criação de um agente de IA ou de um time multi-agente.', tiers: [
       { label: '1 Agente', price: 1200 }, { label: 'Multi-agente', price: 2500 }
     ] },
-    { id: 'gn-setup', name: 'Google Negócios — Setup', desc: 'Configuração completa e otimização inicial do perfil no Google.', tiers: [
+    { id: 'gn-setup', name: 'Google Negócios: Setup', desc: 'Configuração completa e otimização inicial do perfil no Google.', tiers: [
       { label: 'Setup Completo', price: 450 }
     ] }
   ];

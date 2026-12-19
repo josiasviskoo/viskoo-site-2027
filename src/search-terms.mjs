@@ -4,6 +4,8 @@
 //   k:    sinônimos, jeitos de falar, siglas, inglês e erros comuns. Sem acento: a busca já ignora.
 // Para afinar a busca, acrescente palavras em `k`. Não precisa mexer no JS.
 
+import { YEARS } from './site.mjs';
+
 export const SEARCH_TERMS = [
   /* ---------------- Atalhos ---------------- */
   { kind: 'Atalho', t: 'Agendar diagnóstico', u: 'https://calendar.app.google/U81aADH1LgpMBPdH8',
@@ -22,7 +24,7 @@ export const SEARCH_TERMS = [
     d: 'Monte a combinação de serviços que você precisa e envie pelo WhatsApp.',
     k: ['calculadora', 'orcamento', 'simular', 'simulador', 'montar orcamento', 'cotacao', 'proposta', 'quanto fica'] },
   { kind: 'Atalho', t: 'Quem é Josias Viskoo', u: '/#josias',
-    d: 'Fundador da Viskoo. Mais de 10 anos estruturando marketing que aparece no faturamento.',
+    d: `Fundador da Viskoo, em 2012. Mais de ${YEARS} anos estruturando marketing que aparece no faturamento.`,
     k: ['josias', 'fundador', 'dono', 'quem somos', 'sobre', 'sobre nos', 'empresa', 'agencia', 'equipe', 'historia', 'sao carlos'] },
 
   /* ---------------- Método e posicionamento ---------------- */
@@ -133,11 +135,11 @@ export const SEARCH_TERMS = [
     d: 'Plataforma própria, com a sua marca, para mastermind, mentoria e comunidade fechada.',
     k: ['community', 'comunidade', 'mastermind', 'mentoria', 'area de membros', 'plataforma de cursos', 'curso online', 'ead', 'membros', 'hotmart', 'grupo fechado'] },
   { kind: 'Serviço', t: 'Ebook OPlanoÚnico™', u: '/ebook/',
-    d: 'O método em 5 pilares para organizar o marketing antes de escalar. R$ 27,90 com 7 dias de garantia.',
-    k: ['ebook', 'e-book', 'livro', 'material', 'pdf', 'aprender marketing', 'curso', 'guia'] },
+    d: 'Para donos de negócio: o método em 5 pilares para organizar o marketing antes de escalar. R$ 27,90 com 7 dias de garantia.',
+    k: ['ebook', 'e-book', 'livro', 'material', 'pdf', 'aprender marketing', 'curso', 'guia', 'dono de empresa', 'empreendedor', 'empresario'] },
   { kind: 'Atalho', t: 'Aula secreta', u: '/aula-secreta/',
-    d: 'Aula gratuita: como empresas estruturadas vendem todos os dias pela internet.',
-    k: ['aula', 'aula secreta', 'video', 'aula gratis', 'treinamento', 'webinar'] },
+    d: 'Aula gratuita para donos de negócio: como empresas estruturadas vendem todos os dias pela internet.',
+    k: ['aula', 'aula secreta', 'video', 'aula gratis', 'treinamento', 'webinar', 'dono de empresa', 'empreendedor', 'empresario'] },
 
   /* ---------------- Setores ---------------- */
   { kind: 'Atalho', t: 'Marketing para clínicas, estética e saúde', u: '/marketing/',

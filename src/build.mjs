@@ -1,9 +1,9 @@
 // Gera o site estático: node src/build.mjs
-import { readdir, writeFile, mkdir } from 'node:fs/promises';
+import { readdir, readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { page } from './layout.mjs';
-import { SITE } from './site.mjs';
+import { SITE, YEARS } from './site.mjs';
 import { SEARCH_TERMS } from './search-terms.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -41,6 +41,11 @@ const index = [
     .map((p) => ({ c: 'Página', t: strip(p.crumb || p.title.split('|')[0]) || 'Início', d: p.description, u: p.path, k: '' })),
 ];
 await writeFile(join(root, 'assets', 'js', 'search-index.js'), `window.VK_SEARCH=${JSON.stringify(index)};\n`);
+
+// llms.txt: tempo de Viskoo (fundada em 2012) sempre atualizado
+const llmsPath = join(root, 'llms.txt');
+const llms = await readFile(llmsPath, 'utf8');
+await writeFile(llmsPath, llms.replace(/fundada em 2012 e com mais de \d+ anos de experiência|com mais de \d+ anos de experiência/, `fundada em 2012 e com mais de ${YEARS} anos de experiência`));
 
 // sitemap só com páginas indexáveis
 const today = new Date().toISOString().slice(0, 10);

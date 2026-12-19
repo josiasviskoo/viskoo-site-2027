@@ -60,7 +60,7 @@ const NAV = [
 const nav = () => `
   <nav class="gn" id="gn" aria-label="Global">
     <div class="gn-inner">
-      <a class="gn-logo" href="/" aria-label="Viskoo — início"><img src="/assets/img/viskoo-icon.svg" alt="" width="22" height="22"></a>
+      <a class="gn-logo" href="/" aria-label="Viskoo, início"><img src="/assets/img/viskoo-icon.svg" alt="" width="22" height="22"></a>
       <ul class="gn-list" role="list">${NAV.map(([k, l, h]) => `
         <li class="gn-item" data-flyout="${k}"><a class="gn-link" href="${h}">${l}</a></li>`).join('')}
       </ul>
