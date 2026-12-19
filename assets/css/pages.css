@@ -579,17 +579,9 @@ h1, h2, h3, .hero-title, .section-title, .tile-title, .manifesto-title { overflo
   display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); align-items: center; gap: 24px 48px;
 }
 .ai-intro .section-head { margin: 0; padding: 0; }
-.ai-figure { position: relative; margin: 0; justify-self: center; width: min(100%, 480px); }
-.ai-figure::before {
-  content: ''; position: absolute; inset: 12% 10% 6%; z-index: 0; pointer-events: none;
-  background: radial-gradient(closest-side, rgba(245, 130, 32, .28), transparent);
-  filter: blur(30px);
-}
-.ai-figure img {
-  position: relative; z-index: 1; display: block; width: 100%; height: auto;
-  -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
-  mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
-}
+.ai-figure { margin: 0; justify-self: center; width: min(100%, 520px); }
+/* fundo da imagem é preto puro, igual ao da página: sem máscara, sem corte */
+.ai-figure img { display: block; width: 100%; height: auto; }
 @media (max-width: 734px) {
   .ai-intro { grid-template-columns: 1fr; margin-bottom: 32px; }
   .ai-figure { width: min(100%, 380px); }

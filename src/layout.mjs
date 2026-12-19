@@ -23,7 +23,7 @@ const FLYOUTS = {
     col('Comece por aqui', [['Agendar diagnóstico', SITE.calendar], ['Fazer o quiz', '/quiz/']]),
   ],
   resultados: [
-    col('Resultados', [['Casos reais', '/#resultados'], ['Experiência', '/#cases'], ['Quem conduz', '/#josias']], true),
+    col('Resultados', [['Casos reais', '/#resultados'], ['Experiência', '/#cases'], ['Josias Viskoo', '/#josias']], true),
     col('Na prática', [['+R$ 4 milhões em um projeto', '/#cases'], ['Leads qualificados toda semana', '/#resultados'], ['Mais de 10 anos de parceria', '/#cases']]),
   ],
   servicos: [

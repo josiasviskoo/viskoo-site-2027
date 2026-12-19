@@ -163,7 +163,7 @@ export const aiHuman = ({ id = 'ia', eyebrow: e, title, sub, items, turn, img })
     `${
       img
         ? `<div class="ai-intro">${head({ eyebrow: e, title, sub })}
-        <figure class="ai-figure reveal"><img src="${img.src}" srcset="${img.srcset}" sizes="(max-width: 734px) 88vw, 480px" alt="${attr(img.alt)}" width="1000" height="1000" loading="lazy" decoding="async"></figure>
+        <figure class="ai-figure reveal"><img src="${img.src}" srcset="${img.srcset}" sizes="(max-width: 734px) 88vw, 520px" alt="${attr(img.alt)}" width="1000" height="1000" loading="lazy" decoding="async"></figure>
       </div>`
         : head({ eyebrow: e, title, sub })
     }
@@ -383,7 +383,7 @@ export const versus = ({ id, tone, eyebrow: e, title, no, yes, noTitle = 'O que 
       </div>`
   );
 
-export const founder = ({ id = 'josias', tone = 'coal', eyebrow: e = 'Quem conduz', title = 'Josias Viskoo.', body, ctas }) =>
+export const founder = ({ id = 'josias', tone = 'coal', eyebrow: e = '', title = 'Josias Viskoo.', body, ctas }) =>
   section(
     { id, tone },
     `
