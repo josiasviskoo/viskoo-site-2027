@@ -144,6 +144,8 @@ const pixel = `
  * @param {object} p  path, title, description, image, noindex, crumb, waText, body, jsonld, ribbon, scripts
  */
 export function page(p) {
+  // Modo apresentação: páginas de produto e serviço (as que têm a faixa de destaque)
+  const present = p.present ?? (!p.bare && /class="band"/.test(p.body));
   const url = SITE.url + p.path;
   const image = SITE.url + (p.image || '/assets/img/hero-funil.webp');
   const ld = [
@@ -183,7 +185,7 @@ export function page(p) {
   <link rel="stylesheet" href="/assets/css/fonts.css">
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/main.css">
-  <link rel="stylesheet" href="/assets/css/pages.css">
+  <link rel="stylesheet" href="/assets/css/pages.css">${present ? '\n  <link rel="stylesheet" href="/assets/css/apresentacao.css">' : ''}
   <script type="application/ld+json">${JSON.stringify(ld.length === 1 ? ld[0] : ld)}</script>${pixel}
 </head>
 <body${p.bodyClass ? ` class="${p.bodyClass}"` : ''}>
@@ -191,7 +193,8 @@ ${p.bare ? '' : nav()}
 
   <main id="main">${p.ribbon === false || p.bare ? '' : `
     <div class="ribbon"><p>${p.ribbon || `Descubra onde o seu marketing está perdendo vendas. <a href="${SITE.calendar}" target="_blank" rel="noopener">Agende seu diagnóstico <span aria-hidden="true">›</span></a>`}</p></div>`}
-${p.body}
+${p.body}${present ? `
+    <div class="present-launch"><button class="present-btn" type="button" data-present><span class="present-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>Assistir página</button></div>` : ''}
   </main>
 ${p.bare ? '' : footer(p.crumb)}
 ${p.bare ? '' : `
@@ -202,7 +205,7 @@ ${p.bare ? '' : `
 
   <script src="/assets/js/planos-gate.js"></script>
   <script src="/assets/js/search-index.js" defer></script>
-  <script src="/assets/js/main.js" defer></script>${[].concat(p.scripts || []).map((src) => `\n  <script src="${src}" defer></script>`).join('')}
+  <script src="/assets/js/main.js" defer></script>${present ? '\n  <script src="/assets/js/apresentacao.js" defer></script>' : ''}${[].concat(p.scripts || []).map((src) => `\n  <script src="${src}" defer></script>`).join('')}
 </body>
 </html>
 `;
