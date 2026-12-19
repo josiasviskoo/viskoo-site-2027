@@ -6,7 +6,7 @@ export default {
   path: '/community/',
   priority: 0.6,
   crumb: 'Viskoo Community',
-  title: 'Viskoo Community: Plataforma White Label para Mastermind e Mentoria',
+  title: 'Viskoo Community: plataforma para mastermind e mentoria',
   description: 'Plataforma própria com a sua marca para mastermind, mentoria e comunidade: acesso aprovado, vídeos protegidos, encontros ao vivo e métricas de engajamento.',
   waText: 'Olá! Estou na página Viskoo Community e quero minha plataforma.',
   body: [

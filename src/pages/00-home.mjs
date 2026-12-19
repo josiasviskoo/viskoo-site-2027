@@ -8,7 +8,7 @@ export default {
   priority: 1,
   title: 'Viskoo | Marketing de resultado em São Carlos',
   ogTitle: 'Viskoo | Cliente todo dia. Não por sorte.',
-  description: `A Viskoo faz marketing de resultado há mais de ${YEARS} anos: entende o seu cliente, cria um posicionamento exclusivo e transforma isso em vendas previsíveis com o método OPlanoÚnico™.`,
+  description: `Marketing de resultado em São Carlos há mais de ${YEARS} anos: entendemos o seu cliente, posicionamos a sua empresa e geramos vendas previsíveis.`,
   waText: 'Olá! Estou na página Início e gostaria de mais informações.',
   body: [
     hero({

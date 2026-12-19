@@ -7,7 +7,7 @@ export default {
   priority: 0.5,
   crumb: '<a href="/seo-geo/">SEO/GEO</a><span>›</span>Ofertas',
   title: 'Ofertas de Marketing, SEO/GEO e Presença Digital | Viskoo',
-  description: 'Mapa das ofertas da Viskoo por intenção de busca: marketing em São Carlos, SEO e GEO, SEO local, sites, landing pages, tráfego pago, social media, automação e agentes de IA.',
+  description: 'Ofertas da Viskoo por intenção de busca: marketing em São Carlos, SEO e GEO, SEO local, sites, landing pages, tráfego pago, automação e agentes de IA.',
   body: [
     hero({ eyebrow: 'Mapa de ofertas', title: 'Cada busca,<br>uma resposta.', sub: 'Organizamos as ofertas pela intenção de quem procura. Escolha o que você precisa resolver.', ctas: [{ label: 'Organizar minha presença', href: w('quero organizar minha presença') }] }),
     linkCards({

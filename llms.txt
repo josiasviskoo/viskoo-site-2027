@@ -50,6 +50,7 @@
 
 ## Optional
 
+- [Conteúdo completo do site](https://viskoo.com.br/llms-full.txt): texto de todas as páginas públicas em Markdown.
 - [Links da Viskoo](https://viskoo.com.br/links/): Ebook OPlanoÚnico™, método OPlanoÚnico™ e gestão de tráfego pago.
 - [Política de privacidade](https://viskoo.com.br/privacidade/)
 - [Termos de uso](https://viskoo.com.br/termos-de-uso/)

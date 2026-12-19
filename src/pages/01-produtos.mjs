@@ -15,7 +15,7 @@ export default {
   priority: 0.9,
   crumb: 'Serviços',
   title: 'Serviços e ferramentas | Viskoo',
-  description: 'Todos os serviços da Viskoo organizados pelo resultado que entregam: atrair, converter, escalar e fortalecer a marca. Tráfego pago, SEO/GEO, sites, CRM, agentes de IA e mais.',
+  description: 'Serviços da Viskoo organizados pelo resultado: atrair, converter, escalar e fortalecer a marca. Tráfego pago, SEO/GEO, sites, CRM, agentes de IA e mais.',
   waText: 'Olá! Estou na página de Serviços e quero saber por onde começar.',
   body: [
     hero({

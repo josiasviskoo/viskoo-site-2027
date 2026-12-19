@@ -34,6 +34,7 @@ export default {
   title: 'Mapa do site | Viskoo',
   description: 'Todas as páginas do site da Viskoo, para conferência.',
   body: linkCards({
+    h: 'h1',
     eyebrow: 'Mapa do site',
     title: 'Todas as páginas.<br><span class="muted">Em um lugar só.</span>',
     sub: 'Tudo o que a Viskoo faz, em um lugar só.',

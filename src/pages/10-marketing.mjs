@@ -10,7 +10,7 @@ export default {
   priority: 0.9,
   crumb: 'Marketing',
   title: 'Marketing de resultado em São Carlos | Viskoo',
-  description: `Marketing que aparece no faturamento: estratégia, posicionamento, tráfego pago, páginas, conteúdo e dados com o método OPlanoÚnico™. Mais de ${YEARS} anos de experiência em São Carlos e região.`,
+  description: `Marketing em São Carlos que aparece no faturamento: estratégia, tráfego pago, páginas, conteúdo e dados com o método OPlanoÚnico™. Há mais de ${YEARS} anos.`,
   waText: 'Olá! Estou na página Marketing e gostaria de mais informações.',
   body: [
     hero({

@@ -7,7 +7,7 @@ export default {
   path: '/dashboard/',
   priority: 0.7,
   crumb: 'Viskoo Dashboard',
-  title: 'Viskoo Dashboard: Plugin WordPress para Relatórios de Tráfego Pago',
+  title: 'Viskoo Dashboard: relatórios de tráfego pago no WordPress',
   description: 'Dashboards profissionais de tráfego pago por cliente, dentro do WordPress, com links públicos que expiram. R$ 19,90/mês.',
   waText: 'Olá! Estou na página Viskoo Dashboard e gostaria de tirar dúvidas.',
   body: [

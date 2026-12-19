@@ -48,6 +48,37 @@ const llmsPath = join(root, 'llms.txt');
 const llms = await readFile(llmsPath, 'utf8');
 await writeFile(llmsPath, llms.replace(/fundada em 2012 e com mais de \d+ anos de experiência|com mais de \d+ anos de experiência/, `fundada em 2012 e com mais de ${YEARS} anos de experiência`));
 
+// llms-full.txt: texto limpo das páginas públicas, em Markdown, para agentes de IA
+const decode = (s) => s.replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+const toMd = (html) =>
+  decode(
+    html
+      .replace(/<(script|style|svg|button|iframe)[\s\S]*?<\/\1>/gi, ' ')
+      .replace(/<[^>]+aria-hidden="true"[^>]*>[\s\S]*?<\/(ul|div|span|i|b)>/gi, ' ')
+      .replace(/<br\s*\/?>/gi, ' ')
+      .replace(/<h1[^>]*>([\s\S]*?)<\/h1>/gi, '\n\n# $1\n\n')
+      .replace(/<h2[^>]*>([\s\S]*?)<\/h2>/gi, '\n\n## $1\n\n')
+      .replace(/<(h3|h4|summary)[^>]*>([\s\S]*?)<\/\1>/gi, '\n\n### $2\n\n')
+      .replace(/<li[^>]*>([\s\S]*?)<\/li>/gi, '\n- $1')
+      .replace(/<\/(p|div|section|article|header|figure)>/gi, '\n')
+      .replace(/<[^>]+>/g, ' ')
+  )
+    .split('\n')
+    .map((l) => l.replace(/[ \t]+/g, ' ').trim())
+    .filter((l, i, a) => l && !(l === '-' ) && !(l.startsWith('#') && a[i + 1] === undefined))
+    .join('\n')
+    .replace(/\n(?=#)/g, '\n\n')
+    .replace(/(#[^\n]*)\n(?!\n)/g, '$1\n\n');
+const full = built
+  .filter((p) => !p.noindex && !p.canonical && p.path !== '/404.html')
+  .sort((a, b) => ((a.priority ?? 0.6) < (b.priority ?? 0.6) ? 1 : -1))
+  .map((p) => `---\n\nURL: ${SITE.url}${p.path}\nTítulo: ${p.title}\nResumo: ${p.description}\n\n${toMd(p.body)}`)
+  .join('\n\n');
+await writeFile(
+  join(root, 'llms-full.txt'),
+  `# Viskoo: conteúdo completo do site\n\n> Texto das páginas públicas de ${SITE.url}, sem menus nem rodapés. Fundada em 2012, em São Carlos/SP. Contato: WhatsApp ${SITE.phone} (${SITE.wa}).\n\n${full}\n`
+);
+
 // sitemap só com páginas indexáveis
 const today = new Date().toISOString().slice(0, 10);
 const urls = built

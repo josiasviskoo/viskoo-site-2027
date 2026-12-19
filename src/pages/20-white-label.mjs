@@ -7,7 +7,7 @@ export default {
   priority: 0.8,
   crumb: 'White Label',
   title: 'Marketing White Label para Agências com IA | Viskoo',
-  description: 'Sua agência vende com a própria marca e a Viskoo entrega: criativos e vídeos com IA, sites, landing pages, infraestrutura, tráfego pago e análise de performance.',
+  description: 'Sua agência vende com a própria marca e a Viskoo entrega: criativos e vídeos com IA, sites, landing pages, tráfego pago e análise de performance.',
   waText: 'Olá! Tenho uma agência e quero saber mais sobre o modelo White Label.',
   body: [
     hero({

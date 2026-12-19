@@ -7,7 +7,7 @@ export default {
   priority: 0.4,
   crumb: 'Aula Secreta',
   title: 'Aula Secreta para donos de negócio | OPlanoÚnico™ | Viskoo',
-  description: 'Uma aula direta para donos de negócio e empreendedores que querem entender como empresas estruturadas vendem todos os dias pela internet. Liberada por tempo limitado.',
+  description: 'Aula gratuita para donos de negócio e empreendedores: como empresas estruturadas vendem todos os dias pela internet. Liberada por tempo limitado.',
   waText: 'Olá! Assisti a Aula Secreta e quero conversar.',
   body: [
     `

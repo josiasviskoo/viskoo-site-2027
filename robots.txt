@@ -1,5 +1,6 @@
 # Viskoo: rastreamento liberado para buscadores e agentes de IA
-# (busca, citação e treinamento). Bots de IA herdam as regras abaixo.
+# (busca, citação e treinamento). Só ficam fora as páginas internas da equipe.
+
 User-agent: *
 Allow: /
 Disallow: /ata/
@@ -9,6 +10,47 @@ Disallow: /site-briefing/
 Disallow: /site-ultra-rapido-briefing/
 Disallow: /anuncios-saas/
 Disallow: /cadastro/
+Disallow: /dns/
 Disallow: /backups-de-scripts/
+Disallow: /-app/
+
+# Busca e citação por IA (liberado)
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Googlebot
+User-agent: Bingbot
+Allow: /
+Disallow: /ata/
+Disallow: /proposta/
+Disallow: /assinatura/
+Disallow: /site-briefing/
+Disallow: /site-ultra-rapido-briefing/
+Disallow: /anuncios-saas/
+Disallow: /cadastro/
+Disallow: /dns/
+Disallow: /backups-de-scripts/
+Disallow: /-app/
+
+# Treinamento de modelos (liberado por decisão da Viskoo)
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+Allow: /
+Disallow: /ata/
+Disallow: /proposta/
+Disallow: /assinatura/
+Disallow: /site-briefing/
+Disallow: /site-ultra-rapido-briefing/
+Disallow: /anuncios-saas/
+Disallow: /cadastro/
+Disallow: /dns/
+Disallow: /backups-de-scripts/
+Disallow: /-app/
 
 Sitemap: https://viskoo.com.br/sitemap.xml

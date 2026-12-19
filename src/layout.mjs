@@ -1,6 +1,6 @@
 // Moldura comum de todas as páginas: <head>, navegação, rodapé.
 
-import { SITE, wa } from './site.mjs';
+import { SITE, wa, FOUNDED } from './site.mjs';
 
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
@@ -139,6 +139,112 @@ const pixel = `
   </script>
   <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=${SITE.pixel}&ev=PageView&noscript=1" alt=""></noscript>`;
 
+
+/* ---------------------------------------------------------
+   Dados estruturados (JSON-LD), só com o que está visível na página.
+   Grafo: empresa + fundador + site + página + trilha; e, quando a página tem,
+   serviço e perguntas frequentes.
+   --------------------------------------------------------- */
+const strip = (h = '') => h.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+const ORG = `${SITE.url}/#org`;
+const PERSON = `${SITE.url}/#josias`;
+const SITE_ID = `${SITE.url}/#website`;
+const NO_SERVICE = new Set(['/', '/produtos/', '/seo-geo/ofertas/', '/mapa/', '/links/', '/calculadora/', '/privacidade/', '/termos-de-uso/', '/aula-secreta/', '/404.html']);
+
+function jsonld(p, url, image) {
+  const graph = [
+    {
+      '@type': 'ProfessionalService',
+      '@id': ORG,
+      name: 'Viskoo',
+      legalName: 'Viskoo',
+      description: 'Marketing de resultado em São Carlos/SP: entendimento do cliente, posicionamento exclusivo e aquisição previsível de clientes com o método OPlanoÚnico™.',
+      url: `${SITE.url}/`,
+      logo: { '@type': 'ImageObject', url: `${SITE.url}/assets/img/viskoo-logo.png` },
+      image,
+      telephone: SITE.phone,
+      taxID: SITE.cnpj,
+      foundingDate: String(FOUNDED),
+      founder: { '@id': PERSON },
+      areaServed: [{ '@type': 'City', name: 'São Carlos' }, { '@type': 'State', name: 'São Paulo' }, { '@type': 'Country', name: 'Brasil' }],
+      address: { '@type': 'PostalAddress', addressLocality: 'São Carlos', addressRegion: 'SP', addressCountry: 'BR' },
+      contactPoint: { '@type': 'ContactPoint', contactType: 'sales', telephone: SITE.phone, url: SITE.wa, availableLanguage: 'pt-BR' },
+      knowsAbout: ['Marketing digital', 'Tráfego pago', 'Google Ads', 'Meta Ads', 'SEO', 'GEO', 'Criação de sites', 'Landing pages', 'Branding', 'CRM', 'Automação de marketing', 'Agentes de IA'],
+      sameAs: [SITE.social.instagram, SITE.social.linkedin, SITE.social.youtube, SITE.social.facebook],
+    },
+    {
+      '@type': 'Person',
+      '@id': PERSON,
+      name: 'Josias Viskoo',
+      jobTitle: 'Fundador e estrategista de marketing',
+      worksFor: { '@id': ORG },
+      image: `${SITE.url}/marketing/assets/img/josias-viskoo-marketing-819x1024.png`,
+      sameAs: [SITE.social.instagramJosias, SITE.social.twitter],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': SITE_ID,
+      url: `${SITE.url}/`,
+      name: 'Viskoo',
+      inLanguage: 'pt-BR',
+      publisher: { '@id': ORG },
+    },
+  ];
+  if (p.path === '/404.html') return graph.slice(0, 1);
+
+  // trilha: Início › (links do crumb) › página
+  const crumbs = [{ name: 'Início', item: `${SITE.url}/` }];
+  if (p.path !== '/') {
+    const links = [...(p.crumb || '').matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)];
+    links.forEach((m) => crumbs.push({ name: strip(m[2]), item: SITE.url + m[1] }));
+    const last = strip((p.crumb || '').replace(/<a [^>]*>[^<]*<\/a>/g, '').replace(/›/g, '')) || p.title.split(' | ')[0];
+    crumbs.push({ name: last, item: url });
+  }
+  graph.push({
+    '@type': 'BreadcrumbList',
+    '@id': `${url}#breadcrumb`,
+    itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: c.item })),
+  });
+
+  graph.push({
+    '@type': p.path === '/' ? ['WebPage', 'AboutPage'] : 'WebPage',
+    '@id': `${url}#webpage`,
+    url,
+    name: p.title,
+    description: p.description,
+    inLanguage: 'pt-BR',
+    isPartOf: { '@id': SITE_ID },
+    about: { '@id': ORG },
+    breadcrumb: { '@id': `${url}#breadcrumb` },
+    primaryImageOfPage: { '@type': 'ImageObject', url: image },
+  });
+
+  // serviço: páginas de produto e serviço
+  if (!NO_SERVICE.has(p.path) && /class="(band|plans)/.test(p.body)) {
+    graph.push({
+      '@type': 'Service',
+      '@id': `${url}#service`,
+      name: crumbs[crumbs.length - 1].name,
+      description: p.description,
+      url,
+      provider: { '@id': ORG },
+      areaServed: { '@type': 'Country', name: 'Brasil' },
+      availableChannel: { '@type': 'ServiceChannel', serviceUrl: url, servicePhone: SITE.phone },
+    });
+  }
+
+  // perguntas frequentes visíveis na página
+  const faqs = [...p.body.matchAll(/<summary>([\s\S]*?)<span class="faq-x"[\s\S]*?<div class="faq-a">([\s\S]*?)<\/div>/g)];
+  if (faqs.length) {
+    graph.push({
+      '@type': 'FAQPage',
+      '@id': `${url}#faq`,
+      mainEntity: faqs.map((m) => ({ '@type': 'Question', name: strip(m[1]), acceptedAnswer: { '@type': 'Answer', text: strip(m[2]) } })),
+    });
+  }
+  return [{ '@context': 'https://schema.org', '@graph': [...graph, ...(p.jsonld || [])] }];
+}
+
 /**
  * Página completa.
  * @param {object} p  path, title, description, image, noindex, crumb, waText, body, jsonld, ribbon, scripts
@@ -148,20 +254,7 @@ export function page(p) {
   const present = p.present ?? (!p.bare && /class="band"/.test(p.body));
   const url = SITE.url + p.path;
   const image = SITE.url + (p.image || '/assets/img/hero-funil.webp');
-  const ld = [
-    {
-      '@context': 'https://schema.org',
-      '@type': 'ProfessionalService',
-      name: 'Viskoo',
-      description: 'Marketing de resultado: entendimento do cliente, posicionamento exclusivo e aquisição previsível de clientes.',
-      url: SITE.url,
-      telephone: SITE.phone,
-      areaServed: 'São Carlos e região',
-      address: { '@type': 'PostalAddress', addressLocality: 'São Carlos', addressRegion: 'SP', addressCountry: 'BR' },
-      sameAs: [SITE.social.instagram, SITE.social.linkedin, SITE.social.youtube, SITE.social.facebook],
-    },
-    ...(p.jsonld || []),
-  ];
+  const ld = jsonld(p, url, image);
   return `<!DOCTYPE html>
 <html lang="pt-BR">
 <head>

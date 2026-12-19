@@ -9,7 +9,7 @@ export default {
   priority: 0.6,
   crumb: 'Hospedagem Web',
   title: 'Hospedagem Web Rápida com Suporte Direto | Viskoo',
-  description: `Hospedagem para sites e sistemas com SSD, SSL, e-mails ilimitados, backups automáticos e suporte de quem tem mais de ${YEARS} anos de experiência. A partir de R$ 79/mês.`,
+  description: `Hospedagem para sites e sistemas com SSD, SSL, e-mails ilimitados, backup automático e suporte direto há mais de ${YEARS} anos. A partir de R$ 79/mês.`,
   waText: 'Olá! Estou na página Hospedagem Web e gostaria de mais informações.',
   body: [
     hero({

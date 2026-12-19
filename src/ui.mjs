@@ -418,10 +418,10 @@ export const cta = ({ kicker, title, sub, ctas, id }) => `
       </div>
     </section>`;
 
-export const linkCards = ({ id, tone, eyebrow: e, title, sub, groups }) =>
+export const linkCards = ({ id, tone, eyebrow: e, title, sub, groups, h }) =>
   section(
     { id, tone },
-    `${head({ eyebrow: e, title, sub })}${groups
+    `${head({ eyebrow: e, title, sub, h })}${groups
       .map(
         (g) => `
       <div class="lc-group reveal">

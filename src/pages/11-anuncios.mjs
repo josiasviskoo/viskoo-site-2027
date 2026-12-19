@@ -11,7 +11,7 @@ export default {
   priority: 0.9,
   crumb: 'Anúncios',
   title: 'Gestão de Tráfego Pago, Google Ads e Meta Ads | Viskoo',
-  description: 'Tráfego pago com estrutura: Google Ads e Meta Ads otimizados toda semana, com dashboard de resultados, sem fidelidade. Gestão em 3 níveis e planos para parceiros.',
+  description: 'Gestão de Google Ads e Meta Ads otimizada toda semana, com dashboard de resultados e sem fidelidade. Três níveis de gestão e planos para parceiros.',
   waText: 'Olá! Vim pela página de Tráfego Pago e quero entender os planos.',
   body: [
     hero({
