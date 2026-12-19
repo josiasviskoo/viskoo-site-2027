@@ -129,7 +129,7 @@ export default {
       items: [
         {
           name: 'Estrutura Essencial', tag: 'Para organizar a casa e começar a vender com método.', price: { gated: 'R$ 2.200' }, period: '/mês', cta: diag,
-          features: ['Diagnóstico e Mensagem Base', 'Página de conversão', 'Processo comercial', '1 canal de aquisição ativo', 'Painel de indicadores básico', 'Conteúdo semanal', 'Reunião mensal'],
+          features: ['Diagnóstico e Mensagem Base', 'Página de conversão', 'Processo comercial', '2 canais de aquisição ativos', 'Painel de indicadores básico', 'Conteúdo semanal', 'Reunião mensal'],
         },
         {
           name: 'Aceleração', featured: true, tag: 'Para quem já tem base e quer crescer com previsibilidade.', price: { gated: 'R$ 3.500' }, period: '/mês', cta: diag,
