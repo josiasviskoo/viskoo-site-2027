@@ -1,5 +1,5 @@
 import { SITE, wa } from '../site.mjs';
-import { hero, stats, features, split, steps, compare, cases, faq, cta, founder } from '../ui.mjs';
+import { hero, stats, features, split, steps, compare, cases, faq, cta, founder, band } from '../ui.mjs';
 const w = (x = 'quero saber mais sobre o modelo White Label') => wa(`Olá! Tenho uma agência e ${x}.`);
 
 export default {
@@ -81,6 +81,11 @@ export default {
         { t: 'Agências de publicidade e social', d: 'Que querem incluir sites, tráfego e performance no portfólio sem contratar.' },
         { t: 'Consultores e freelancers', d: 'Que fecham projetos maiores e precisam de um parceiro técnico confiável.' },
       ],
+    }),
+    band({
+      kicker: 'Fornecedor barato tem em todo canto.',
+      title: 'O que falta é um parceiro que <span class="ember">segura a sua entrega</span>.',
+      sub: 'Por isso a Viskoo trabalha com a sua marca, no seu prazo, como parte do seu time.',
     }),
     faq({ tone: 'coal', items: [
       { q: 'Meu cliente vai saber que a Viskoo faz o trabalho?', a: 'Não. Materiais, relatórios e reuniões usam a marca da sua agência.' },

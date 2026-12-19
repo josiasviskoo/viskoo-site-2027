@@ -1,5 +1,5 @@
 import { wa } from '../site.mjs';
-import { hero, features, steps, proofs, founder, plans, faq, cta, stats, versus } from '../ui.mjs';
+import { hero, features, steps, proofs, founder, plans, faq, cta, stats, versus, band } from '../ui.mjs';
 const BUY = 'https://pay.kiwify.com.br/cEaPOqS';
 
 export default {
@@ -51,6 +51,11 @@ export default {
     }),
     proofs({ eyebrow: 'Resultados', title: 'O mesmo método,<br><span class="muted">aplicado com clientes reais.</span>' }),
     founder({ body: ['Fundador da Viskoo. O OPlanoÚnico™ é o mesmo método que aplico lado a lado com clientes, todos os dias, para organizar mensagem, tráfego, página e dados em um só plano.', 'Aplicado em empresas de estética, saúde, educação, varejo, serviços e e-commerce.'] }),
+    band({
+      kicker: 'Dica de marketing tem de graça em todo lugar.',
+      title: 'O que falta é <span class="ember">a ordem certa</span> de fazer.',
+      sub: 'Por isso o OPlanoÚnico™ mostra o que vem primeiro, antes de gastar com anúncio ou agência.',
+    }),
     plans({
       title: 'Garanta por menos de R$ 30.',
       sub: 'Acesso imediato em PDF.',

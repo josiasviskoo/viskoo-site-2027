@@ -1,5 +1,5 @@
 import { waPage } from '../site.mjs';
-import { hero, features, steps, plans, faq, cta } from '../ui.mjs';
+import { hero, features, steps, plans, faq, cta, band } from '../ui.mjs';
 const w = (x) => waPage('Viskoo Community', x);
 
 export default {
@@ -45,6 +45,11 @@ export default {
         { t: 'Aprove', d: 'Membros criam a conta, você libera o acesso.' },
         { t: 'Engaje', d: 'Encontros ao vivo com RSVP, biblioteca e mural da comunidade.' },
       ],
+    }),
+    band({
+      kicker: 'Grupo de WhatsApp todo mundo cria.',
+      title: 'O que falta é uma comunidade com <span class="ember">a sua marca e o seu controle</span>.',
+      sub: 'Por isso a plataforma é sua, com acesso, conteúdo e membros no mesmo lugar.',
     }),
     plans({
       tone: 'coal',

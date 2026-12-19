@@ -1,5 +1,5 @@
 import { waPage } from '../site.mjs';
-import { hero, pillarBand, features, split, steps, faq, cta } from '../ui.mjs';
+import { hero, pillarBand, features, split, steps, faq, cta, band } from '../ui.mjs';
 const w = (x) => waPage('Viskoo CRM', x);
 
 export default {
@@ -57,6 +57,11 @@ export default {
         { t: 'Consultores e serviços', d: 'Contatos, propostas e follow-ups sem planilhas soltas.' },
         { t: 'Lojas e e-commerces', d: 'Atendimento de vendas pelo WhatsApp com visão do funil.' },
       ],
+    }),
+    band({
+      kicker: 'Planilha de contatos todo mundo tem.',
+      title: 'O que falta é saber <span class="ember">quem está perto de comprar</span>.',
+      sub: 'Por isso cada lead tem dono, etapa e próximo passo, com o WhatsApp no mesmo lugar.',
     }),
     faq({ items: [
       { q: 'Quanto custa?', a: 'Os planos e condições são apresentados na conversa, conforme o tamanho do time. <a href="' + w('quero conhecer planos e condições do CRM') + '">Falar com a equipe</a>.' },

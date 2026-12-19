@@ -1,5 +1,5 @@
 import { SITE, waPage, yrs } from '../site.mjs';
-import { hero, pillarBand, features, split, plans, faq, cta, stats } from '../ui.mjs';
+import { hero, pillarBand, features, split, plans, faq, cta, stats, band } from '../ui.mjs';
 const w = (x) => waPage('Loja Virtual', x);
 const pl = (n) => ({ label: 'Falar sobre esse plano', href: w(`quero falar sobre o plano ${n}`) });
 
@@ -35,6 +35,11 @@ export default {
         { t: 'Logística', d: 'Correios, transportadoras e Melhor Envio: frete em tempo real e etiquetas na hora.' },
         { t: 'Bling ERP', d: 'Estoque, pedidos, clientes e nota fiscal sincronizados automaticamente.' },
       ],
+    }),
+    band({
+      kicker: 'Loja online todo mundo abre.',
+      title: 'O que falta é uma loja que <span class="ember">não parece a do concorrente</span>.',
+      sub: 'Por isso cada loja é desenhada para o seu produto, com as suas regras e sem taxa por venda.',
     }),
     plans({
       title: 'Sua loja no ar, vendendo todo dia.',

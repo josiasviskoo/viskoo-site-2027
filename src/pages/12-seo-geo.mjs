@@ -1,5 +1,5 @@
 import { SITE, waPage } from '../site.mjs';
-import { hero, pillarBand, features, split, plans, faq, cta } from '../ui.mjs';
+import { hero, pillarBand, features, split, plans, faq, cta, band } from '../ui.mjs';
 const w = (x) => waPage('SEO/GEO', x);
 const pl = (n) => ({ label: 'Falar sobre esse plano', href: w(`quero falar sobre o plano ${n}`) });
 
@@ -37,6 +37,11 @@ export default {
       img: '/site/assets/img/google-viskoo-seo-organico.png', alt: 'Resultado de busca no Google',
       ctas: [{ label: 'Ver o mapa de ofertas', href: '/seo-geo/ofertas/' }],
       imgFit: 'contain',
+    }),
+    band({
+      kicker: 'Site no Google todo mundo tem.',
+      title: 'O que falta é ser <span class="ember">a resposta escolhida</span>.',
+      sub: 'Por isso a gente organiza o seu conteúdo para o Google e as IAs entenderem quem você é e para quem.',
     }),
     plans({
       title: 'Seja encontrado no Google e nas IAs.',

@@ -1,5 +1,5 @@
 import { SITE, wa, SERVICES } from '../site.mjs';
-import { hero, linkCards, stats, cta } from '../ui.mjs';
+import { hero, linkCards, stats, cta, band } from '../ui.mjs';
 
 const groups = [
   ['Método', 'O método'],
@@ -28,6 +28,11 @@ export default {
     linkCards({
       title: 'Escolha pelo que você<br><span class="muted">precisa resolver.</span>',
       groups: groups.map(([g, label]) => ({ label, items: SERVICES.filter((s) => s.group === g) })),
+    }),
+    band({
+      kicker: 'Ferramenta todo mundo vende.',
+      title: 'O que falta é saber <span class="ember">qual delas o seu resultado pede</span>.',
+      sub: 'Por isso tudo começa pelo diagnóstico, e a ferramenta entra só quando faz sentido.',
     }),
     cta({ kicker: 'Não sabe qual peça falta?', title: 'O diagnóstico mostra.', ctas: [{ label: 'Agendar diagnóstico', href: SITE.calendar }, { label: 'Montar orçamento', href: '/calculadora/' }] }),
   ].join('\n'),

@@ -1,5 +1,5 @@
 import { SITE, waPage } from '../site.mjs';
-import { hero, pillarBand, steps, plans, faq, cta, split } from '../ui.mjs';
+import { hero, pillarBand, steps, plans, faq, cta, split, band } from '../ui.mjs';
 const w = (x) => waPage('Site Institucional Express', x);
 
 export default {
@@ -27,6 +27,11 @@ export default {
         { t: 'Logo', d: 'Sua marca em boa qualidade (PNG, SVG ou JPG).' },
         { t: 'Publicação', d: 'Revisão e site no ar em até 7 dias úteis.' },
       ],
+    }),
+    band({
+      kicker: 'Site feito às pressas tem em todo lugar.',
+      title: 'O que falta é sair rápido <span class="ember">e bem posicionado</span>.',
+      sub: 'Por isso o Express usa uma estrutura testada e começa pela sua mensagem.',
     }),
     plans({
       tone: 'coal',

@@ -1,5 +1,5 @@
 import { waPage } from '../site.mjs';
-import { hero, pillarBand, features, plans, faq, cta } from '../ui.mjs';
+import { hero, pillarBand, features, plans, faq, cta, band } from '../ui.mjs';
 const w = (x) => waPage('Viskoo TV', x);
 const pl = (n) => ({ label: 'Falar sobre esse plano', href: w(`quero falar sobre o plano ${n}`) });
 
@@ -27,6 +27,11 @@ export default {
         { t: 'Ambiente', d: 'Telas que reforçam a experiência e a percepção da marca.' },
         { t: 'Rotina', d: 'Atualização remota, sem pen drive e sem ninguém mexer na TV.' },
       ],
+    }),
+    band({
+      kicker: 'TV na parede todo mundo tem.',
+      title: 'O que falta é uma tela que <span class="ember">vende enquanto o cliente espera</span>.',
+      sub: 'Por isso a programação é pensada como campanha: oferta, prova e chamada.',
     }),
     plans({
       tone: 'coal',

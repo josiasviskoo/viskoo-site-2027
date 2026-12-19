@@ -1,5 +1,5 @@
 import { SITE, waPage } from '../site.mjs';
-import { hero, pillarBand, features, split, gallery, plans, faq, cta, stats } from '../ui.mjs';
+import { hero, pillarBand, features, split, gallery, plans, faq, cta, stats, band } from '../ui.mjs';
 const w = (x) => waPage('Site', x);
 const pl = (n) => ({ label: 'Falar sobre esse plano', href: w(`quero falar sobre o plano ${n}`) });
 
@@ -40,6 +40,11 @@ export default {
       body: ['Carregamento rápido, estrutura limpa e adaptação a qualquer tela. O site já nasce pronto para SEO, ajudando o Google a entender seus serviços e sua região.', 'Ele deixa de ser só uma apresentação e vira base para tráfego, posicionamento e contato comercial.'],
       img: '/site/assets/img/google-viskoo-seo-organico.png', alt: 'Resultado de busca no Google', imgFit: 'contain',
       ctas: [{ label: 'Conversar sobre meu site', href: w('quero conversar sobre meu site') }],
+    }),
+    band({
+      kicker: 'Site todo mundo tem.',
+      title: 'O que falta é um site que <span class="ember">traz cliente</span>.',
+      sub: 'Por isso ele nasce pronto para Google, WhatsApp e medição, não só para ficar bonito.',
     }),
     plans({
       tone: 'coal',

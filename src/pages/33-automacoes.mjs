@@ -1,5 +1,5 @@
 import { waPage } from '../site.mjs';
-import { hero, pillarBand, features, plans, faq, cta } from '../ui.mjs';
+import { hero, pillarBand, features, plans, faq, cta, band } from '../ui.mjs';
 const w = (x) => waPage('Automações', x);
 const pl = (n) => ({ label: 'Falar sobre esse plano', href: w(`quero falar sobre o plano ${n}`) });
 
@@ -27,6 +27,11 @@ export default {
         { t: 'Notificações', d: 'Alertas e tarefas disparados no momento certo.' },
         { t: 'Controle', d: 'Fluxos documentados e fáceis de acompanhar.' },
       ],
+    }),
+    band({
+      kicker: 'Ferramenta de automação não falta.',
+      title: 'O que falta é saber <span class="ember">o que automatizar primeiro</span>.',
+      sub: 'Por isso a gente mapeia onde o lead esfria e conecta só o que traz venda.',
     }),
     plans({
       tone: 'coal',

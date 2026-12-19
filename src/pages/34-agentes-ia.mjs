@@ -1,5 +1,5 @@
 import { waPage } from '../site.mjs';
-import { hero, pillarBand, features, split, plans, faq, cta } from '../ui.mjs';
+import { hero, pillarBand, features, split, plans, faq, cta, band } from '../ui.mjs';
 const w = (x) => waPage('Agentes IA', x);
 const pl = (n) => ({ label: 'Falar sobre esse plano', href: w(`quero falar sobre o plano ${n}`) });
 
@@ -24,6 +24,11 @@ export default {
       body: ['Agentes para WhatsApp, site e rotinas internas, com o tom de voz da sua marca e a base de conhecimento do seu negócio.'],
       bullets: ['<strong>Vendas:</strong> tira dúvidas e explica produtos com raciocínio comercial', '<strong>Agenda:</strong> marca, remarca e organiza compromissos', '<strong>Financeiro:</strong> apoia cobranças, boletos, Pix e consultas', '<strong>Qualificação:</strong> separa curioso de comprador e encaminha ao time'],
       img: '/assets/img/heroes/ia.webp', alt: 'Esfera de luz fluida em tons de laranja', imgFit: 'contain',
+    }),
+    band({
+      kicker: 'Chatbot todo mundo tem.',
+      title: 'O que falta é um agente que <span class="ember">conhece o seu negócio</span>.',
+      sub: 'Por isso ele aprende a sua oferta e o seu jeito de vender, e passa para uma pessoa quando precisa.',
     }),
     plans({
       tone: 'coal',

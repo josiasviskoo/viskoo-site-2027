@@ -1,5 +1,5 @@
 import { SITE, waPage, PROOFS, YEARS, yrs } from '../site.mjs';
-import { hero, stats, features, split, steps, proofs, cases, gallery, plans, faq, cta, founder } from '../ui.mjs';
+import { hero, stats, features, split, steps, proofs, cases, gallery, plans, faq, cta, founder, band } from '../ui.mjs';
 
 const P = 'Marketing';
 const w = (x) => waPage(P, x);
@@ -56,6 +56,11 @@ export default {
         { t: 'Apresentação e aprovação', d: 'O plano é apresentado e aprovado antes de ir para o ar.' },
         { t: 'Otimização constante', d: 'Monitoramos e ajustamos campanhas e canais toda semana.' },
       ],
+    }),
+    band({
+      kicker: 'Fornecedor de marketing tem aos montes.',
+      title: 'O que falta é um <span class="ember">plano único</span> para tudo.',
+      sub: 'Por isso a gente começa pelo seu cliente e só depois escolhe as ferramentas.',
     }),
     plans({
       tone: 'coal',

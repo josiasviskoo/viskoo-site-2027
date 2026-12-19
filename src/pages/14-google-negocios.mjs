@@ -1,5 +1,5 @@
 import { SITE, waPage } from '../site.mjs';
-import { hero, pillarBand, features, plans, faq, cta } from '../ui.mjs';
+import { hero, pillarBand, features, plans, faq, cta, band } from '../ui.mjs';
 const w = (x) => waPage('Google Negócios', x);
 const pl = (n) => ({ label: 'Falar sobre esse plano', href: w(`quero falar sobre o plano ${n}`) });
 
@@ -27,6 +27,11 @@ export default {
         { t: 'Confiança', d: 'Fotos, respostas e avaliações que tiram a dúvida antes da ligação.' },
         { t: 'Descoberta', d: 'Posts e atualizações frequentes para aparecer mais vezes no mapa.' },
       ],
+    }),
+    band({
+      kicker: 'Perfil no Google todo mundo tem.',
+      title: 'O que falta é ser <span class="ember">o escolhido de quem está perto</span>.',
+      sub: 'Por isso a gente cuida de avaliações, fotos e posts para quem está por perto ligar para você.',
     }),
     plans({
       tone: 'coal',

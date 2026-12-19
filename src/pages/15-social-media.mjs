@@ -1,5 +1,5 @@
 import { SITE, waPage } from '../site.mjs';
-import { hero, pillarBand, features, gallery, plans, faq, cta } from '../ui.mjs';
+import { hero, pillarBand, features, gallery, plans, faq, cta, band } from '../ui.mjs';
 const w = (x) => waPage('Social Media', x);
 const pl = (n) => ({ label: 'Falar sobre esse plano', href: w(`quero falar sobre o plano ${n}`) });
 const social = ['bikelink-1', 'brsementes-1', 'catarino-1', 'colethae-1', 'harmos-2', 'kapblackimob-1', 'mariana-1', 'onii-1', 'ramarmoraria-1', 'redriver-1', 'rtsementes-2', 'safra-1', 'shoppingtemperos-1', 'stylehair-1', 'trevoautopecas-1'].map((n) => `/marketing/assets/img/portfolio-social-media/${n}.png`);
@@ -30,6 +30,11 @@ export default {
       ],
     }),
     gallery({ tone: 'coal', eyebrow: 'Portfólio', title: 'Marcas que já falam<br><span class="muted">com mais clareza.</span>', images: social, ratio: 'square' }),
+    band({
+      kicker: 'Postar todo mundo posta.',
+      title: 'O que falta é conteúdo que <span class="ember">vira conversa de venda</span>.',
+      sub: 'Por isso cada post nasce da sua Mensagem Base e tem uma função no caminho até a compra.',
+    }),
     plans({
       title: 'Social media com estratégia.',
       sub: 'Sem fidelidade.',

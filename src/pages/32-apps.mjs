@@ -1,5 +1,5 @@
 import { waPage } from '../site.mjs';
-import { hero, features, plans, faq, cta } from '../ui.mjs';
+import { hero, features, plans, faq, cta, band } from '../ui.mjs';
 const w = (x) => waPage('Apps', x);
 const pl = (n) => ({ label: 'Falar sobre esse plano', href: w(`quero falar sobre o plano ${n}`) });
 
@@ -26,6 +26,11 @@ export default {
         { t: 'Operação', d: 'Fluxos internos mais organizados e acessíveis à equipe.' },
         { t: 'Venda', d: 'Catálogo, pedido e relacionamento na mão do cliente.' },
       ],
+    }),
+    band({
+      kicker: 'Ideia de app todo mundo tem.',
+      title: 'O que falta é um app que <span class="ember">as pessoas usam</span>.',
+      sub: 'Por isso a gente começa pelo menor produto que resolve o problema e cresce com dado real.',
     }),
     plans({
       tone: 'coal',

@@ -1,5 +1,5 @@
 import { waPage } from '../site.mjs';
-import { hero, features, cta } from '../ui.mjs';
+import { hero, features, cta, band } from '../ui.mjs';
 const w = (x) => waPage('E-commerce', x);
 
 export default {
@@ -24,6 +24,11 @@ export default {
         { t: 'Pedidos', d: 'Fluxo claro para acompanhar vendas e clientes.' },
         { t: 'Escala', d: 'Base pronta para campanhas e automações.' },
       ],
+    }),
+    band({
+      kicker: 'Plataforma de e-commerce não falta.',
+      title: 'O que falta é uma loja <span class="ember">feita para o seu produto</span>.',
+      sub: 'Por isso a gente parte do seu cliente e do seu processo, não de um tema pronto.',
     }),
     cta({ title: 'Conheça a Loja Virtual Viskoo.', ctas: [{ label: 'Ver a Loja Virtual', href: '/loja-virtual/' }] }),
   ].join('\n'),

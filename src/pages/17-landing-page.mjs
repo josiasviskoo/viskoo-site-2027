@@ -1,5 +1,5 @@
 import { SITE, waPage } from '../site.mjs';
-import { hero, pillarBand, features, split, plans, faq, cta } from '../ui.mjs';
+import { hero, pillarBand, features, split, plans, faq, cta, band } from '../ui.mjs';
 const w = (x) => waPage('Landing Page', x);
 const pl = (n) => ({ label: 'Falar sobre esse plano', href: w(`quero falar sobre o plano ${n}`) });
 
@@ -30,6 +30,11 @@ export default {
       body: ['Oferta, prova, benefício e contato organizados em uma única jornada, alinhada ao anúncio que trouxe a pessoa.'],
       bullets: ['<strong>Campanha:</strong> mensagem alinhada ao público e à origem do tráfego', '<strong>Captação:</strong> estrutura para contatos mais qualificados', '<strong>Velocidade:</strong> simples de publicar, testar e otimizar'],
       img: '/assets/img/heroes/conversao.webp', alt: 'Funil de vidro com partículas convergindo para um ponto laranja', imgFit: 'contain',
+    }),
+    band({
+      kicker: 'Página todo mundo faz.',
+      title: 'O que falta é uma página que <span class="ember">leva a uma decisão</span>.',
+      sub: 'Por isso cada bloco existe para tirar uma dúvida e aproximar o clique.',
     }),
     plans({
       tone: 'coal',

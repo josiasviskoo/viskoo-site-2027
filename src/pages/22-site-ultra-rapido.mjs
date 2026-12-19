@@ -1,5 +1,5 @@
 import { SITE, waPage, PROOFS } from '../site.mjs';
-import { hero, pillarBand, features, steps, compare, plans, stats, faq, cta, founder } from '../ui.mjs';
+import { hero, pillarBand, features, steps, compare, plans, stats, faq, cta, founder, band } from '../ui.mjs';
 const w = (x) => waPage('Site Ultra Rápido', x);
 
 export default {
@@ -50,6 +50,11 @@ export default {
         ['Custo de hospedagem', 'Mais alto', 'Mais baixo'],
         ['Pico de acesso', 'Pode travar', 'Aguenta'],
       ],
+    }),
+    band({
+      kicker: 'Site no ar todo mundo tem.',
+      title: 'O que falta é um site que <span class="ember">abre antes do cliente desistir</span>.',
+      sub: 'Por isso a velocidade vem por padrão, com hospedagem e ajustes inclusos.',
     }),
     plans({
       tone: 'coal',

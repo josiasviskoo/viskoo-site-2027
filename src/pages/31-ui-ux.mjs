@@ -1,5 +1,5 @@
 import { SITE, waPage } from '../site.mjs';
-import { hero, pillarBand, features, plans, faq, cta } from '../ui.mjs';
+import { hero, pillarBand, features, plans, faq, cta, band } from '../ui.mjs';
 const w = (x) => waPage('UI/UX', x);
 const pl = (n) => ({ label: 'Falar sobre esse plano', href: w(`quero falar sobre o plano ${n}`) });
 
@@ -26,6 +26,11 @@ export default {
         { t: 'Interface', d: 'Telas organizadas, consistentes e fáceis de entender.' },
         { t: 'Conversão', d: 'Menos atrito entre a intenção e a ação.' },
       ],
+    }),
+    band({
+      kicker: 'Tela bonita qualquer um desenha.',
+      title: 'O que falta é uma tela que <span class="ember">facilita a decisão</span>.',
+      sub: 'Por isso o design começa no que o usuário precisa fazer, e só depois no visual.',
     }),
     plans({
       tone: 'coal',

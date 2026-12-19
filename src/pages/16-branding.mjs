@@ -1,5 +1,5 @@
 import { SITE, waPage } from '../site.mjs';
-import { hero, pillarBand, features, split, plans, faq, cta } from '../ui.mjs';
+import { hero, pillarBand, features, split, plans, faq, cta, band } from '../ui.mjs';
 const w = (x) => waPage('Branding', x);
 const pl = (n) => ({ label: 'Falar sobre esse plano', href: w(`quero falar sobre o plano ${n}`) });
 
@@ -24,6 +24,11 @@ export default {
       body: ['Não é só um logo bonito. É definir como a sua empresa quer ser percebida e garantir que cada ponto de contato diga a mesma coisa.'],
       bullets: ['<strong>Posicionamento:</strong> o lugar que só a sua marca ocupa', '<strong>Identidade:</strong> elementos visuais com padrão e personalidade', '<strong>Consistência:</strong> aplicação em todos os canais e materiais'],
       img: '/assets/img/heroes/marca.webp', alt: 'Marca geométrica em relevo sobre papel preto', imgFit: 'contain',
+    }),
+    band({
+      kicker: 'Logo bonito todo mundo tem.',
+      title: 'O que falta é um lugar <span class="ember">só seu</span> na cabeça do cliente.',
+      sub: 'Por isso a identidade começa no posicionamento, não na paleta de cores.',
     }),
     plans({
       tone: 'coal',

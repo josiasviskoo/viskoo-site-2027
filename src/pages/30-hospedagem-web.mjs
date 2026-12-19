@@ -1,5 +1,5 @@
 import { SITE, waPage, YEARS, yrs } from '../site.mjs';
-import { hero, stats, features, plans, faq, cta } from '../ui.mjs';
+import { hero, stats, features, plans, faq, cta, band } from '../ui.mjs';
 const w = (x) => waPage('Hospedagem Web', x);
 const pl = (n) => ({ label: 'Falar sobre esse plano', href: w(`quero falar sobre o plano ${n}`) });
 const base = ['Painel Viskoo incluso', 'E-mails ilimitados', 'SSL gratuito', 'Suporte técnico especializado', 'Backups automáticos'];
@@ -28,6 +28,11 @@ export default {
         { t: 'Painel ou suporte', d: 'Gerencie pelo painel ou peça para a gente fazer por você.' },
         { t: 'Suporte especializado', d: 'Equipe treinada em cada produto, com canal direto.' },
       ],
+    }),
+    band({
+      kicker: 'Hospedagem barata tem em todo lugar.',
+      title: 'O que falta é <span class="ember">alguém que atende</span> quando o site cai.',
+      sub: 'Por isso o suporte é direto, com gente que conhece o seu site pelo nome.',
     }),
     plans({
       tone: 'coal',

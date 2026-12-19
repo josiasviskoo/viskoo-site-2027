@@ -1,5 +1,5 @@
 import { waPage } from '../site.mjs';
-import { hero, pillarBand, features, split, steps, plans, faq, cta } from '../ui.mjs';
+import { hero, pillarBand, features, split, steps, plans, faq, cta, band } from '../ui.mjs';
 const w = (x) => waPage('Viskoo Dashboard', x);
 const BUY = 'https://pay.kiwify.com.br/gAYDjbG';
 
@@ -47,6 +47,11 @@ export default {
         { t: 'Atualize os dados', d: 'Em modo administrador, direto na dashboard.' },
         { t: 'Compartilhe o link', d: 'O cliente vê só o painel, sem acesso ao WordPress.' },
       ],
+    }),
+    band({
+      kicker: 'Relatório todo mundo manda.',
+      title: 'O que falta é o cliente <span class="ember">entender o resultado</span>.',
+      sub: 'Por isso o painel mostra o que importa na língua do dono do negócio, com a marca da sua agência.',
     }),
     plans({
       tone: 'coal',

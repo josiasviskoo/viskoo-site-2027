@@ -1,5 +1,5 @@
 import { SITE, waPage, wa } from '../site.mjs';
-import { hero, pillarBand, features, steps, split, plans, compare, faq, cta, proofs, stats } from '../ui.mjs';
+import { hero, pillarBand, features, steps, split, plans, compare, faq, cta, proofs, stats, band } from '../ui.mjs';
 
 const P = 'de Tráfego Pago';
 const w = (x) => waPage(P, x);
@@ -52,6 +52,11 @@ export default {
       bullets: ['Dados atualizados', 'Clareza sobre o custo por lead', 'Decisões focadas no que funciona'],
       img: '/assets/img/dashboard-2026-01.png',
       alt: 'Dashboard Viskoo com funil de impressões até resultados',
+    }),
+    band({
+      kicker: 'Anúncio qualquer um sobe.',
+      title: 'O que falta é saber <span class="ember">de onde vem a venda</span>.',
+      sub: 'Por isso cada campanha nasce da sua Mensagem Base e termina num número que você entende.',
     }),
     plans({
       tone: 'coal',

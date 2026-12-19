@@ -1,5 +1,5 @@
 import { waPage } from '../site.mjs';
-import { hero, linkCards, cta } from '../ui.mjs';
+import { hero, linkCards, cta, band } from '../ui.mjs';
 const w = (x) => waPage('SEO/GEO - Ofertas', x);
 
 export default {
@@ -23,6 +23,11 @@ export default {
         { tool: 'Automações', name: 'Automação de marketing', desc: 'Fluxos conectados para reduzir retrabalho.', href: '/automacoes/' },
         { tool: 'Agentes IA', name: 'Agentes de IA', desc: 'Atendimento, agenda, vendas e suporte com IA.', href: '/agentes-ia/' },
       ] }],
+    }),
+    band({
+      kicker: 'Oferta de marketing não falta.',
+      title: 'O que falta é saber <span class="ember">por onde começar</span>.',
+      sub: 'Por isso tudo aqui parte de um diagnóstico, não de um pacote.',
     }),
     cta({ title: 'Não sabe por onde começar?', sub: 'O diagnóstico mostra qual peça falta primeiro.', ctas: [{ label: 'Falar no WhatsApp', href: w('gostaria de mais informações') }] }),
   ].join('\n'),
