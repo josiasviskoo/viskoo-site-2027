@@ -73,12 +73,12 @@ export default {
         {
           label: 'Para parceiros',
           items: [
-            { name: '1 Cliente', tag: 'Para começar a parceria.', price: { gated: 'R$ 350' }, period: '/mês', cta: { label: 'Falar sobre esse plano', href: pc('1 Cliente') }, features: ['Relatório mensal ou quinzenal', 'Grupo de WhatsApp de gestão', 'Atendimento programado'] },
-            { name: 'Até 3 Clientes', tag: 'Carteira pequena.', price: { gated: 'R$ 1.000' }, period: '/mês', cta: { label: 'Falar sobre esse plano', href: pc('Até 3 Clientes') }, features: ['Relatório semanal, quinzenal ou mensal', 'Grupo de WhatsApp de gestão', 'Atendimento programado'] },
-            { name: 'Até 5 Clientes', featured: true, tag: 'O ponto ideal para agências.', price: { gated: 'R$ 1.600' }, period: '/mês', cta: { label: 'Falar sobre esse plano', href: pc('Até 5 Clientes') }, features: ['Relatório por cliente', 'Grupo de WhatsApp exclusivo', 'Reunião mensal de estratégia', 'Atendimento programado'] },
-            { name: 'Até 10 Clientes', tag: 'Escala com processo.', price: { gated: 'R$ 2.800' }, period: '/mês', cta: { label: 'Falar sobre esse plano', href: pc('Até 10 Clientes') }, features: ['Relatório por cliente', 'Grupo de WhatsApp exclusivo', 'Reunião quinzenal de estratégia', 'Atendimento programado'] },
+            { name: '1 Cliente', tag: 'Para começar a parceria.', price: { gated: 'R$ 350' }, period: '/mês', cta: { label: 'Falar sobre esse plano', href: pc('1 Cliente') }, features: ['Relatório mensal ou quinzenal', 'Grupo de WhatsApp de gestão', 'Reunião estratégica mensal com o dono (1 pessoa)', 'Atendimento programado'] },
+            { name: 'Até 3 Clientes', tag: 'Carteira pequena.', price: { gated: 'R$ 1.000' }, period: '/mês', cta: { label: 'Falar sobre esse plano', href: pc('Até 3 Clientes') }, features: ['Relatório semanal, quinzenal ou mensal', 'Grupo de WhatsApp de gestão', 'Reunião estratégica mensal com o dono (1 pessoa)', 'Atendimento programado'] },
+            { name: 'Até 5 Clientes', featured: true, tag: 'O ponto ideal para agências.', price: { gated: 'R$ 1.600' }, period: '/mês', cta: { label: 'Falar sobre esse plano', href: pc('Até 5 Clientes') }, features: ['Relatório por cliente', 'Grupo de WhatsApp exclusivo', 'Reunião estratégica mensal com o dono (1 pessoa)', 'Atendimento programado'] },
+            { name: 'Até 10 Clientes', tag: 'Escala com processo.', price: { gated: 'R$ 2.800' }, period: '/mês', cta: { label: 'Falar sobre esse plano', href: pc('Até 10 Clientes') }, features: ['Relatório por cliente', 'Grupo de WhatsApp exclusivo', 'Reunião estratégica mensal com o dono (1 pessoa)', 'Atendimento programado'] },
           ],
-          note: 'Acima de 10 clientes, sob consulta. Conheça também o <a href="/white-label/">modelo White Label</a>.',
+          note: 'A reunião estratégica é com o dono do negócio parceiro, uma pessoa, e não com cada empresa atendida. Acima de 10 clientes, sob consulta. Conheça também o <a href="/white-label/">modelo White Label</a>.',
         },
       ],
     }),
