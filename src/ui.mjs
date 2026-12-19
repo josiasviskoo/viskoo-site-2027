@@ -199,6 +199,16 @@ export const aiHuman = ({ id = 'ia', eyebrow: e, title, sub, items, turn, img })
       </div>`
   );
 
+/** Faixa de destaque em fundo cinza: uma headline curta entre seções. */
+export const band = ({ id, kicker, title, sub }) => `
+    <section class="band"${id ? ` id="${id}"` : ''}>
+      <div class="band-inner reveal">
+        ${kicker ? `<p class="band-kicker">${kicker}</p>` : ''}
+        <h2 class="band-title">${title}</h2>
+        ${sub ? `<p class="band-sub">${sub}</p>` : ''}
+      </div>
+    </section>`;
+
 /** Selos de parceria oficial, discretos, no fim da página. */
 export const partners = ({ id = 'parceiros', label = 'Parceiros oficiais', items }) =>
   section(

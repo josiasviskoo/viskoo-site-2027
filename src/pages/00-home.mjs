@@ -1,5 +1,5 @@
 import { SITE, wa, svcCards, PARTNERS, YEARS, yrs } from '../site.mjs';
-import { hero, tiles, proofs, cases, founder, steps, versus, plans, stats, logos, aiHuman, partners } from '../ui.mjs';
+import { hero, tiles, proofs, cases, founder, steps, versus, plans, stats, logos, aiHuman, partners, band } from '../ui.mjs';
 
 const diag = { label: 'Agendar diagnóstico', href: SITE.calendar };
 
@@ -55,6 +55,12 @@ export default {
     proofs({}),
 
     cases({}),
+
+    band({
+      kicker: 'Ferramenta todo mundo tem.',
+      title: 'O que falta é alguém que <span class="ember">decida com você</span>.',
+      sub: 'Por isso a gente usa IA para ganhar tempo e põe gente para responder pelo resultado.',
+    }),
 
     aiHuman({
       eyebrow: 'Inteligência Artificial + gente',
