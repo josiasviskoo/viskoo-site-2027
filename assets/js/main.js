@@ -322,6 +322,52 @@
   }
 
   /* ------------------------------------------------------
+     "Exemplo de rotina": as linhas são digitadas quando o painel aparece
+     ------------------------------------------------------ */
+  if (!reduceMotion) {
+    const wait = (ms) => new Promise((r) => { setTimeout(r, ms); });
+    const typeLog = async (log) => {
+      const lines = log._lines;
+      await wait(500);
+      for (const [i, l] of lines.entries()) {
+        l.li.classList.add('is-on', 'is-caret');
+        await wait(160);
+        for (let n = 1; n <= l.text.length; n++) {
+          l.typed.textContent = l.text.slice(0, n);
+          l.rest.textContent = l.text.slice(n);
+          await wait(24 + Math.random() * 32);
+        }
+        // a última linha fica com o cursor piscando
+        if (i === lines.length - 1) { l.li.classList.add('is-idle'); break; }
+        await wait(260);
+        l.li.classList.remove('is-caret');
+      }
+    };
+    const logIO = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        logIO.unobserve(en.target);
+        typeLog(en.target);
+      });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('.ai-log').forEach((log) => {
+      log._lines = [...log.querySelectorAll('.ai-l')].map((li) => {
+        const node = li.lastChild;
+        const box = document.createElement('span');
+        const typed = document.createElement('span'); typed.className = 'ai-typed';
+        const rest = document.createElement('span'); rest.className = 'ai-rest';
+        const text = node.textContent;
+        rest.textContent = text;
+        box.append(typed, rest);
+        node.replaceWith(box);
+        return { li, typed, rest, text };
+      });
+      log.classList.add('is-typing');
+      logIO.observe(log);
+    });
+  }
+
+  /* ------------------------------------------------------
      Zoom suave das imagens hero conforme a rolagem
      ------------------------------------------------------ */
   if (!reduceMotion) {
