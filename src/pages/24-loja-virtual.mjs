@@ -1,5 +1,5 @@
 import { SITE, waPage, yrs } from '../site.mjs';
-import { hero, pillarBand, features, split, plans, faq, cta, stats, band } from '../ui.mjs';
+import { hero, pillarBand, features, split, steps, plans, faq, cta, stats, band } from '../ui.mjs';
 const w = (x) => waPage('Loja Virtual', x);
 const pl = (n) => ({ label: 'Falar sobre esse plano', href: w(`quero falar sobre o plano ${n}`) });
 
@@ -7,18 +7,41 @@ export default {
   path: '/loja-virtual/',
   priority: 0.8,
   crumb: 'Loja Virtual',
-  title: 'Loja Virtual Exclusiva para Empresas | Viskoo',
-  description: 'Loja virtual própria, com design exclusivo, sem taxa por venda e sem limite de produtos. Integrada a Pix, cartão, boleto, Melhor Envio e Bling ERP.',
+  title: 'Loja Virtual Pronta para Agentes de IA | Viskoo',
+  description: 'Loja virtual exclusiva e agêntica: a IA lê o catálogo, sugere seus produtos e o agente consegue comprar. Sem taxa por venda, com Pix, frete e Bling.',
   waText: 'Olá! Estou na página Loja Virtual e gostaria de mais informações.',
   body: [
     hero({
       eyebrow: 'Loja Virtual',
       title: 'Vendendo enquanto<br>você dorme.',
-      sub: 'Loja própria, feita à mão com a sua identidade. Sem taxa sobre cada venda, sem limite de produtos.',
+      sub: 'Loja exclusiva, pronta para pessoas e para agentes de IA comprarem. Sem taxa por venda.',
       ctas: [{ label: 'Ver os planos', href: '#planos' }, { label: 'Criar minha loja', href: w('quero criar minha loja virtual') }],
       img: '/assets/img/heroes/loja.webp', alt: 'Sacola de compras de vidro com brilho laranja',
     }),
     pillarBand('03', 'Na loja, o Ponto de Decisão é o carrinho. Cada atrito custa um pedido.'),
+    steps({
+      id: 'agentica',
+      eyebrow: 'Loja agêntica',
+      title: 'Seu próximo cliente pode<br><span class="muted">mandar uma IA comprar.</span>',
+      sub: 'Muita gente já pergunta para a IA o que comprar. A sua loja nasce preparada para participar dessa conversa, do pedido de sugestão até o carrinho.',
+      items: [
+        { t: 'O cliente pede', d: '“Encontre um tênis preto, número 40, até R$ 300.” A busca começa numa conversa, não numa vitrine.' },
+        { t: 'A IA lê a loja', d: 'Preço, estoque, variações e detalhes de cada produto ficam em um formato que a máquina entende.' },
+        { t: 'O produto é sugerido', d: 'Com a informação clara e atualizada, a IA tem o que precisa para indicar o seu produto a quem procura por ele.' },
+        { t: 'O agente compra', d: 'Ele encontra o item, escolhe a variação, monta o carrinho e segue até o pedido, com a autorização do cliente.' },
+      ],
+    }),
+    features({
+      tone: 'coal',
+      eyebrow: 'Leitura dinâmica',
+      title: 'Uma loja.<br><span class="muted">Dois jeitos de ser lida.</span>',
+      sub: 'A pessoa vê design, foto e marca. O agente vê dados organizados. Os dois chegam ao mesmo produto.',
+      items: [
+        { t: 'Catálogo que a IA entende', d: 'Nome, descrição, preço e disponibilidade identificados produto por produto.' },
+        { t: 'Informação sempre atual', d: 'Mudou o preço ou o estoque na loja, muda também o que os agentes leem.' },
+        { t: 'Compra sem barreira', d: 'Botões, opções e etapas claras, para a pessoa e para o agente concluírem o pedido.' },
+      ],
+    }),
     split({
       eyebrow: 'Desenvolvimento exclusivo',
       title: 'Nenhum template.<br><span class="muted">Nenhuma loja igual.</span>',
@@ -28,6 +51,7 @@ export default {
     }),
     features({
       tone: 'coal',
+      id: 'operacao',
       eyebrow: 'Operação conectada',
       title: 'Venda, receba e entregue<br><span class="muted">sem trabalho manual.</span>',
       items: [
@@ -50,6 +74,9 @@ export default {
       ],
     }),
     faq({ tone: 'coal', items: [
+      { q: 'O que é uma loja virtual agêntica?', a: 'É uma loja preparada para pessoas e para agentes de IA. O agente consegue ler o catálogo, comparar opções, sugerir produtos e avançar na compra a pedido do cliente.' },
+      { q: 'Um agente de IA consegue mesmo comprar na loja?', a: 'Sim. A loja é construída para o agente encontrar o produto, escolher a variação e fazer o pedido. O que ele pode concluir sozinho depende da IA usada e da autorização do cliente, principalmente no pagamento.' },
+      { q: 'A IA vai sempre recomendar os meus produtos?', a: 'Ninguém pode garantir isso: cada IA decide o que sugerir. A loja entrega informação clara e atualizada para seus produtos serem entendidos e considerados. Para ganhar mais presença nas respostas, existe o trabalho de <a href="/seo-geo/">SEO e GEO</a>.' },
       { q: 'Tem taxa sobre as vendas?', a: 'Não. A loja é sua; você paga apenas as taxas do meio de pagamento escolhido.' },
       { q: 'Funciona com o Bling?', a: 'Sim. Estoque, pedidos e nota fiscal integrados. <a href="' + w('quero saber mais sobre o Bling integrado à loja virtual') + '">Saber mais sobre o Bling</a>.' },
       { q: 'E para trazer clientes para a loja?', a: 'A loja converte; quem traz o público são os <a href="/anuncios/">anúncios</a> e o <a href="/seo-geo/">SEO</a>. Juntos, dentro do <a href="/marketing/">método</a>.' },

@@ -25,7 +25,7 @@
 - [Criação de sites para empresas](https://viskoo.com.br/site/): sites responsivos com estrutura para Google, WhatsApp, SEO local e atualização mensal.
 - [Site Ultra Rápido](https://viskoo.com.br/site-ultra-rapido/): site com carregamento quase instantâneo, hospedado em CDN global e otimizado para Google e conversão.
 - [Landing page para campanhas](https://viskoo.com.br/landing-page/): páginas para captação de leads e anúncios.
-- [Loja virtual exclusiva](https://viskoo.com.br/loja-virtual/): e-commerce com design feito à mão, integrado a pagamentos, logística e ERP.
+- [Loja virtual exclusiva](https://viskoo.com.br/loja-virtual/): e-commerce agêntico com design feito à mão, em que agentes de IA conseguem ler o catálogo, sugerir produtos e comprar; integrado a pagamentos, logística e ERP.
 - [Hospedagem web](https://viskoo.com.br/hospedagem-web/): hospedagem para sites e sistemas com segurança e suporte.
 - [Design UI/UX](https://viskoo.com.br/ui-ux/): interfaces para sites, apps, sistemas e produtos digitais.
 

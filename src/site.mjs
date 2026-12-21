@@ -123,7 +123,7 @@ export const SERVICES = [
   { group: 'Converter', tool: 'Site Ultra Rápido', name: 'Carrega antes do clique.', desc: 'Assinatura a partir de R$ 97/mês, em CDN global.', href: '/site-ultra-rapido/', orb: '#e0690c' },
   { group: 'Converter', tool: 'Site Express', name: 'No ar em 7 dias úteis.', desc: 'Site institucional enxuto, com briefing guiado.', href: '/site-institucional-express/', orb: '#ff9a3c' },
   { group: 'Converter', tool: 'Landing Page', name: 'Visita que vira contato.', desc: 'Uma oferta, uma página, uma ação.', href: '/landing-page/', orb: '#f58220' },
-  { group: 'Converter', tool: 'Loja Virtual', name: 'Vendendo enquanto você dorme.', desc: 'Loja exclusiva integrada a pagamentos, frete e Bling.', href: '/loja-virtual/', orb: '#ffb347' },
+  { group: 'Converter', tool: 'Loja Virtual', name: 'Vendendo enquanto você dorme.', desc: 'Loja exclusiva que pessoas e agentes de IA conseguem ler e usar para comprar.', href: '/loja-virtual/', orb: '#ffb347' },
   { group: 'Converter', tool: 'UI/UX', name: 'Menos atrito, mais ação.', desc: 'Telas e fluxos que ajudam a decidir.', href: '/ui-ux/', orb: '#e0690c' },
   { group: 'Escalar', tool: 'CRM', name: 'Nenhum lead esquecido.', desc: 'Funil Kanban com WhatsApp integrado.', href: '/crm/', orb: '#ff9a3c' },
   { group: 'Escalar', tool: 'Agentes IA', name: 'Atendimento que não dorme.', desc: 'Responde, agenda, qualifica e cobra, 24 horas.', href: '/agentes-ia/', orb: '#f58220' },
