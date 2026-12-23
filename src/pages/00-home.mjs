@@ -1,4 +1,4 @@
-import { SITE, wa, svcCards, SERVICES, PARTNERS, YEARS, yrs } from '../site.mjs';
+import { SITE, wa, svcCards, SERVICES, PARTNERS, YEARS, yrs, BOOK_URL } from '../site.mjs';
 
 // Só as ferramentas que entram no método, na ordem dos pilares. O catálogo completo fica em /produtos/.
 const METHOD_SVCS = [
@@ -10,7 +10,7 @@ const METHOD_SVCS = [
   ['/anuncios/', 'Pilar 04 · Anúncios'],
   ['/crm/', 'Pilar 05 · CRM'],
 ].map(([href, cat]) => ({ ...SERVICES.find((x) => x.href === href), cat }));
-import { hero, tiles, proofs, cases, founder, steps, versus, plans, stats, logos, aiHuman, partners, band } from '../ui.mjs';
+import { hero, tiles, proofs, cases, founder, steps, versus, plans, stats, logos, aiHuman, partners, band, split } from '../ui.mjs';
 
 const diag = { label: 'Agendar diagnóstico', href: SITE.calendar };
 
@@ -118,6 +118,18 @@ export default {
         'Não vendo ferramenta. Vendo o resultado que ela precisa entregar.',
       ],
       ctas: [{ label: 'Conversar com o Josias', href: wa('Olá, Josias! Vim pelo site e quero conversar sobre o marketing da minha empresa.') }],
+    }),
+
+    split({
+      id: 'livro',
+      reverse: true,
+      eyebrow: 'O livro do Josias',
+      title: 'Meu cliente sempre<br><span class="muted">tem razão.</span>',
+      body: ['O anúncio traz o “oi”. A venda depende do que você responde. O livro ensina o Método X1: 8 etapas para conduzir a conversa no WhatsApp, da primeira mensagem ao pós-venda.'],
+      bullets: ['<strong>Livro impresso</strong>, com frete grátis para todo o Brasil', '<strong>Ebook em PDF</strong>, para ler no celular'],
+      img: '/assets/img/livro-meu-cliente-sempre-tem-razao.webp',
+      alt: 'Livro impresso Meu cliente sempre tem razão, de Josias Viskoo, ao lado da versão digital em um tablet',
+      ctas: [{ label: 'Comprar o livro ou o ebook', href: BOOK_URL }],
     }),
 
     steps({

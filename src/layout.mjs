@@ -1,6 +1,6 @@
 // Moldura comum de todas as páginas: <head>, navegação, rodapé.
 
-import { SITE, wa, FOUNDED } from './site.mjs';
+import { SITE, wa, FOUNDED, BOOK_URL, VISKOO_SITES_URL } from './site.mjs';
 
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
@@ -101,7 +101,7 @@ const nav = () => `
 const fcol = (title, links) => `
         <div class="footer-col">
           <h3>${title}</h3>
-          <ul role="list">${links.map(([l, h]) => `<li><a href="${h}">${l}</a></li>`).join('')}</ul>
+          <ul role="list">${links.map(([l, h]) => `<li><a href="${h}"${h === BOOK_URL || h === VISKOO_SITES_URL ? ' target="_blank" rel="noopener"' : ''}>${l}</a></li>`).join('')}</ul>
         </div>`;
 
 const footer = (crumb) => `
@@ -113,9 +113,9 @@ const footer = (crumb) => `
       </div>
       ${crumb ? `<nav class="crumbs" aria-label="Você está em"><a href="/"><img src="/assets/img/viskoo-icon.svg" alt="Viskoo" width="14" height="14"></a><span>›</span>${crumb}</nav>` : ''}
       <nav class="footer-dir" aria-label="Diretório">${[
-        fcol('Método', [['OPlanoÚnico™', '/#metodo'], ['Marketing completo', '/marketing/'], ['Posicionamento', '/#posicionamento'], ['Ebook', '/ebook/'], ['Aula secreta', '/aula-secreta/'], ['Quiz', '/quiz/']]),
+        fcol('Método', [['OPlanoÚnico™', '/#metodo'], ['Marketing completo', '/marketing/'], ['Posicionamento', '/#posicionamento'], ['Ebook', '/ebook/'], ['Livro', BOOK_URL], ['Aula secreta', '/aula-secreta/'], ['Quiz', '/quiz/']]),
         fcol('Atrair', [['Anúncios', '/anuncios/'], ['SEO/GEO', '/seo-geo/'], ['Google Negócios', '/google-negocios/'], ['Social Media', '/social-media/'], ['Branding', '/branding/']]),
-        fcol('Converter', [['Sites', '/site/'], ['Site Ultra Rápido', '/site-ultra-rapido/'], ['Site Express', '/site-institucional-express/'], ['Landing Page', '/landing-page/'], ['Loja Virtual', '/loja-virtual/'], ['E-commerce', '/e-commerce/'], ['UI/UX', '/ui-ux/']]),
+        fcol('Converter', [['Sites', '/site/'], ['Site Ultra Rápido', '/site-ultra-rapido/'], ['Site Express', '/site-institucional-express/'], ['Viskoo Sites', VISKOO_SITES_URL], ['Landing Page', '/landing-page/'], ['Loja Virtual', '/loja-virtual/'], ['E-commerce', '/e-commerce/'], ['UI/UX', '/ui-ux/']]),
         fcol('Escalar', [['CRM', '/crm/'], ['Agentes IA', '/agentes-ia/'], ['Automações', '/automacoes/'], ['Apps', '/apps/'], ['Viskoo TV', '/viskoo-tv/'], ['Hospedagem', '/hospedagem-web/']]),
         fcol('Viskoo', [['Todos os serviços', '/produtos/'], ['Calculadora', '/calculadora/'], ['White Label', '/white-label/'], ['Dashboard', '/dashboard/'], ['Community', '/community/'], ['WhatsApp ' + SITE.phoneDisplay, SITE.wa]]),
       ].join('')}

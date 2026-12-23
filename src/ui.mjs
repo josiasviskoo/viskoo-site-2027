@@ -1,7 +1,7 @@
 // Biblioteca de componentes do Viskoo Design System.
 // Cada função recebe dados e devolve HTML. As páginas só montam blocos.
 
-import { SITE, wa, NUMBERS, PROOFS, CASES, PILLARS, CLIENTS, YEARS } from './site.mjs';
+import { SITE, wa, NUMBERS, PROOFS, CASES, PILLARS, CLIENTS, YEARS, VISKOO_SITES_URL } from './site.mjs';
 
 const arr = (x) => (Array.isArray(x) ? x : x ? [x] : []);
 const attr = (s = '') => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -70,6 +70,17 @@ export const pillarBand = (n, extra) => {
       </a>
     </div>`;
 };
+
+/** Banner discreto do Viskoo Sites (site por assinatura, compra direta). */
+export const sitesBanner = () => `
+    <aside class="sites-banner reveal" aria-label="Viskoo Sites">
+      <a href="${VISKOO_SITES_URL}" target="_blank" rel="noopener">
+        <span class="sites-banner-k"><img src="/assets/img/viskoo-icon.svg" alt="" width="18" height="18">Viskoo Sites</span>
+        <span class="sites-banner-t">Quer algo mais simples e para já?</span>
+        <span class="sites-banner-d">Assine online, responda um questionário e receba o site pronto em até 24 horas úteis.</span>
+        <span class="sites-banner-go">Conhecer <span aria-hidden="true">›</span></span>
+      </a>
+    </aside>`;
 
 /* ---------------------------------------------------------------
    Vitrine

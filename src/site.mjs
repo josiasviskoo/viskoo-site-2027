@@ -154,3 +154,7 @@ export const svcCards = (list = SERVICES) =>
           </li>`
     )
     .join('');
+
+/** Endereços fora deste site: livro (página de venda) e Viskoo Sites (site por assinatura, compra direta). */
+export const BOOK_URL = 'https://vkhub.com.br/meu-cliente-sempre-tem-razao/';
+export const VISKOO_SITES_URL = 'https://sites.viskoo.com.br/';

@@ -1,5 +1,5 @@
 import { SITE, waPage } from '../site.mjs';
-import { hero, pillarBand, features, split, gallery, plans, faq, cta, stats, band } from '../ui.mjs';
+import { hero, pillarBand, features, split, gallery, plans, faq, cta, stats, band, sitesBanner } from '../ui.mjs';
 const w = (x) => waPage('Site', x);
 const pl = (n) => ({ label: 'Falar sobre esse plano', href: w(`quero falar sobre o plano ${n}`) });
 
@@ -57,6 +57,7 @@ export default {
       ],
       note: 'Precisa de algo mais rápido? Veja o <a href="/site-ultra-rapido/">Site Ultra Rápido</a> por assinatura ou o <a href="/site-institucional-express/">Site Express</a> em 7 dias úteis.',
     }),
+    sitesBanner(),
     faq({ items: [
       { q: 'Quantas páginas preciso?', a: 'Um bom site institucional costuma ser direto: até 5 páginas atendem a maioria das empresas.' },
       { q: 'Como funcionam as atualizações?', a: 'Mensalmente o site pode passar por auditoria, ajustes estruturais e atualização de conteúdo, conforme a necessidade.' },

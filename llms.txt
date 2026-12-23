@@ -42,6 +42,11 @@
 - [Viskoo Dashboard](https://viskoo.com.br/dashboard/): plugin WordPress para dashboards de tráfego pago compartilháveis com clientes por link público com expiração.
 - [Viskoo Community](https://viskoo.com.br/community/): plataforma white label para comunidade, mastermind e mentoria.
 
+## Livro e compra direta
+
+- [Meu cliente sempre tem razão](https://vkhub.com.br/meu-cliente-sempre-tem-razao/): livro de Josias Viskoo sobre vendas no WhatsApp com o Método X1, impresso ou ebook.
+- [Viskoo Sites](https://sites.viskoo.com.br/): site por assinatura contratado online, entregue em até 24 horas úteis. Para site personalizado, veja [Criação de sites](https://viskoo.com.br/site/).
+
 ## Como contratar
 
 - [Todos os produtos](https://viskoo.com.br/produtos/): visão geral das soluções da Viskoo.

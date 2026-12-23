@@ -1,7 +1,8 @@
-import { SITE } from '../site.mjs';
+import { SITE, BOOK_URL } from '../site.mjs';
 
 const links = [
   { href: '/', t: 'O método OPlanoÚnico™', d: 'Como aplicamos na prática' },
+  { href: BOOK_URL, t: 'Livro: Meu cliente sempre tem razão', d: 'Venda no WhatsApp · impresso e ebook' },
   { href: '/ebook/', t: 'Ebook OPlanoÚnico™', d: 'Para donos de negócio organizarem o marketing' },
   { href: '/anuncios/', t: 'Tráfego pago', d: 'Google e Meta com estrutura e vendas' },
   { href: '/aula-secreta/', t: 'Aula secreta', d: 'Para donos de negócio · tempo limitado' },

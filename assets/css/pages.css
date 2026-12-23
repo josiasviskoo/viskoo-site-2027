@@ -87,6 +87,27 @@
   .pillar-band-go { grid-column: 2; grid-row: 1 / span 3; }
 }
 
+/* ---------- Banner Viskoo Sites ---------- */
+.sites-banner { padding: 64px max(22px, calc((100% - var(--vk-content)) / 2 + 22px)) 0; background: #000; }
+.sites-banner a {
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 6px 32px;
+  padding: 24px 28px;
+  border-radius: var(--vk-radius-md);
+  background: radial-gradient(70% 160% at 100% 100%, var(--vk-accent-soft), transparent 70%), var(--vk-night);
+  box-shadow: var(--vk-edge);
+  transition: box-shadow var(--vk-dur-2) var(--vk-ease);
+}
+.sites-banner a:hover { box-shadow: var(--vk-glow); }
+.sites-banner-k, .sites-banner-t, .sites-banner-d { grid-column: 1; }
+.sites-banner-k { display: flex; align-items: center; gap: 8px; font: var(--vk-fw-medium) 11px/1.3 var(--vk-font-mono); letter-spacing: var(--vk-tracking-mono); text-transform: uppercase; color: var(--vk-accent); }
+.sites-banner-t { font-weight: var(--vk-fw-bold); letter-spacing: -0.02em; font-size: 21px; line-height: 1.25; }
+.sites-banner-d { color: var(--vk-text-2); font-size: 16px; line-height: 1.5; }
+.sites-banner-go { grid-column: 2; grid-row: 1 / span 3; color: var(--vk-link); font-weight: var(--vk-fw-medium); white-space: nowrap; }
+@media (max-width: 734px) {
+  .sites-banner a { grid-template-columns: 1fr; padding: 22px; }
+  .sites-banner-go { grid-column: 1; grid-row: auto; margin-top: 6px; }
+}
+
 /* ---------- Seções compactas e números ---------- */
 .section--tight { padding: 72px 0 40px; }
 .section--tight .stats { margin-bottom: 0; }
@@ -128,6 +149,7 @@
   display: grid; grid-template-columns: 1fr 1.05fr; gap: 64px; align-items: center;
 }
 .split--rev .split-copy { order: 2; }
+.split-copy .eyebrow { margin-inline: 0; }
 .split-p { margin-top: 18px; color: var(--vk-text-2); font-size: 19px; line-height: 1.55; font-weight: var(--vk-fw-light); }
 .split-p strong { color: var(--vk-snow); font-weight: var(--vk-fw-medium); }
 .checks { margin-top: 24px; }
