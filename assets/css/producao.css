@@ -185,6 +185,21 @@
 .pd-fim .pd-wrap { position: relative; z-index: 2; width: 100%; }
 .pd-fim h2 { font: 700 clamp(48px, 8.6vw, 136px)/.92 var(--vk-font); letter-spacing: -.055em; margin-bottom: 20px; }
 
+/* ---------- Ingredientes soltos em três profundidades ---------- */
+/* O desfoque já vem no arquivo: filter em imagem grande pesa na rolagem do celular. */
+.pd main > section:has(> .pd-soltos) { position: relative; }
+.pd-soltos { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.pd-soltos--hero { z-index: 1; }
+.pd-s { --w: calc(var(--s) * 1.4 * min(1vw, 17px)); position: absolute; left: var(--x); top: var(--y); width: var(--w); height: var(--w); margin: calc(var(--w) / -2) 0 0 calc(var(--w) / -2); }
+.pd-s img { display: block; width: 100%; height: 100%; animation: pd-boia calc(6s + var(--i) * 1.3s) ease-in-out calc(var(--i) * -2.1s) infinite alternate paused; }
+.pd-soltos.is-vis img { animation-play-state: running; }
+.pd-soltos--hero .pd-s { transform: translate(calc(var(--p) * 2.2 * var(--dx)), calc(var(--p) * 2.2 * var(--dy))) rotate(calc(var(--p) * 2 * var(--r))) scale(calc(1 + var(--p) * 1.4)); }
+@keyframes pd-boia { from { transform: translateY(-5%) rotate(-7deg); } to { transform: translateY(5%) rotate(7deg); } }
+
+/* o texto fica sempre na frente dos ingredientes */
+.pd-duo-head, .pd-casas-head, .pd-row-head, .pd-pos-copy > *, .pd-tabs, .pd-passos-list > h2, .pd-passo > :not(.pd-passo-img), .pd-video-grid > div, .pd-f { position: relative; z-index: 4; }
+.pd-cena-t, .pd-fim .pd-wrap { z-index: 4; }
+
 /* ---------- Tablet e celular ---------- */
 @media (max-width: 1068px) {
   .pd-panel { grid-template-columns: 1fr; gap: 24px; }
@@ -192,6 +207,9 @@
   .pd-entregas li { grid-template-columns: 1fr; }
 }
 @media (max-width: 734px) {
+  .pd-s { --w: calc(var(--s) * 2.1vw); }
+  .pd-s { left: var(--mx); top: var(--my); }
+  .pd-s--d { display: none; }
   .pd-row-head, .pd-casas-head, .pd-casas-grid, .pd-video-grid { grid-template-columns: minmax(0, 1fr); }
   .pd-hero { height: 190vh; }
   .pd-plate { --r: calc(58vw + var(--p) * 100vmax); --cx: 60%; --cy: calc(100% - 20vw - var(--p) * 30%); }

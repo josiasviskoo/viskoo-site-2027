@@ -15,6 +15,14 @@ const pic = (n, alt, sizes = '100vw', extra = 'loading="lazy"') => {
   return `<img src="${IMG}/${n}-1000.webp" srcset="${IMG}/${n}-480.webp 480w, ${IMG}/${n}-1000.webp 1000w, ${IMG}/${n}-1600.webp ${full}w" sizes="${sizes}" width="1000" height="${WIDE.has(n) ? 667 : 1500}" alt="${alt}" ${extra}>`;
 };
 
+// Ingredientes soltos, recortados das próprias fotos (assets/img/soltos).
+// Sufixo do arquivo = profundidade: nada (nítido), "-b" (desfocado), "-c" (bem desfocado, perto da câmera).
+// x, y: posição na seção (%); s: tamanho (vw); v: velocidade na rolagem (negativo sobe mais rápido); r: giro; m: aparece no celular;
+// mx, my: posição própria no celular, para não disputar com o texto.
+const soltos = (...l) => `<div class="pd-soltos" aria-hidden="true">${l.map(([n, x, y, s, v, r, m, mx = x, my = y], i) => `<span class="pd-s${m ? '' : ' pd-s--d'}" data-v="${v}" data-r="${r}" style="--x:${x}%;--y:${y}%;--mx:${mx}%;--my:${my}%;--s:${s};--i:${i}"><img src="${IMG}/soltos/${n}.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></span>`).join('')}</div>`;
+// Na abertura eles saem do prato conforme ele cresce: dx, dy = para onde voam (vw, vh)
+const salto = (...l) => `<div class="pd-soltos pd-soltos--hero" aria-hidden="true">${l.map(([n, x, y, s, dx, dy, r, m, mx = x, my = y], i) => `<span class="pd-s${m ? '' : ' pd-s--d'}" style="--x:${x}%;--y:${y}%;--mx:${mx}%;--my:${my}%;--s:${s};--dx:${dx}vw;--dy:${dy}vh;--r:${r}deg;--i:${i}"><img src="${IMG}/soltos/${n}.webp" alt="" width="320" height="320" decoding="async"></span>`).join('')}</div>`;
+
 const CASAS = [
   { n: 'Pizzaria', img: 'pizza-azeitona', alt: 'Pizza de queijo e azeitona sobre mesa de madeira, com vinho tinto ao fundo', luz: 'Quente e lateral, para o queijo brilhar.', cena: 'A fatia saindo, a borda, a mesa dividida.', uso: 'Reels de fim de tarde e fotos para o delivery.' },
   { n: 'Hamburgueria', img: 'burger-montagem', alt: 'Mão finalizando um hambúrguer ao lado de um copo de chope', luz: 'Forte e direta, com cor viva.', cena: 'Montagem, corte ao meio, a mão que pega.', uso: 'Vídeos curtos e combos em destaque.' },
@@ -74,6 +82,7 @@ export default {
       <div class="pd-hero-pin">
         <div class="pd-plate pd-plate--ring" aria-hidden="true"></div>
         <div class="pd-plate">${pic('pizza-margherita', 'Pizza margherita recém-saída do forno, com tomate, muçarela e manjericão', '100vw', 'fetchpriority="high"')}</div>
+        ${salto(['basil1', 55, 17, 13, -34, -60, -90, 1, 20, 63], ['tomate', 56, 84, 11, -40, 50, 120, 1], ['azeitona', 93, 15, 8, 30, -50, 140], ['basil3-b', 47, 5, 8, -30, -40, -120], ['basil2-c', 97, 90, 24, 40, 40, 60, 1])}
         <div class="pd-hero-copy">
           <p class="pd-label">Produção para negócios de comida</p>
           <h1>Dá fome<br><span class="pd-blend">só de olhar.</span></h1>
@@ -85,6 +94,7 @@ export default {
     </section>
 
     <section class="pd-duo" data-pd="enter">
+      ${soltos(['azeitona2-b', 7, 20, 12, -0.25, 50, 1, 6, 4], ['tomate-c', 97, 26, 22, -0.55, -40, 1, 103, 39], ['basil3', 87, 40, 8, -0.15, 70], ['basil1-b', 6, 88, 15, -0.4, -50])}
       <div class="pd-wrap pd-duo-head reveal">
         <h2 class="pd-h2">Duas agências.<br>Uma receita.</h2>
         <p class="pd-lead">A experiência da Pro7Mídia em fotografar comida, com a expertise estratégica da Viskoo. A foto desperta a vontade, e a estratégia faz o cliente escolher você.</p>
@@ -99,6 +109,7 @@ export default {
     </section>
 
     <section class="pd-pos" id="posicionamento">
+      ${soltos(['basil2-b', 51, 7, 11, -0.3, 60, 1, 90, 0], ['tomate', 60, 86, 10, -0.2, -70], ['azeitona2-c', 0, 97, 20, -0.6, 40, 1, -2, 92])}
       <div class="pd-wrap pd-pos-copy">
         <p class="pd-label reveal">Posicionamento exclusivo</p>
         <h2 class="pd-h2 reveal">Um lugar que só<br><span class="pd-blend">a sua empresa ocupa.</span></h2>
@@ -114,6 +125,7 @@ export default {
     </section>
 
     <section class="pd-casas" id="exclusivo">
+      ${soltos(['basil3-c', 98, 7, 24, -0.55, 50, 1, 102, 1], ['tomate', 77, 36, 9, -0.2, -60], ['azeitona', 32, 90, 8, -0.3, 80], ['morango-c', 1, 99, 22, -0.5, -40, 1])}
       <div class="pd-wrap">
         <div class="pd-casas-head reveal">
           <h2 class="pd-h2">Cada cozinha<br>pede uma direção.</h2>
@@ -134,6 +146,7 @@ export default {
     </section>
 
     <section class="pd-cenas">
+      ${soltos(['burger-c', 99, 8, 24, -0.45, 25, 1], ['basil1', 53, 26, 10, -0.2, -60], ['tomate-b', 96, 98, 14, -0.4, 60])}
       <div class="pd-wrap pd-row-head reveal">
         <h2 class="pd-h2">A cena que<br><span class="pd-blend">abre o apetite.</span></h2>
         <p class="pd-lead">Comida boa tem um instante certo. Nossa equipe de captação trabalha para não perder nenhum.</p>
@@ -144,6 +157,7 @@ export default {
     </section>
 
     <section class="pd-passos">
+      ${soltos(['basil2', 50, 21, 11, -0.25, 70], ['azeitona-b', 96, 34, 13, -0.4, -60, 1], ['esfiha-c', 100, 60, 26, -0.6, 40, 1], ['tomate', 50, 79, 10, -0.25, -80], ['basil3-b', 95, 90, 13, -0.4, 60, 1])}
       <div class="pd-passos-media" aria-hidden="true">${PASSOS.map((p, i) => `<div class="pd-pm${i ? '' : ' is-on'}">${pic(p.img, '', '50vw')}</div>`).join('')}
       </div>
       <div class="pd-passos-list">
@@ -158,6 +172,7 @@ export default {
     </section>
 
     <section class="pd-video">
+      ${soltos(['morango', 37, 21, 11, -0.2, 40, 1], ['basil1-b', 3, 80, 16, -0.4, -50], ['sushi-c', 102, 1, 20, -0.55, 30, 1], ['azeitona', 7, 25, 8, -0.3, 80])}
       <div class="pd-wrap pd-video-grid">
         <figure class="pd-film reveal">
           <video muted loop playsinline preload="none" poster="${IMG}/batata.webp" width="576" height="1024" aria-label="Vídeo de uma porção de batata com carne desfiada e molho, produzido pela Pro7Mídia"><source src="${IMG}/batata.mp4" type="video/mp4"></video>
@@ -173,15 +188,17 @@ export default {
     </section>
 
     <section class="pd-galeria" id="galeria" data-pd="enter">
+      ${soltos(['tomate-c', 101, 22, 24, -0.6, 50, 1], ['basil2', 50, 60, 12, -0.25, -60, 1], ['morango-b', 2, 58, 15, -0.45, 40])}
       <div class="pd-wrap pd-row-head reveal">
         <h2 class="pd-h2">Tudo isto<br>foi servido de verdade.</h2>
-        <p class="pd-lead">Pratos reais, fotografados pela Pro7Mídia. Toque em uma foto para ampliar.</p>
+        <p class="pd-lead">Pratos reais, de cozinhas reais. Toque em uma foto para ampliar.</p>
       </div>
       <ul class="pd-reel pd-reel--a" role="list">${[['porcoes', 'Duas porções com molho sobre mesa escura'], ['pizza-inteira', 'Pizza inteira na caixa'], ['katsu', 'Empanado japonês com molho e cebolinha'], ['burger-chope', 'Hambúrguer com bacon e copo de chope'], ['sushi', 'Travessa de sushis']].map((x) => shot(...x)).join('')}</ul>
       <ul class="pd-reel pd-reel--b" role="list">${[['esfiha-detalhe', 'Esfiha aberta de bacon e queijo em detalhe'], ['burger-batata', 'Hambúrguer com batata frita'], ['lanches-mesa', 'Seis lanches abertos lado a lado'], ['esfihas', 'Tábua com esfihas abertas de vários sabores'], ['poke', 'Bowl de salmão visto de cima']].map((x) => shot(...x)).join('')}</ul>
     </section>
 
     <section class="pd-formatos" id="formatos">
+      ${soltos(['basil3-b', 97, 8, 14, -0.4, 60, 1], ['azeitona2-c', 0, 90, 20, -0.5, -50])}
       <div class="pd-wrap">
         <div class="pd-row-head reveal">
           <h2 class="pd-h2">Do tamanho<br>da sua fome.</h2>
@@ -194,12 +211,13 @@ export default {
     </section>
 ${faq({ title: 'Antes de ir para a mesa.', eyebrow: '', items: [
   { q: 'As fotos são dos meus pratos?', a: 'Sim. A captação é feita com o que sai da sua cozinha. A edição cuida de luz e cor, e o prato continua sendo o que o cliente vai receber.' },
-  { q: 'Preciso fechar para gravar?', a: 'Não necessariamente. O horário é combinado com você, e o roteiro já define os pratos e a ordem para a cozinha se organizar.' },
-  { q: 'Onde a equipe atende?', a: 'A captação presencial acontece em São Carlos, Ibaté e região. Para outras cidades, consulte pelo WhatsApp.' },
+  { q: 'Preciso fechar o restaurante no dia da gravação?', a: 'Não necessariamente. Dá para gravar com a casa funcionando: o horário é combinado com você, e o roteiro já define os pratos e a ordem para a cozinha se organizar.' },
+  { q: 'Onde a equipe atende?', a: 'A captação presencial acontece em São Carlos, Araraquara, Ibaté e região. Para outras cidades, consulte pelo WhatsApp.' },
   { q: 'Eu aprovo antes de publicar?', a: 'Sim. O roteiro é aprovado antes da captação, e os conteúdos passam por você antes de ir para o ar.' },
   { q: 'Quanto custa?', a: 'Depende da quantidade de pratos, vídeos e da frequência. Conte pelo WhatsApp o que você precisa e enviamos uma proposta sob medida.' },
 ] })}
     <section class="pd-fim">
+      ${soltos(['basil1', 62, 30, 13, -0.2, -60, 1], ['tomate-b', 83, 58, 14, -0.35, 70, 1], ['basil2-c', 99, 88, 26, -0.6, 40, 1], ['azeitona', 79, 86, 8, -0.25, -80], ['basil3-c', 1, 12, 22, -0.5, 50])}
       ${pic('lanches-mesa', '', '100vw', 'loading="lazy" aria-hidden="true"')}
       <div class="pd-wrap reveal">
         <h2>A mesa está posta.</h2>

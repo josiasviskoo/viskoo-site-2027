@@ -30,6 +30,48 @@
     run();
   }
 
+  /* Ingredientes soltos: cada um sobe e gira na sua velocidade, com um leve atraso */
+  const grupos = $$('.pd-soltos').map((el) => ({
+    el, on: false, hero: el.classList.contains('pd-soltos--hero'),
+    itens: $$('.pd-s', el).map((s) => ({ s, v: +s.dataset.v, r: +s.dataset.r, y: s.offsetTop + s.offsetHeight / 2, c: null })),
+  }));
+  if (!reduce && grupos.length) {
+    let raf = 0;
+    const passo = () => {
+      raf = 0;
+      const vh = window.innerHeight;
+      const vis = grupos.filter((g) => g.on && !g.hero);
+      const tops = vis.map((g) => g.el.getBoundingClientRect().top);
+      let anda = false;
+      vis.forEach((g, i) => g.itens.forEach((o) => {
+        // 0 quando o ingrediente está no meio da tela
+        const alvo = Math.max(-1.5, Math.min(1.5, (tops[i] + o.y) / vh - 0.5));
+        o.c = o.c === null ? alvo : o.c + (alvo - o.c) * 0.12;
+        if (Math.abs(alvo - o.c) > 0.0005) anda = true; else o.c = alvo;
+        o.s.style.transform = `translate3d(0, ${(-o.c * o.v * vh).toFixed(1)}px, 0) rotate(${(o.c * o.r).toFixed(2)}deg)`;
+      }));
+      if (anda) pede();
+    };
+    const pede = () => { if (!raf) raf = requestAnimationFrame(passo); };
+    const olho = new IntersectionObserver((es) => {
+      es.forEach((e) => {
+        const g = grupos.find((x) => x.el === e.target);
+        g.on = e.isIntersecting;
+        g.el.classList.toggle('is-vis', g.on);
+        if (!g.on) g.itens.forEach((o) => { o.c = null; });
+      });
+      pede();
+    }, { rootMargin: '40% 0px' });
+    grupos.forEach((g) => olho.observe(g.el));
+    // as posições em % mudam quando a seção muda de altura
+    const mede = new ResizeObserver(() => {
+      grupos.forEach((g) => g.itens.forEach((o) => { o.y = o.s.offsetTop + o.s.offsetHeight / 2; }));
+      pede();
+    });
+    grupos.forEach((g) => mede.observe(g.el));
+    window.addEventListener('scroll', pede, { passive: true });
+  }
+
   /* Cozinhas (abas com setas do teclado) */
   const tabs = $$('.pd-tabs [role="tab"]');
   const pick = (t, focus) => {
