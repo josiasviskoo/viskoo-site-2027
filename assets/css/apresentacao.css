@@ -108,6 +108,8 @@ body.pz-open { overflow: hidden; }
 .pz-media .pz-copy { order: -1; }
 .pz-fig { margin: 0; border-radius: var(--vk-radius-lg); overflow: hidden; }
 .pz-fig img { display: block; width: 100%; max-height: 70vh; object-fit: contain; }
+.pz-fig:has(video) { justify-self: center; }
+.pz-fig video { display: block; height: min(72vh, 760px); max-width: 100%; aspect-ratio: 9 / 16; object-fit: cover; }
 .pz-media--portrait .pz-fig { justify-self: center; max-width: 420px; }
 .pz-checks { margin-top: 28px; display: grid; gap: 14px; }
 .pz-checks li { position: relative; padding-left: 36px; font: var(--vk-fw-regular) clamp(18px, 1.8vw, 26px)/1.35 var(--vk-font); }
@@ -194,6 +196,7 @@ body.pz-open { overflow: hidden; }
   .pz-card-img { aspect-ratio: 16 / 7; }
   .pz-media .pz-copy { order: 0; }
   .pz-fig img { max-height: 38vh; }
+  .pz-fig video { height: 38vh; }
   .pz-stats { gap: 32px; }
   .pz-ui { left: 0; right: 0; bottom: 10px; justify-content: center; opacity: .7; }
 }

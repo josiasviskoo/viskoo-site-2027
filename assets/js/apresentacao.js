@@ -27,6 +27,39 @@
   const imgSrc = (img) => (img ? img.currentSrc || img.src : '');
   const chunk = (arr, n) => { const out = []; for (let i = 0; i < arr.length; i += n) out.push(arr.slice(i, i + n)); return out; };
 
+  const film = (root) => { const v = $('[data-film] video', root); return v ? { src: $('source', v).src, poster: v.poster } : null; };
+
+  /* ---------- seções próprias da página Produção (.pd-*) ---------- */
+  function producao(sec, slides) {
+    const h = { eyebrow: txt($('.pd-label', sec)), title: clean($('h1, h2', sec)), sub: txt($('.pd-lead', sec)) };
+    const items = (sel) => $$(sel, sec).map((c) => ({ t: txt($('h3', c)), d: txt($('p', c)), img: imgSrc($('img', c)) }));
+    const cards = (list, n) => chunk(list, n).forEach((group) => slides.push({ type: 'cards', bg: 'black', items: group }));
+    if (sec.matches('.pd-hero, .pd-fim')) {
+      slides.push({ type: 'hero', bg: 'image', ...h, img: imgSrc($('.pd-plate img, :scope > img', sec)) });
+    } else if (sec.matches('.pd-duo')) {
+      slides.push({ type: 'statement', bg: 'black', ...h });
+      slides.push({ type: 'list', bg: 'gray', items: $$('.pd-ct', sec).map((c) => ({ t: $('img', c).alt, d: clean($('p', c)).replace(/<br\s*\/?>/g, ' · ') })) });
+    } else if (sec.matches('.pd-pos')) {
+      slides.push({ type: 'media', bg: 'black', ...h, img: imgSrc($('.pd-pos-img img', sec)) });
+      slides.push({ type: 'list', bg: 'gray', eyebrow: h.eyebrow, items: items('.pd-pos-list li').map(({ t, d }) => ({ t, d })) });
+    } else if (sec.matches('.pd-casas')) {
+      // o <span> do texto é instrução para as abas, que não existem no slide
+      slides.push({ type: 'statement', bg: 'black', ...h, sub: txt($('.pd-lead', sec).firstChild) });
+      const tabs = $$('.pd-tabs button', sec);
+      cards($$('.pd-panel', sec).map((c, i) => ({ t: txt(tabs[i]), d: txt($('dd', c)), img: imgSrc($('img', c)) })), 3);
+    } else if (sec.matches('.pd-cenas')) {
+      slides.push({ type: 'statement', bg: 'black', ...h });
+      cards(items('.pd-cena'), 3);
+    } else if (sec.matches('.pd-passos')) {
+      slides.push({ type: 'statement', bg: 'black', ...h });
+      cards(items('.pd-passo'), 2);
+    } else if (sec.matches('.pd-video')) {
+      slides.push({ type: 'media', bg: 'black', ...h, bullets: $$('.pd-entregas h3', sec).map(txt), video: film(sec) });
+    } else if (sec.matches('.pd-galeria')) {
+      slides.push({ type: 'gallery', bg: 'black', ...h, imgs: $$('.pd-reel li:not(.is-wide) img', sec).slice(0, 4).map((i) => ({ src: imgSrc(i), alt: i.alt })) });
+    }
+  }
+
   /* ---------- leitura da página ---------- */
   function build() {
     const slides = [];
@@ -42,7 +75,8 @@
     };
 
     $$(':scope > section, :scope > div > section', main).forEach((sec) => {
-      if (sec.id === 'planos' || $('.plans', sec)) { plans = plans || sec; return; }
+      if (sec.id === 'planos' || $('.plans, .pd-fgrid', sec)) { plans = plans || sec; return; }
+      if (/(^|\s)pd-/.test(sec.className)) { producao(sec, slides); return; }
       if (sec.matches('.hero')) {
         const img = $('.hero-media img, .hero-person img', sec);
         slides.push({ type: 'hero', bg: img ? 'image' : 'black', eyebrow: txt($('.eyebrow', sec)), title: clean($('.hero-title', sec)), sub: txt($('.hero-sub', sec)), img: imgSrc(img) });
@@ -116,7 +150,7 @@
       const split = $('.split', sec);
       if (split) {
         const bullets = $$('.checks li', split).map(txt).slice(0, 4);
-        slides.push({ type: 'media', bg: 'black', eyebrow: txt($('.eyebrow', split)), title: clean($('.section-title', split)), sub: bullets.length ? '' : txt($('.split-p', split)), bullets, img: imgSrc($('.split-media img', split)) });
+        slides.push({ type: 'media', bg: 'black', eyebrow: txt($('.eyebrow', split)), title: clean($('.section-title', split)), sub: bullets.length ? '' : txt($('.split-p', split)), bullets, img: imgSrc($('.split-media img', split)), video: film(split) });
         return;
       }
       const versus = $('.versus', sec);
@@ -183,7 +217,7 @@
           .join('')}</div></div>`;
       case 'media':
         return `<div class="pz-media${s.portrait ? ' pz-media--portrait' : ''}">
-            <figure class="pz-fig pz-in"><img src="${s.img}" alt=""></figure>
+            <figure class="pz-fig pz-in">${s.video ? `<video src="${s.video.src}" poster="${s.video.poster}" muted loop playsinline preload="none"></video>` : `<img src="${s.img}" alt="">`}</figure>
             <div class="pz-copy">${eb(s.eyebrow)}<h2 class="pz-title pz-title--md">${words(s.title)}</h2>${sub(s.sub)}${
               s.bullets && s.bullets.length ? `<ul class="pz-checks" role="list">${s.bullets.map((b) => `<li class="pz-in">${b}</li>`).join('')}</ul>` : ''
             }</div></div>`;
@@ -291,6 +325,8 @@
     next.classList.add('is-active');
     next.setAttribute('aria-hidden', 'false');
     next.scrollTop = 0;
+    // vídeo só toca no slide que está na tela
+    $$('video', track).forEach((v) => { if (next.contains(v) && !reduce) { v.muted = true; v.play().catch(() => {}); } else v.pause(); });
     idx = n;
     bar.style.transform = `scaleX(${(n + 1) / slides.length})`;
     count.textContent = `${n + 1} / ${slides.length}`;

@@ -75,6 +75,7 @@ export default {
   imageAlt: 'Mesa com lanches e batata coberta de queijo, em foto da Pro7Mídia',
   waText: 'Olá! Estou na página Produção e quero conteúdo para o meu negócio de comida.',
   bodyClass: 'pd',
+  present: true, // botão "Assistir página"; a leitura das seções .pd-* fica em assets/js/apresentacao.js
   styles: '/assets/css/producao.css',
   scripts: '/assets/js/producao.js',
   body: `
@@ -129,7 +130,7 @@ export default {
       <div class="pd-wrap">
         <div class="pd-casas-head reveal">
           <h2 class="pd-h2">Cada cozinha<br>pede uma direção.</h2>
-          <p class="pd-lead">Nada de modelo pronto nem foto de banco de imagem. Luz, cena e linguagem nascem do seu cardápio. Escolha a sua e veja como muda.</p>
+          <p class="pd-lead">Nada de modelo pronto nem foto de banco de imagem. Luz, cena e linguagem nascem do seu cardápio. <span>Escolha a sua e veja como muda.</span></p>
         </div>
         <div class="pd-casas-grid">
           <div class="pd-tabs" role="tablist" aria-label="Tipos de cozinha">${CASAS.map((c, i) => `
@@ -174,9 +175,9 @@ export default {
     <section class="pd-video">
       ${soltos(['morango', 37, 21, 11, -0.2, 40, 1], ['basil1-b', 3, 80, 16, -0.4, -50], ['sushi-c', 102, 1, 20, -0.55, 30, 1], ['azeitona', 7, 25, 8, -0.3, 80])}
       <div class="pd-wrap pd-video-grid">
-        <figure class="pd-film reveal">
+        <figure class="pd-film reveal" data-film>
           <video muted loop playsinline preload="none" poster="${IMG}/batata.webp" width="576" height="1024" aria-label="Vídeo de uma porção de batata com carne desfiada e molho, produzido pela Pro7Mídia"><source src="${IMG}/batata.mp4" type="video/mp4"></video>
-          <button type="button" class="pd-play" aria-label="Reproduzir vídeo"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+          <button type="button" class="film-play" aria-label="Reproduzir vídeo"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
         </figure>
         <div>
           <h2 class="pd-h2 reveal">Parado já dá fome.<br><span class="pd-blend">Agora dá o play.</span></h2>

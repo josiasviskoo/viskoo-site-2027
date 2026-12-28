@@ -451,6 +451,23 @@
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !lb.hidden) closeLb(); });
   }
 
+  /* ------------------------------------------------------
+     Vídeos [data-film]: tocam só quando visíveis e respeitam a pausa de quem assiste
+     ------------------------------------------------------ */
+  document.querySelectorAll('[data-film]').forEach((film) => {
+    const v = film.querySelector('video');
+    const b = film.querySelector('.film-play');
+    let paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const sync = () => { b.classList.toggle('is-playing', !v.paused); b.setAttribute('aria-label', v.paused ? 'Reproduzir vídeo' : 'Pausar vídeo'); };
+    v.addEventListener('play', sync);
+    v.addEventListener('pause', sync);
+    b.addEventListener('click', () => { paused = !v.paused; if (paused) v.pause(); else v.play(); });
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !paused) v.play().catch(() => {});
+      else if (!e.isIntersecting) v.pause();
+    }, { threshold: 0.35 }).observe(v);
+  });
+
   const year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 })();

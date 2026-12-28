@@ -169,6 +169,19 @@
 .split-media--contain { padding: 20px; }
 .split-media--contain img { object-fit: contain; max-height: 520px; margin: 0 auto; width: auto; }
 
+/* Vídeo com botão de pausa ([data-film], ver main.js) */
+.film-play { position: absolute; right: 18px; bottom: 18px; width: 52px; height: 52px; border-radius: 50%; background: rgba(12, 8, 6, .78); color: #fff; display: grid; place-items: center; }
+.film-play svg { width: 24px; fill: currentColor; }
+.film-play .i-pause, .film-play.is-playing .i-play { display: none; }
+.film-play.is-playing .i-pause { display: block; }
+
+/* Equipe de produção (Social Media): vídeo alto e duas fotos */
+.crew-media { margin: 0; display: grid; grid-template-columns: 1.3fr 1fr; grid-template-rows: 1fr 1fr; gap: 14px; aspect-ratio: 1; }
+.crew-media > * { position: relative; min-height: 0; border-radius: var(--vk-radius-md); overflow: hidden; background: var(--vk-night); box-shadow: var(--vk-edge); }
+.crew-film { grid-row: 1 / -1; }
+.crew-media video, .crew-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.crew-note { margin-top: 22px; color: var(--vk-text-3); font-size: 14px; line-height: 1.5; }
+
 /* ---------- Cases ---------- */
 .cases {
   max-width: 1100px; margin: 0 auto; padding: 0 22px;

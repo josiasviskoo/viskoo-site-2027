@@ -1,4 +1,4 @@
-// Página /producao/: movimento ligado à rolagem, cozinhas, cenas, passos e vídeo.
+// Página /producao/: movimento ligado à rolagem, cozinhas, cenas e passos.
 (() => {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -109,19 +109,4 @@
   }), { rootMargin: '-50% 0px -50% 0px' });
   passos.forEach((p) => io.observe(p));
   if (passos[0]) passos[0].classList.add('is-on');
-
-  /* Vídeo: toca só quando visível, e respeita a pausa de quem assiste */
-  const v = document.querySelector('.pd-film video');
-  if (v) {
-    const b = document.querySelector('.pd-play');
-    let paused = reduce;
-    const sync = () => { b.classList.toggle('is-playing', !v.paused); b.setAttribute('aria-label', v.paused ? 'Reproduzir vídeo' : 'Pausar vídeo'); };
-    v.addEventListener('play', sync);
-    v.addEventListener('pause', sync);
-    b.addEventListener('click', () => { paused = !v.paused; if (paused) v.pause(); else v.play(); });
-    new IntersectionObserver(([e]) => {
-      if (e.isIntersecting && !paused) v.play().catch(() => {});
-      else if (!e.isIntersecting) v.pause();
-    }, { threshold: 0.35 }).observe(v);
-  }
 })();

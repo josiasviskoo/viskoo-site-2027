@@ -1,8 +1,38 @@
 import { SITE, waPage } from '../site.mjs';
-import { hero, pillarBand, features, gallery, plans, faq, cta, band } from '../ui.mjs';
+import { btn, hero, pillarBand, features, gallery, plans, faq, cta, band } from '../ui.mjs';
 const w = (x) => waPage('Social Media', x);
 const pl = (n) => ({ label: 'Falar sobre esse plano', href: w(`quero falar sobre o plano ${n}`) });
 const social = ['bikelink-1', 'brsementes-1', 'catarino-1', 'colethae-1', 'harmos-2', 'kapblackimob-1', 'mariana-1', 'onii-1', 'ramarmoraria-1', 'redriver-1', 'rtsementes-2', 'safra-1', 'shoppingtemperos-1', 'stylehair-1', 'trevoautopecas-1'].map((n) => `/marketing/assets/img/portfolio-social-media/${n}.png`);
+
+// Equipe de produção: classe .split para o modo apresentação ler como slide de imagem + texto
+const PROD = '/producao/assets/img';
+const foto = (n, alt) => `<div><img src="${PROD}/${n}-1000.webp" srcset="${PROD}/${n}-480.webp 480w, ${PROD}/${n}-1000.webp 1000w" sizes="(max-width: 833px) 42vw, 240px" alt="${alt}" loading="lazy"></div>`;
+const producao = `
+    <section class="section" id="producao">
+      <div class="split">
+        <div class="split-copy reveal">
+          <p class="eyebrow eyebrow--ember">Equipe de produção</p>
+          <h2 class="section-title">A gente também<br><span class="muted">vai até você gravar.</span></h2>
+          <p class="split-p">Rede social boa mostra a sua empresa de verdade, e não foto de banco de imagem. Temos equipe para captar foto e vídeo no seu espaço e entregar tudo pronto para publicar.</p>
+          <ul class="checks" role="list">
+            <li><strong>Roteiro e direção</strong>, aprovados por você antes da gravação</li>
+            <li><strong>Captação de foto e vídeo</strong> do que você faz e vende</li>
+            <li><strong>Edição</strong> com cortes, tratamento e legenda na tela</li>
+            <li><strong>Formato certo</strong> para Reels, Stories, feed e anúncios</li>
+          </ul>
+          <div class="cta-row cta-row--left">${btn({ label: 'Quero produzir conteúdo', href: w('quero produção de foto e vídeo para as minhas redes sociais') })}${btn({ label: 'Ver a produção para comida', href: '/producao/', style: 'ghost' })}</div>
+          <p class="crew-note">Foto e vídeo todo mês no plano Premium. Captação presencial em São Carlos, Araraquara, Ibaté e região; outras cidades, sob consulta.</p>
+        </div>
+        <figure class="crew-media reveal">
+          <div class="crew-film" data-film>
+            <video muted loop playsinline preload="none" poster="${PROD}/batata.webp" width="576" height="1024" aria-label="Vídeo de uma porção de batata com carne desfiada e molho"><source src="${PROD}/batata.mp4" type="video/mp4"></video>
+            <button type="button" class="film-play" aria-label="Reproduzir vídeo"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+          </div>
+          ${foto('burger-montagem', 'Mão finalizando um hambúrguer ao lado de um copo de chope')}
+          ${foto('pizza-queijo', 'Fatia de pizza sendo erguida com fios de queijo derretido')}
+        </figure>
+      </div>
+    </section>`;
 
 export default {
   path: '/social-media/',
@@ -29,6 +59,7 @@ export default {
         { t: 'Relacionamento', d: 'Conteúdo que mantém o público perto até a próxima compra.' },
       ],
     }),
+    producao,
     gallery({ tone: 'coal', eyebrow: 'Portfólio', title: 'Marcas que já falam<br><span class="muted">com mais clareza.</span>', images: social, ratio: 'square' }),
     band({
       kicker: 'Postar todo mundo posta.',
