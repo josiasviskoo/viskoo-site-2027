@@ -28,7 +28,7 @@ const FLYOUTS = {
   ],
   servicos: [
     col('Execução', [['Todos os serviços', '/produtos/'], ['Calculadora de orçamento', '/calculadora/'], ['Mapa de ofertas', '/seo-geo/ofertas/']], true),
-    col('Atrair', [['Anúncios', '/anuncios/'], ['SEO/GEO', '/seo-geo/'], ['Google Negócios', '/google-negocios/'], ['Social Media', '/social-media/']]),
+    col('Atrair', [['Anúncios', '/anuncios/'], ['SEO/GEO', '/seo-geo/'], ['Google Negócios', '/google-negocios/'], ['Social Media', '/social-media/'], ['Produção', '/producao/']]),
     col('Converter', [['Sites', '/site/'], ['Site Ultra Rápido', '/site-ultra-rapido/'], ['Landing Page', '/landing-page/'], ['Loja Virtual', '/loja-virtual/']]),
     col('Escalar', [['CRM', '/crm/'], ['Agentes IA', '/agentes-ia/'], ['Automações', '/automacoes/'], ['Dashboard', '/dashboard/']]),
     col('Marca e produto', [['Branding', '/branding/'], ['UI/UX', '/ui-ux/'], ['Apps', '/apps/'], ['Viskoo TV', '/viskoo-tv/'], ['Hospedagem', '/hospedagem-web/']]),
@@ -88,7 +88,7 @@ const nav = () => `
       <div class="gn-mobile-sub">
         <p>Serviços</p>
         <ul role="list">${[
-          ['Anúncios', '/anuncios/'], ['SEO/GEO', '/seo-geo/'], ['Google Negócios', '/google-negocios/'], ['Social Media', '/social-media/'],
+          ['Anúncios', '/anuncios/'], ['SEO/GEO', '/seo-geo/'], ['Google Negócios', '/google-negocios/'], ['Social Media', '/social-media/'], ['Produção', '/producao/'],
           ['Sites', '/site/'], ['Site Ultra Rápido', '/site-ultra-rapido/'], ['Landing Page', '/landing-page/'], ['Loja Virtual', '/loja-virtual/'],
           ['CRM', '/crm/'], ['Agentes IA', '/agentes-ia/'], ['Automações', '/automacoes/'], ['Branding', '/branding/'],
           ['Calculadora', '/calculadora/'], ['Todos os serviços', '/produtos/'],
@@ -114,7 +114,7 @@ const footer = (crumb) => `
       ${crumb ? `<nav class="crumbs" aria-label="Você está em"><a href="/"><img src="/assets/img/viskoo-icon.svg" alt="Viskoo" width="14" height="14"></a><span>›</span>${crumb}</nav>` : ''}
       <nav class="footer-dir" aria-label="Diretório">${[
         fcol('Método', [['OPlanoÚnico™', '/#metodo'], ['Marketing completo', '/marketing/'], ['Posicionamento', '/#posicionamento'], ['Ebook', '/ebook/'], ['Livro', BOOK_URL], ['Aula secreta', '/aula-secreta/'], ['Quiz', '/quiz/']]),
-        fcol('Atrair', [['Anúncios', '/anuncios/'], ['SEO/GEO', '/seo-geo/'], ['Google Negócios', '/google-negocios/'], ['Social Media', '/social-media/'], ['Branding', '/branding/']]),
+        fcol('Atrair', [['Anúncios', '/anuncios/'], ['SEO/GEO', '/seo-geo/'], ['Google Negócios', '/google-negocios/'], ['Social Media', '/social-media/'], ['Produção', '/producao/'], ['Branding', '/branding/']]),
         fcol('Converter', [['Sites', '/site/'], ['Site Ultra Rápido', '/site-ultra-rapido/'], ['Site Express', '/site-institucional-express/'], ['Viskoo Sites', VISKOO_SITES_URL], ['Landing Page', '/landing-page/'], ['Loja Virtual', '/loja-virtual/'], ['E-commerce', '/e-commerce/'], ['UI/UX', '/ui-ux/']]),
         fcol('Escalar', [['CRM', '/crm/'], ['Agentes IA', '/agentes-ia/'], ['Automações', '/automacoes/'], ['Apps', '/apps/'], ['Viskoo TV', '/viskoo-tv/'], ['Hospedagem', '/hospedagem-web/']]),
         fcol('Viskoo', [['Todos os serviços', '/produtos/'], ['Calculadora', '/calculadora/'], ['White Label', '/white-label/'], ['Dashboard', '/dashboard/'], ['Community', '/community/'], ['WhatsApp ' + SITE.phoneDisplay, SITE.wa]]),
@@ -220,7 +220,7 @@ function jsonld(p, url, image) {
   });
 
   // serviço: páginas de produto e serviço
-  if (!NO_SERVICE.has(p.path) && /class="(band|plans)/.test(p.body)) {
+  if (!NO_SERVICE.has(p.path) && (p.service || /class="(band|plans)/.test(p.body))) {
     graph.push({
       '@type': 'Service',
       '@id': `${url}#service`,
@@ -247,7 +247,7 @@ function jsonld(p, url, image) {
 
 /**
  * Página completa.
- * @param {object} p  path, title, description, image, noindex, crumb, waText, body, jsonld, ribbon, scripts
+ * @param {object} p  path, title, description, image, noindex, crumb, waText, body, jsonld, ribbon, scripts, styles, service (força o schema Service), imageAlt
  */
 export function page(p) {
   // Modo apresentação: páginas de produto e serviço (as que têm a faixa de destaque)
@@ -276,7 +276,7 @@ export function page(p) {
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">`}
-  <meta property="og:image:alt" content="Josias Viskoo e o logo da Viskoo">
+  <meta property="og:image:alt" content="${esc(p.imageAlt || 'Josias Viskoo e o logo da Viskoo')}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="${image}">
   <link rel="icon" href="/assets/img/viskoo-icon.svg" type="image/svg+xml">
@@ -284,7 +284,7 @@ export function page(p) {
   <link rel="stylesheet" href="/assets/css/fonts.css">
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/main.css">
-  <link rel="stylesheet" href="/assets/css/pages.css">${present ? '\n  <link rel="stylesheet" href="/assets/css/apresentacao.css">' : ''}
+  <link rel="stylesheet" href="/assets/css/pages.css">${present ? '\n  <link rel="stylesheet" href="/assets/css/apresentacao.css">' : ''}${[].concat(p.styles || []).map((href) => `\n  <link rel="stylesheet" href="${href}">`).join('')}
   <script type="application/ld+json">${JSON.stringify(ld.length === 1 ? ld[0] : ld)}</script>${pixel}
 </head>
 <body${p.bodyClass ? ` class="${p.bodyClass}"` : ''}>

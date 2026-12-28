@@ -119,6 +119,7 @@ export const SERVICES = [
   { group: 'Atrair', tool: 'SEO/GEO', name: 'Citado pelo Google e pela IA.', desc: 'Presença nas buscas e nas respostas do ChatGPT, Gemini e Perplexity.', href: '/seo-geo/', orb: '#e0690c' },
   { group: 'Atrair', tool: 'Google Negócios', name: 'Primeiro no seu bairro.', desc: 'Quem procura perto de você, encontra você.', href: '/google-negocios/', orb: '#ff9a3c' },
   { group: 'Atrair', tool: 'Social Media', name: 'Lembrado entre uma compra e outra.', desc: 'Conteúdo com estratégia comercial, não por obrigação.', href: '/social-media/', orb: '#f58220' },
+  { group: 'Atrair', tool: 'Produção', name: 'Dá fome só de olhar.', desc: 'Foto, vídeo e redes para negócios de comida, com equipe de captação.', href: '/producao/', orb: '#fdc526' },
   { group: 'Converter', tool: 'Sites', name: 'Credibilidade no primeiro clique.', desc: 'Sites com a identidade da empresa, prontos para gerar contato.', href: '/site/', orb: '#ffb347' },
   { group: 'Converter', tool: 'Site Ultra Rápido', name: 'Carrega antes do clique.', desc: 'Assinatura a partir de R$ 97/mês, em CDN global.', href: '/site-ultra-rapido/', orb: '#e0690c' },
   { group: 'Converter', tool: 'Site Express', name: 'No ar em 7 dias úteis.', desc: 'Site institucional enxuto, com briefing guiado.', href: '/site-institucional-express/', orb: '#ff9a3c' },
